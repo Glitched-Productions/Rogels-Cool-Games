@@ -172,6 +172,7 @@
       games: [
         ["1001Games", "ProxiedSites/1001Games.html"],
         ["CrazyGames", "ProxiedSites/CrazyGames.html"],
+        ["M4ZZXIP (Partner)", "M4ZZXIP.html"],
         ["Newgrounds", "ProxiedSites/Newgrounds.html"],
         ["Scratch", "ProxiedSites/Scratch.html"],
         ["SilverGames", "ProxiedSites/SilverGames.html"],
@@ -188,8 +189,6 @@
     fullscreen: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`,
     minimize: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>`,
     close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
-    play: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
-    arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
     menuDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`
   };
 
@@ -476,8 +475,7 @@
       .game-link {
         display: flex;
         align-items: center;
-        gap: 11px;
-        padding: 9px 12px;
+        padding: 10px 13px;
         border: 1px solid var(--border-subtle);
         border-radius: 12px;
         background: rgba(255, 255, 255, 0.025);
@@ -488,31 +486,12 @@
         transition: all 0.16s cubic-bezier(0.2, 0, 0, 1);
       }
 
-      .game-icon {
-        display: grid;
-        place-items: center;
-        width: 28px;
-        height: 28px;
-        flex: none;
-        border-radius: 8px;
-        background: linear-gradient(145deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.1));
-        border: 1px solid rgba(129, 140, 248, 0.22);
-        color: var(--accent-light);
-        transition: all 0.16s ease;
-      }
-
       .game-label {
         flex: 1;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-      }
-
-      .game-chevron {
-        color: var(--text-muted);
-        opacity: 0.5;
-        transition: transform 0.16s ease, opacity 0.16s ease, color 0.16s ease;
       }
 
       .game-link:hover {
@@ -522,17 +501,6 @@
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       }
-      .game-link:hover .game-icon {
-        background: var(--accent);
-        border-color: var(--accent-light);
-        color: #fff;
-      }
-      .game-link:hover .game-chevron {
-        opacity: 1;
-        color: var(--accent-light);
-        transform: translateX(2px);
-      }
-
       /* Collapsed / Hover Modes */
       .edge {
         display: none;
@@ -607,8 +575,6 @@
       @media (max-width: 440px) {
         .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
         .game-link { padding: 8px 9px; font-size: 12px; gap: 8px; }
-        .game-icon { width: 24px; height: 24px; }
-        .game-chevron { display: none; }
       }
     </style>
 
@@ -760,12 +726,10 @@
       const link = document.createElement("a");
       link.className = "game-link";
       link.href = path(target);
-      link.innerHTML = `
-        <span class="game-icon" aria-hidden="true">${icons.play}</span>
-        <span class="game-label"></span>
-        <span class="game-chevron" aria-hidden="true">${icons.arrowRight}</span>
-      `;
-      link.querySelector(".game-label").textContent = label;
+      const labelElement = document.createElement("span");
+      labelElement.className = "game-label";
+      labelElement.textContent = label;
+      link.appendChild(labelElement);
       gameList.appendChild(link);
     });
 

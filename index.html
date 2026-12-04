@@ -11,11 +11,10 @@
 :root{--primary-color:#6366f1;--primary-hover:#4f46e5;--bg-dark:#0f172a;--card-bg:rgba(15,23,42,.8);--text-color:#fff;--text-muted:#94a3b8}
 *{box-sizing:border-box}
 body{margin:0;padding:20px;font-family:'Inter',system-ui,sans-serif;background-color:var(--bg-dark);background-image:radial-gradient(circle at top right,#1e293b,#0f172a);background-attachment:fixed;display:flex;justify-content:center;align-items:center;color:var(--text-color);min-height:100vh;min-height:100dvh}
-.nav-pointer{position:fixed;top:20px;right:40px;display:flex;align-items:center;gap:12px;z-index:9999;pointer-events:none;animation:bounceDiag 2s infinite ease-in-out}
-.pointer-text{background:linear-gradient(135deg,#6366f1,#a855f7);padding:8px 16px;border-radius:20px;font-weight:700;font-size:.9rem;box-shadow:0 10px 25px rgba(99,102,241,.3);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
-.pointer-arrow{font-size:2rem;color:#a855f7;text-shadow:0 0 10px rgba(168,85,247,.6)}
-@keyframes bounceDiag{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-8px)}}
-@media(max-width:600px){.nav-pointer{top:8px;right:12px;gap:6px}.pointer-text{font-size:.75rem;padding:6px 10px}.pointer-arrow{font-size:1.4rem}body{padding-top:64px}}
+.nav-pointer{position:fixed;top:20px;left:50%;display:flex;align-items:center;z-index:9999;pointer-events:none;animation:bounceDiag 2s infinite ease-in-out}
+.pointer-text{background:linear-gradient(135deg,#6366f1,#a855f7);padding:11px 20px;border-radius:20px;font-weight:700;font-size:1rem;box-shadow:0 10px 25px rgba(99,102,241,.3);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+@keyframes bounceDiag{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media(max-width:600px){.nav-pointer{top:8px}.pointer-text{font-size:.85rem;padding:8px 14px}body{padding-top:64px}}
 .container{background:var(--card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px;width:100%;max-width:500px;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);position:relative;overflow:hidden}
 @media(max-width:420px){.container{padding:28px 20px}}
 h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:linear-gradient(to bottom,#fff,#94a3b8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -69,8 +68,7 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 <body>
 
 <div class="nav-pointer" aria-hidden="true">
-  <div class="pointer-text">Hover here to browse games!</div>
-  <div class="pointer-arrow">↗</div>
+  <div class="pointer-text">Hover at the top to browse games</div>
 </div>
 
 <main class="container">
