@@ -99,9 +99,9 @@
     if (enabled) {
       const icon = document.createElement("link");
       icon.id = tabIconId;
-      icon.rel = "icon";
-      icon.type = "image/svg+xml";
-      icon.href = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4285f4"/><path d="M12 17h40v30H12z" fill="#fff"/><path d="M18 23h28v5H18zm0 10h18v5H18z" fill="#4285f4"/></svg>')}`;
+      icon.rel = "shortcut icon";
+      icon.type = "image/png";
+      icon.href = "https://ssl.gstatic.com/classroom/favicon.png?rcg=1";
       document.head.appendChild(icon);
     }
   };
@@ -207,7 +207,6 @@
       :host([collapsed]) .edge{display:block}
       .edge{display:none}
       @media(max-width:600px){.bar{gap:4px;padding:7px 8px;min-height:50px}.brand{font-size:11px}.tab{padding:7px;font-size:11px}.control{padding:7px;font-size:11px}}
-      @media(prefers-reduced-motion:reduce){.bar{transition-duration:.01ms}}
     </style>
     <header class="bar" tabindex="-1" aria-label="Game navigation">
       <a class="brand" href="${path("index.html")}">Rogels Cool Games</a>
@@ -254,20 +253,12 @@
     updateState();
     const to = getComputedStyle(bar).transform;
     if (from === to) return;
-    const duration = animationsEnabled ? 520 : 1;
     bar.animate([{ transform: from }, { transform: to }], {
-      duration,
+      duration: 500,
       easing: "cubic-bezier(.22,1,.36,1)",
       fill: "both"
     });
   };
-  let animationsEnabled = true;
-  try {
-    animationsEnabled = localStorage.getItem("rcg-nav-animation") !== "false";
-  } catch {
-    animationsEnabled = true;
-  }
-  window.RCG_setNavAnimation = enabled => { animationsEnabled = enabled; };
   window.RCG_setNavMode = mode => {
     animateBar(() => {
       host.setAttribute("mode", mode);

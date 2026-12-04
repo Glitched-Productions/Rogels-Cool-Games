@@ -65,13 +65,6 @@
           <option value="32">Easy to trigger</option>
         </select>
       </div>
-      <label class="setting-card setting-head toggle-card" for="nav-animation">
-        <span>
-          <span class="setting-title">Smooth bar animation</span>
-          <span class="help" style="display:block">Slide the bar in and out instead of showing it instantly.</span>
-        </span>
-        <input id="nav-animation" class="switch" type="checkbox" role="switch" aria-label="Enable smooth bar animation">
-      </label>
       <label class="setting-card setting-head toggle-card" for="tab-disguise">
         <span>
           <span class="setting-title">Classroom tab appearance</span>
@@ -85,14 +78,12 @@
   <script>
     const modeSelect = document.getElementById("nav-mode");
     const revealZoneSelect = document.getElementById("reveal-zone");
-    const animationToggle = document.getElementById("nav-animation");
     const disguiseSelect = document.getElementById("tab-disguise");
     const status = document.getElementById("save-status");
     try {
       modeSelect.value = localStorage.getItem("rcg-nav-mode") === "hover" ? "hover" : "always";
       const savedZone = localStorage.getItem("rcg-nav-reveal-zone");
       revealZoneSelect.value = ["16", "24", "32"].includes(savedZone) ? savedZone : "24";
-      animationToggle.checked = localStorage.getItem("rcg-nav-animation") !== "false";
       disguiseSelect.checked = localStorage.getItem("rcg-tab-disguise") === "true";
     } catch {
       status.textContent = "Could not read your saved setting. Changes may not persist.";
@@ -114,17 +105,6 @@
         localStorage.setItem("rcg-nav-reveal-zone", revealZoneSelect.value);
         window.RCG_setRevealZone?.(revealZoneSelect.value);
         status.textContent = "Top-edge sensitivity saved for this browser.";
-        status.classList.remove("error");
-      } catch {
-        status.textContent = "Could not save your setting. Check your browser storage permissions.";
-        status.classList.add("error");
-      }
-    });
-    animationToggle.addEventListener("change", () => {
-      try {
-        localStorage.setItem("rcg-nav-animation", String(animationToggle.checked));
-        window.RCG_setNavAnimation?.(animationToggle.checked);
-        status.textContent = "Animation preference saved for this browser.";
         status.classList.remove("error");
       } catch {
         status.textContent = "Could not save your setting. Check your browser storage permissions.";
