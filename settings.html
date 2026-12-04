@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <title>Settings - Rogels Cool Games</title>
+  <link rel="stylesheet" href="site-theme.css">
   <style>
     *{box-sizing:border-box}
     body{min-height:100vh;margin:0;padding:100px 20px 40px;background:radial-gradient(ellipse at 50% 0,#312e81 0,transparent 48%),linear-gradient(145deg,#111827,#0f172a 55%,#111827);color:#f8fafc;font:16px/1.5 Inter,system-ui,sans-serif}
@@ -33,7 +34,7 @@
     @media(max-width:420px){.page-header{display:grid}.back-link{justify-self:start}.setting-head{align-items:flex-start;flex-direction:column}select{width:100%}.toggle-card{align-items:center;flex-direction:row}}
   </style>
 </head>
-<body>
+<body class="rcg-settings-page">
   <main>
     <header class="page-header">
       <div>
@@ -46,10 +47,10 @@
     <section class="settings-list" aria-label="Site preferences">
       <div class="setting-card setting-head">
         <div>
-          <label class="setting-title" for="nav-theme">Site theme</label>
-          <p class="help">Choose a color theme for the navigation bar and game menus.</p>
+          <label class="setting-title" for="site-theme">Site theme</label>
+          <p class="help">Changes the homepage, settings, and navigation bar.</p>
         </div>
-        <select id="nav-theme">
+        <select id="site-theme">
           <option value="midnight">Midnight</option>
           <option value="ocean">Ocean</option>
           <option value="sunset">Sunset</option>
@@ -89,7 +90,7 @@
     <p id="save-status" role="status" aria-live="polite"></p>
   </main>
   <script>
-    const themeSelect = document.getElementById("nav-theme");
+    const themeSelect = document.getElementById("site-theme");
     const modeSelect = document.getElementById("nav-mode");
     const revealZoneSelect = document.getElementById("reveal-zone");
     const disguiseSelect = document.getElementById("tab-disguise");
@@ -108,7 +109,7 @@
     themeSelect.addEventListener("change", () => {
       try {
         localStorage.setItem("rcg-nav-theme", themeSelect.value);
-        window.RCG_setNavTheme?.(themeSelect.value);
+        window.RCG_setSiteTheme?.(themeSelect.value);
         status.textContent = "Site theme saved for this browser.";
         status.classList.remove("error");
       } catch {

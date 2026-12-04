@@ -1,0 +1,223 @@
+:root {
+  color-scheme: dark;
+  --rcg-page-bg: #0f172a;
+  --rcg-page-glow: #1e293b;
+  --rcg-page-card: rgba(15, 23, 42, 0.8);
+  --rcg-page-card-alt: rgba(15, 23, 42, 0.6);
+  --rcg-page-border: rgba(255, 255, 255, 0.1);
+  --rcg-page-control-bg: rgba(15, 23, 42, 0.9);
+  --rcg-page-control-border: #475569;
+  --rcg-page-text: #f8fafc;
+  --rcg-page-muted: #94a3b8;
+  --rcg-page-accent: #6366f1;
+  --rcg-page-accent-alt: #a855f7;
+  --rcg-page-accent-light: #a5b4fc;
+  --rcg-page-accent-soft: rgba(99, 102, 241, 0.2);
+}
+
+:root[data-rcg-theme="ocean"] {
+  --rcg-page-bg: #071a22;
+  --rcg-page-glow: #155e75;
+  --rcg-page-card: rgba(8, 32, 43, 0.88);
+  --rcg-page-card-alt: rgba(8, 32, 43, 0.72);
+  --rcg-page-border: rgba(103, 232, 249, 0.2);
+  --rcg-page-control-bg: rgba(8, 32, 43, 0.94);
+  --rcg-page-control-border: #0e7490;
+  --rcg-page-text: #ecfeff;
+  --rcg-page-muted: #a5f3fc;
+  --rcg-page-accent: #0891b2;
+  --rcg-page-accent-alt: #22d3ee;
+  --rcg-page-accent-light: #67e8f9;
+  --rcg-page-accent-soft: rgba(8, 145, 178, 0.2);
+}
+
+:root[data-rcg-theme="sunset"] {
+  --rcg-page-bg: #211417;
+  --rcg-page-glow: #7c2d12;
+  --rcg-page-card: rgba(53, 29, 32, 0.88);
+  --rcg-page-card-alt: rgba(53, 29, 32, 0.72);
+  --rcg-page-border: rgba(253, 186, 116, 0.2);
+  --rcg-page-control-bg: rgba(53, 29, 32, 0.94);
+  --rcg-page-control-border: #9a3412;
+  --rcg-page-text: #fff7ed;
+  --rcg-page-muted: #fed7aa;
+  --rcg-page-accent: #ea580c;
+  --rcg-page-accent-alt: #e11d48;
+  --rcg-page-accent-light: #fdba74;
+  --rcg-page-accent-soft: rgba(234, 88, 12, 0.2);
+}
+
+:root[data-rcg-theme="forest"] {
+  --rcg-page-bg: #091b12;
+  --rcg-page-glow: #166534;
+  --rcg-page-card: rgba(16, 40, 29, 0.88);
+  --rcg-page-card-alt: rgba(16, 40, 29, 0.72);
+  --rcg-page-border: rgba(134, 239, 172, 0.2);
+  --rcg-page-control-bg: rgba(16, 40, 29, 0.94);
+  --rcg-page-control-border: #166534;
+  --rcg-page-text: #f0fdf4;
+  --rcg-page-muted: #bbf7d0;
+  --rcg-page-accent: #16a34a;
+  --rcg-page-accent-alt: #4ade80;
+  --rcg-page-accent-light: #86efac;
+  --rcg-page-accent-soft: rgba(22, 163, 74, 0.2);
+}
+
+:root[data-rcg-theme="light"] {
+  color-scheme: light;
+  --rcg-page-bg: #eff6ff;
+  --rcg-page-glow: #c7d2fe;
+  --rcg-page-card: rgba(255, 255, 255, 0.88);
+  --rcg-page-card-alt: rgba(226, 232, 240, 0.8);
+  --rcg-page-border: rgba(51, 65, 85, 0.18);
+  --rcg-page-control-bg: rgba(255, 255, 255, 0.94);
+  --rcg-page-control-border: #94a3b8;
+  --rcg-page-text: #0f172a;
+  --rcg-page-muted: #475569;
+  --rcg-page-accent: #4f46e5;
+  --rcg-page-accent-alt: #7c3aed;
+  --rcg-page-accent-light: #4338ca;
+  --rcg-page-accent-soft: rgba(99, 102, 241, 0.12);
+}
+
+.rcg-home-page {
+  background-color: var(--rcg-page-bg);
+  background-image: radial-gradient(circle at top right, var(--rcg-page-glow), var(--rcg-page-bg));
+  color: var(--rcg-page-text);
+}
+
+.rcg-home-page .pointer-text {
+  background: linear-gradient(135deg, var(--rcg-page-accent), var(--rcg-page-accent-alt));
+  box-shadow: 0 10px 25px var(--rcg-page-accent-soft);
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-home-page .container {
+  background: var(--rcg-page-card);
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-home-page h1 {
+  background-image: linear-gradient(to bottom, var(--rcg-page-text), var(--rcg-page-muted));
+}
+
+.rcg-home-page .description,
+.rcg-home-page .version-date,
+.rcg-home-page .site-sync-status,
+.rcg-home-page .toast-close,
+.rcg-home-page .toast-fix,
+.rcg-home-page .btn-toast-dismiss {
+  color: var(--rcg-page-muted);
+}
+
+.rcg-home-page .btn-redirect {
+  background: linear-gradient(135deg, var(--rcg-page-accent), var(--rcg-page-accent-alt));
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-home-page .changelog-wrapper {
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-home-page .changelog-toggle,
+.rcg-home-page .btn-toast-dismiss {
+  background: var(--rcg-page-accent-soft);
+  border-color: var(--rcg-page-border);
+  color: var(--rcg-page-text);
+}
+
+.rcg-home-page .changelog-toggle:hover:not(:disabled),
+.rcg-home-page .toast-close:hover,
+.rcg-home-page .btn-toast-dismiss:hover {
+  background: var(--rcg-page-accent-soft);
+  color: var(--rcg-page-text);
+}
+
+.rcg-home-page .badge {
+  background: var(--rcg-page-accent-soft);
+  border-color: var(--rcg-page-border);
+  color: var(--rcg-page-accent-light);
+}
+
+.rcg-home-page .spinner {
+  border-top-color: var(--rcg-page-accent-alt);
+}
+
+.rcg-home-page .changelog-content::-webkit-scrollbar-thumb {
+  background: var(--rcg-page-border);
+}
+
+.rcg-home-page .version-item {
+  background: var(--rcg-page-card-alt);
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-home-page .version-tag,
+.rcg-home-page .site-link,
+.rcg-home-page :focus-visible {
+  color: var(--rcg-page-accent-light);
+}
+
+.rcg-home-page .version-changes,
+.rcg-home-page .toast-body {
+  color: var(--rcg-page-text);
+}
+
+.rcg-home-page .error-toast {
+  background: var(--rcg-page-card);
+  border-color: var(--rcg-page-border);
+}
+
+.rcg-settings-page {
+  background: radial-gradient(ellipse at 50% 0, var(--rcg-page-glow) 0, transparent 48%),
+    linear-gradient(145deg, var(--rcg-page-bg), var(--rcg-page-bg) 55%, var(--rcg-page-bg));
+  color: var(--rcg-page-text);
+}
+
+.rcg-settings-page .eyebrow,
+.rcg-settings-page select:focus-visible,
+.rcg-settings-page input:focus-visible,
+.rcg-settings-page .back-link:focus-visible {
+  color: var(--rcg-page-accent-light);
+}
+
+.rcg-settings-page .intro,
+.rcg-settings-page .help {
+  color: var(--rcg-page-muted);
+}
+
+.rcg-settings-page .back-link {
+  border-color: var(--rcg-page-control-border);
+  background: var(--rcg-page-accent-soft);
+  color: var(--rcg-page-text);
+}
+
+.rcg-settings-page .back-link:hover {
+  border-color: var(--rcg-page-accent-light);
+  background: var(--rcg-page-accent-soft);
+}
+
+.rcg-settings-page .setting-card {
+  border-color: var(--rcg-page-border);
+  background: linear-gradient(135deg, var(--rcg-page-card), var(--rcg-page-card-alt));
+}
+
+.rcg-settings-page select {
+  border-color: var(--rcg-page-control-border);
+  background: var(--rcg-page-control-bg);
+  color: var(--rcg-page-text);
+}
+
+.rcg-settings-page .switch {
+  border-color: var(--rcg-page-control-border);
+  background: var(--rcg-page-card-alt);
+}
+
+.rcg-settings-page .switch:checked {
+  border-color: var(--rcg-page-accent-light);
+  background: var(--rcg-page-accent);
+}
+
+.rcg-settings-page #save-status {
+  color: var(--rcg-page-accent-light);
+}

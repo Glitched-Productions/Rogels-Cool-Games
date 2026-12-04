@@ -195,16 +195,18 @@
   const host = document.createElement("div");
   host.id = "rcg-navigation";
   host.style.cssText = "position:fixed;inset:0 0 auto;z-index:2147483647;pointer-events:none";
-  const navThemes = ["midnight", "ocean", "sunset", "forest", "light"];
-  const getNavTheme = () => {
+  const siteThemes = ["midnight", "ocean", "sunset", "forest", "light"];
+  const getSiteTheme = () => {
     try {
       const savedTheme = localStorage.getItem("rcg-nav-theme");
-      return navThemes.includes(savedTheme) ? savedTheme : "midnight";
+      return siteThemes.includes(savedTheme) ? savedTheme : "midnight";
     } catch {
       return "midnight";
     }
   };
-  host.setAttribute("theme", getNavTheme());
+  const initialTheme = getSiteTheme();
+  document.documentElement.setAttribute("data-rcg-theme", initialTheme);
+  host.setAttribute("theme", initialTheme);
   const shadow = host.attachShadow({ mode: "open" });
 
   shadow.innerHTML = `
@@ -697,8 +699,10 @@
     <button class="edge" type="button" aria-label="Show navigation">${icons.menuDown}<span>Menu</span></button>
   `;
   document.body.appendChild(host);
-  window.RCG_setNavTheme = theme => {
-    if (navThemes.includes(theme)) host.setAttribute("theme", theme);
+  window.RCG_setSiteTheme = theme => {
+    if (!siteThemes.includes(theme)) return;
+    document.documentElement.setAttribute("data-rcg-theme", theme);
+    host.setAttribute("theme", theme);
   };
 
   const panel = shadow.querySelector(".panel");
