@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading game - Rogels Cool Games</title>
+  <style>
+    html,body,#rcg-game-frame{width:100%;height:100%;margin:0;border:0;overflow:hidden}
+    #rcg-game-frame{display:block}
+    #rcg-game-error{position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:#0f172a;color:#fff;font:16px system-ui;text-align:center}
+    #rcg-game-error[hidden]{display:none}
+    #rcg-game-error a{color:#a5b4fc}
+  </style>
+</head>
+<body>
+  <iframe id="rcg-game-frame" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  <main id="rcg-game-error" hidden>
+    <strong>Game not found</strong>
+    <a href="index.html">Return to Rogels Cool Games</a>
+  </main>
+  <script src="site-nav.js" defer></script>
+</body>
+</html>
