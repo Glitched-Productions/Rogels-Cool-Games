@@ -89,6 +89,35 @@
     }
   }
 
+  let pageTitle = document.title;
+  let tabDisguiseEnabled = false;
+  const tabIconId = "rcg-tab-disguise-icon";
+  window.RCG_setTabDisguise = enabled => {
+    tabDisguiseEnabled = enabled;
+    document.title = enabled ? "Home - Classroom" : pageTitle;
+    document.getElementById(tabIconId)?.remove();
+    if (enabled) {
+      const icon = document.createElement("link");
+      icon.id = tabIconId;
+      icon.rel = "icon";
+      icon.type = "image/svg+xml";
+      icon.href = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4285f4"/><path d="M12 17h40v30H12z" fill="#fff"/><path d="M18 23h28v5H18zm0 10h18v5H18z" fill="#4285f4"/></svg>')}`;
+      document.head.appendChild(icon);
+    }
+  };
+  try {
+    tabDisguiseEnabled = localStorage.getItem("rcg-tab-disguise") === "true";
+  } catch {
+    // The setting control reports storage errors; keep the page's normal title here.
+  }
+  window.RCG_setTabDisguise(tabDisguiseEnabled);
+  new MutationObserver(() => {
+    if (tabDisguiseEnabled && document.title !== "Home - Classroom") {
+      pageTitle = document.title;
+      document.title = "Home - Classroom";
+    }
+  }).observe(document.querySelector("title"), { childList: true, subtree: true, characterData: true });
+
   const groups = [
     {
       label: "My Games",
@@ -156,7 +185,7 @@
     <style>
       :host{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc}
       *{box-sizing:border-box}
-      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto;transition:transform .52s cubic-bezier(.22,1,.36,1)}
       .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap;margin-right:4px}
       .tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;flex:1}
       button,a{font:inherit}
@@ -170,7 +199,7 @@
       .panel{display:flex;gap:6px;overflow-x:auto}
       .game-link{display:block;padding:8px 10px;font-size:12px}
       .edge{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
-      .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:15px;padding:0;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+      .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:22px;padding:0;border:0;background:transparent;color:transparent;opacity:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .bar{transform:translateY(calc(-100% + 7px))}
       :host([mode=hover][revealed]) .bar,:host([mode=hover][pinned]) .bar{transform:translateY(0)}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .hover-trigger{display:block}

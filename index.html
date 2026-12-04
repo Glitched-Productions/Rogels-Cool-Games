@@ -25,17 +25,6 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 .btn-redirect:hover{transform:translateY(-2px);box-shadow:0 15px 25px rgba(99,102,241,.3);filter:brightness(1.1)}
 .btn-redirect:active{transform:translateY(0)}
 :focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
-.bookmarklet-box{margin-top:24px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:left}
-.bookmarklet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.bookmarklet-title{font-weight:700;font-size:.95rem}
-.bookmarklet-sub{font-size:.8rem;color:var(--text-muted);margin:0 0 12px;line-height:1.55}
-.bookmarklet-sub kbd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:1px 6px;font-family:inherit;font-size:.75rem;color:#e2e8f0}
-.bookmarklet-actions{display:flex;gap:10px;align-items:center}
-.bookmarklet-drag{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(99,102,241,.15);border:1.5px dashed #818cf8;color:#c7d2fe;font-weight:700;font-size:.9rem;text-decoration:none;cursor:grab;transition:all .2s ease;user-select:none;-webkit-user-select:none}
-.bookmarklet-drag:hover{background:rgba(99,102,241,.28);border-color:#a855f7;color:#fff;transform:translateY(-1px)}
-.bookmarklet-drag:active{cursor:grabbing}
-.btn-copy-code{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text-muted);padding:10px 12px;border-radius:12px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s ease;white-space:nowrap}
-.btn-copy-code:hover{background:rgba(255,255,255,.12);color:#fff}
 .changelog-wrapper{display:block;margin-top:24px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:left;animation:popIn .35s cubic-bezier(.16,1,.3,1)}
 .changelog-wrapper[hidden]{display:none}
 @keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -90,19 +79,6 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0PjbIq_jiuEaonEv3_zJEEGLMWC-iw1UDGvzKk-EfyPZW6w/viewform" target="_blank" rel="noopener noreferrer" class="btn-redirect">Open Secure Request Form ↗</a>
 
-  <div class="bookmarklet-box">
-    <div class="bookmarklet-header"><span class="bookmarklet-title">📌 Tab Disguise Bookmarklet</span></div>
-    <p class="bookmarklet-sub">
-      1. Show your bookmarks bar (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>).<br>
-      2. Drag the button below up onto your bookmarks bar.<br>
-      3. Click it on your bookmarks bar whenever you enter the site to rename the tab to <strong>Home - Classroom</strong>.
-    </p>
-    <div class="bookmarklet-actions">
-      <a class="bookmarklet-drag" id="bookmarkletLink" draggable="true" href="#">⠿ Home - Classroom</a>
-      <button type="button" class="btn-copy-code" id="copyBookmarkletBtn">Copy Code</button>
-    </div>
-  </div>
-
   <div class="changelog-wrapper" id="changelogWrapper">
     <button type="button" class="changelog-toggle" id="changelogBtn" aria-expanded="false" aria-controls="changelogList" disabled>
       <span id="buttonTitleText"><span class="spinner"></span>Loading changelog...</span>
@@ -133,39 +109,6 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 
 <script>
 const $ = id => document.getElementById(id);
-
-/* ---------- Bookmarklet ---------- */
-// One source of truth: the link href and the copied text can no longer drift apart.
-const BOOKMARKLET_CODE = "javascript:(function(){try{var d=document,i='https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-classroom.svg';d.querySelectorAll(\"link[rel*='icon']\").forEach(function(n){n.remove()});var l=d.createElement('link');l.rel='shortcut icon';l.type='image/svg+xml';l.href=i;d.head.appendChild(l);d.title='Home - Classroom';}catch(e){}})();void 0;";
-const bmLink = $("bookmarkletLink");
-bmLink.setAttribute("href", BOOKMARKLET_CODE);
-bmLink.addEventListener("click", e => {
-  e.preventDefault();
-  alert("Drag this button up to your bookmarks bar instead of clicking it here!");
-});
-
-const copyBtn = $("copyBookmarkletBtn");
-function legacyCopy(text) {
-  const ta = document.createElement("textarea");
-  ta.value = text; ta.setAttribute("readonly", "");
-  ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-  document.body.appendChild(ta); ta.select();
-  let ok = false;
-  try { ok = document.execCommand("copy"); } catch {}
-  ta.remove();
-  return ok;
-}
-copyBtn.addEventListener("click", async () => {
-  let ok = false;
-  try { await navigator.clipboard.writeText(BOOKMARKLET_CODE); ok = true; }
-  catch { ok = legacyCopy(BOOKMARKLET_CODE); } // clipboard API is blocked inside Google Sites iframes
-  if (ok) {
-    copyBtn.textContent = "Copied!";
-    setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 2000);
-  } else {
-    prompt("Copy this bookmarklet URL and paste it as a new bookmark's URL:", BOOKMARKLET_CODE);
-  }
-});
 
 /* ---------- Changelog ---------- */
 const REMOTE_CHANGELOG_URL = "https://script.google.com/macros/s/AKfycbz3z67pX2cyDb8-fiHrWaV0P5zoUE3qVJAEXJJO6drD5M78uArYHjLpMN3kR_CsyhWInA/exec";

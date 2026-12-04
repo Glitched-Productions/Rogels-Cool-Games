@@ -13,6 +13,8 @@
     .intro{margin:0 0 24px;color:#cbd5e1}
     label{display:grid;gap:8px;font-weight:650}
     select{width:100%;padding:12px;border:1px solid #475569;border-radius:9px;background:#0f172a;color:#fff;font:inherit}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+    .toggle-row input{width:46px;height:26px;margin:0;accent-color:#6366f1;cursor:pointer}
     .help{margin:10px 0 0;color:#94a3b8;font-size:.92rem}
     #save-status{min-height:1.5em;margin:16px 0 0;color:#86efac}
     #save-status.error{color:#fca5a5}
@@ -30,15 +32,22 @@
         <option value="hover">Show when I move to the top</option>
       </select>
     </label>
-    <p class="help">In hover mode, move your pointer to the top edge or tap the Games handle to reveal the bar.</p>
+    <p class="help">In hover mode, move your pointer to the top edge to reveal the bar.</p>
+    <label class="toggle-row" for="tab-disguise">
+      <span>Use “Home - Classroom” tab disguise</span>
+      <input id="tab-disguise" type="checkbox" role="switch">
+    </label>
+    <p class="help">This changes the tab title and icon on pages in this site, and is saved for this browser.</p>
     <p id="save-status" role="status" aria-live="polite"></p>
     <a href="index.html">Back to games</a>
   </main>
   <script>
     const modeSelect = document.getElementById("nav-mode");
+    const disguiseSelect = document.getElementById("tab-disguise");
     const status = document.getElementById("save-status");
     try {
       modeSelect.value = localStorage.getItem("rcg-nav-mode") === "hover" ? "hover" : "always";
+      disguiseSelect.checked = localStorage.getItem("rcg-tab-disguise") === "true";
     } catch {
       status.textContent = "Could not read your saved setting. Changes may not persist.";
       status.classList.add("error");
@@ -47,6 +56,18 @@
       try {
         localStorage.setItem("rcg-nav-mode", modeSelect.value);
         status.textContent = "Setting saved for this browser.";
+        status.classList.remove("error");
+      } catch {
+        status.textContent = "Could not save your setting. Check your browser storage permissions.";
+        status.classList.add("error");
+      }
+    });
+    disguiseSelect.addEventListener("change", () => {
+      const enabled = disguiseSelect.checked;
+      try {
+        localStorage.setItem("rcg-tab-disguise", String(enabled));
+        window.RCG_setTabDisguise?.(enabled);
+        status.textContent = "Tab appearance saved for this browser.";
         status.classList.remove("error");
       } catch {
         status.textContent = "Could not save your setting. Check your browser storage permissions.";
