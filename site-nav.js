@@ -156,7 +156,7 @@
     <style>
       :host{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc}
       *{box-sizing:border-box}
-      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto;transition:transform .2s ease}
+      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
       .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap;margin-right:4px}
       .tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;flex:1}
       button,a{font:inherit}
@@ -166,15 +166,11 @@
       .tab[aria-pressed=true]{border-color:#6366f1}
       .control{padding:7px 9px;border-color:#475569;font-size:12px}
       .hide{font-size:17px;line-height:1;padding:7px 10px}
-      .panel,.settings{position:absolute;top:calc(100% + 6px);right:60px;max-width:min(760px,calc(100vw - 24px));padding:10px;background:rgba(15,23,42,.98);border:1px solid #475569;border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.42);pointer-events:auto}
-      .panel{left:12px;right:auto;display:flex;gap:6px;overflow-x:auto}
+      .panel{position:absolute;top:calc(100% + 6px);left:12px;max-width:min(760px,calc(100vw - 24px));padding:10px;background:rgba(15,23,42,.98);border:1px solid #475569;border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.42);pointer-events:auto}
+      .panel{display:flex;gap:6px;overflow-x:auto}
       .game-link{display:block;padding:8px 10px;font-size:12px}
-      .settings{right:12px;width:min(280px,calc(100vw - 24px));display:grid;gap:12px;font-size:13px}
-      .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-      select{max-width:145px;padding:6px;border-radius:7px;background:#1e293b;color:#fff;border:1px solid #475569;font:inherit}
-      .message{margin:0;color:#fca5a5;font-size:12px}
       .edge{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
-      .hover-trigger{display:none;position:absolute;top:0;left:50%;transform:translateX(-50%);padding:5px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 12px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+      .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:15px;padding:0;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .bar{transform:translateY(calc(-100% + 7px))}
       :host([mode=hover][revealed]) .bar,:host([mode=hover][pinned]) .bar{transform:translateY(0)}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .hover-trigger{display:block}
@@ -182,63 +178,36 @@
       :host([collapsed]) .edge{display:block}
       .edge{display:none}
       @media(max-width:600px){.bar{gap:4px;padding:7px 8px;min-height:50px}.brand{font-size:11px}.tab{padding:7px;font-size:11px}.control{padding:7px;font-size:11px}}
-      @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+      @media(prefers-reduced-motion:reduce){.bar{transition-duration:.01ms}}
     </style>
     <header class="bar" tabindex="-1" aria-label="Game navigation">
       <a class="brand" href="${path("index.html")}">Rogels Cool Games</a>
       <nav class="tabs" aria-label="Game categories">
         ${groups.map((group, index) => `<button class="tab" type="button" data-group="${index}" aria-controls="game-links" aria-pressed="false">${group.label}</button>`).join("")}
       </nav>
-      <button class="control settings-toggle" type="button" aria-expanded="false" aria-label="Navigation settings">⚙</button>
+      <a class="control settings-link" href="${path("settings.html")}" aria-label="Navigation settings">⚙ Settings</a>
+      <button class="control fullscreen" type="button">Enter fullscreen</button>
       <button class="control hide" type="button" aria-label="Hide navigation" title="Hide navigation">−</button>
     </header>
     <button class="hover-trigger" type="button" aria-label="Show game navigation">Games</button>
     <button class="edge" type="button" aria-label="Show navigation">Show menu</button>
     <div class="panel" id="game-links" hidden></div>
-    <section class="settings" hidden aria-label="Navigation settings">
-      <label class="setting-row" for="nav-mode">Navigation display
-        <select id="nav-mode"><option value="hover">Show on hover</option><option value="always">Always show</option></select>
-      </label>
-      <button class="control fullscreen" type="button">Enter fullscreen</button>
-      <p class="message" role="status" hidden></p>
-    </section>
   `;
   document.body.appendChild(host);
 
   const panel = shadow.querySelector(".panel");
   const tabs = [...shadow.querySelectorAll(".tab")];
-  const settings = shadow.querySelector(".settings");
-  const settingsToggle = shadow.querySelector(".settings-toggle");
-  const modeSelect = shadow.querySelector("#nav-mode");
-  const message = shadow.querySelector(".message");
-  const hoverAreas = [shadow.querySelector(".hover-trigger"), shadow.querySelector(".bar"), panel, settings];
+  const hoverAreas = [shadow.querySelector(".hover-trigger"), shadow.querySelector(".bar"), panel];
   let hoverHideTimer;
 
   const getMode = () => {
     try {
-      return localStorage.getItem("rcg-nav-mode-v2") === "hover" ? "hover" : "always";
+      return localStorage.getItem("rcg-nav-mode") === "hover" ? "hover" : "always";
     } catch {
       return "always";
     }
   };
-  const setMode = mode => {
-    host.setAttribute("mode", mode);
-    try {
-      localStorage.setItem("rcg-nav-mode-v2", mode);
-    } catch {
-      message.textContent = "Could not save this setting in your browser.";
-      message.hidden = false;
-    }
-    if (mode === "always") {
-      host.removeAttribute("collapsed");
-      host.removeAttribute("pinned");
-      host.removeAttribute("revealed");
-    } else {
-      host.setAttribute("revealed", "");
-    }
-  };
-  setMode(getMode());
-  modeSelect.value = host.getAttribute("mode");
+  host.setAttribute("mode", getMode());
 
   const revealNavigation = () => {
     clearTimeout(hoverHideTimer);
@@ -250,9 +219,7 @@
       if (host.getAttribute("mode") !== "hover" || host.hasAttribute("pinned")) return;
       host.removeAttribute("revealed");
       panel.hidden = true;
-      settings.hidden = true;
       tabs.forEach(tab => tab.setAttribute("aria-pressed", "false"));
-      settingsToggle.setAttribute("aria-expanded", "false");
     }, 250);
   };
   hoverAreas.forEach(area => {
@@ -282,21 +249,9 @@
       });
       panel.dataset.group = String(selected);
       panel.hidden = false;
-      settings.hidden = true;
-      settingsToggle.setAttribute("aria-expanded", "false");
     });
   });
 
-  settingsToggle.addEventListener("click", () => {
-    settings.hidden = !settings.hidden;
-    panel.hidden = true;
-    tabs.forEach(tab => tab.setAttribute("aria-pressed", "false"));
-    settingsToggle.setAttribute("aria-expanded", String(!settings.hidden));
-  });
-  modeSelect.addEventListener("change", () => {
-    message.hidden = true;
-    setMode(modeSelect.value);
-  });
   shadow.querySelector(".hover-trigger").addEventListener("click", () => {
     revealNavigation();
     host.setAttribute("pinned", "");
@@ -306,7 +261,6 @@
     host.removeAttribute("pinned");
     host.removeAttribute("revealed");
     panel.hidden = true;
-    settings.hidden = true;
   });
   shadow.querySelector(".edge").addEventListener("click", () => {
     host.removeAttribute("collapsed");
@@ -315,13 +269,15 @@
     shadow.querySelector(".bar").focus();
   });
   shadow.querySelector(".fullscreen").addEventListener("click", async () => {
-    message.hidden = true;
+    const fullscreenButton = shadow.querySelector(".fullscreen");
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      message.textContent = "Fullscreen is unavailable in this browser or embed.";
-      message.hidden = false;
+      fullscreenButton.textContent = "Fullscreen unavailable";
+      setTimeout(() => {
+        fullscreenButton.textContent = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+      }, 2000);
     }
   });
   document.addEventListener("fullscreenchange", () => {
