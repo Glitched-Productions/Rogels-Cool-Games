@@ -46,6 +46,19 @@
     <section class="settings-list" aria-label="Site preferences">
       <div class="setting-card setting-head">
         <div>
+          <label class="setting-title" for="nav-theme">Site theme</label>
+          <p class="help">Choose a color theme for the navigation bar and game menus.</p>
+        </div>
+        <select id="nav-theme">
+          <option value="midnight">Midnight</option>
+          <option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option>
+          <option value="forest">Forest</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+      <div class="setting-card setting-head">
+        <div>
           <label class="setting-title" for="nav-mode">Navigation bar</label>
           <p class="help">Keep it visible, or reveal it from the top edge.</p>
         </div>
@@ -76,11 +89,14 @@
     <p id="save-status" role="status" aria-live="polite"></p>
   </main>
   <script>
+    const themeSelect = document.getElementById("nav-theme");
     const modeSelect = document.getElementById("nav-mode");
     const revealZoneSelect = document.getElementById("reveal-zone");
     const disguiseSelect = document.getElementById("tab-disguise");
     const status = document.getElementById("save-status");
     try {
+      const savedTheme = localStorage.getItem("rcg-nav-theme");
+      themeSelect.value = ["midnight", "ocean", "sunset", "forest", "light"].includes(savedTheme) ? savedTheme : "midnight";
       modeSelect.value = localStorage.getItem("rcg-nav-mode") === "hover" ? "hover" : "always";
       const savedZone = localStorage.getItem("rcg-nav-reveal-zone");
       revealZoneSelect.value = ["16", "24", "32"].includes(savedZone) ? savedZone : "24";
@@ -89,6 +105,17 @@
       status.textContent = "Could not read your saved setting. Changes may not persist.";
       status.classList.add("error");
     }
+    themeSelect.addEventListener("change", () => {
+      try {
+        localStorage.setItem("rcg-nav-theme", themeSelect.value);
+        window.RCG_setNavTheme?.(themeSelect.value);
+        status.textContent = "Site theme saved for this browser.";
+        status.classList.remove("error");
+      } catch {
+        status.textContent = "Could not save your setting. Check your browser storage permissions.";
+        status.classList.add("error");
+      }
+    });
     modeSelect.addEventListener("change", () => {
       try {
         localStorage.setItem("rcg-nav-mode", modeSelect.value);

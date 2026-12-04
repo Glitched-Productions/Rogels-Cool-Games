@@ -195,6 +195,16 @@
   const host = document.createElement("div");
   host.id = "rcg-navigation";
   host.style.cssText = "position:fixed;inset:0 0 auto;z-index:2147483647;pointer-events:none";
+  const navThemes = ["midnight", "ocean", "sunset", "forest", "light"];
+  const getNavTheme = () => {
+    try {
+      const savedTheme = localStorage.getItem("rcg-nav-theme");
+      return navThemes.includes(savedTheme) ? savedTheme : "midnight";
+    } catch {
+      return "midnight";
+    }
+  };
+  host.setAttribute("theme", getNavTheme());
   const shadow = host.attachShadow({ mode: "open" });
 
   shadow.innerHTML = `
@@ -209,9 +219,76 @@
         --accent-light: #a5b4fc;
         --text-main: #f8fafc;
         --text-muted: #94a3b8;
+        --accent-strong: #818cf8;
+        --surface-hover: rgba(255, 255, 255, 0.08);
+        --tab-active-bg: rgba(99, 102, 241, 0.18);
+        --tab-active-border: rgba(129, 140, 248, 0.32);
+        --link-text: #e2e8f0;
+        --link-hover-bg: rgba(99, 102, 241, 0.12);
+        --link-hover-border: rgba(129, 140, 248, 0.35);
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         color: var(--text-main);
         -webkit-font-smoothing: antialiased;
+      }
+      :host([theme="ocean"]) {
+        --bg-glass: rgba(8, 24, 34, 0.88);
+        --bg-panel: rgba(10, 30, 42, 0.96);
+        --border-subtle: rgba(125, 211, 252, 0.13);
+        --border-highlight: rgba(125, 211, 252, 0.28);
+        --accent: #0891b2;
+        --accent-glow: rgba(6, 182, 212, 0.25);
+        --accent-light: #67e8f9;
+        --accent-strong: #22d3ee;
+        --tab-active-bg: rgba(8, 145, 178, 0.22);
+        --tab-active-border: rgba(103, 232, 249, 0.38);
+        --link-hover-bg: rgba(8, 145, 178, 0.18);
+        --link-hover-border: rgba(103, 232, 249, 0.38);
+      }
+      :host([theme="sunset"]) {
+        --bg-glass: rgba(35, 18, 24, 0.88);
+        --bg-panel: rgba(42, 22, 30, 0.96);
+        --border-subtle: rgba(253, 186, 116, 0.13);
+        --border-highlight: rgba(253, 186, 116, 0.28);
+        --accent: #ea580c;
+        --accent-glow: rgba(249, 115, 22, 0.25);
+        --accent-light: #fdba74;
+        --accent-strong: #fb923c;
+        --tab-active-bg: rgba(234, 88, 12, 0.2);
+        --tab-active-border: rgba(253, 186, 116, 0.38);
+        --link-hover-bg: rgba(234, 88, 12, 0.16);
+        --link-hover-border: rgba(253, 186, 116, 0.38);
+      }
+      :host([theme="forest"]) {
+        --bg-glass: rgba(12, 29, 23, 0.88);
+        --bg-panel: rgba(17, 39, 30, 0.96);
+        --border-subtle: rgba(134, 239, 172, 0.13);
+        --border-highlight: rgba(134, 239, 172, 0.28);
+        --accent: #16a34a;
+        --accent-glow: rgba(34, 197, 94, 0.24);
+        --accent-light: #86efac;
+        --accent-strong: #4ade80;
+        --tab-active-bg: rgba(22, 163, 74, 0.2);
+        --tab-active-border: rgba(134, 239, 172, 0.38);
+        --link-hover-bg: rgba(22, 163, 74, 0.16);
+        --link-hover-border: rgba(134, 239, 172, 0.38);
+      }
+      :host([theme="light"]) {
+        --bg-glass: rgba(248, 250, 252, 0.94);
+        --bg-panel: rgba(255, 255, 255, 0.98);
+        --border-subtle: rgba(51, 65, 85, 0.15);
+        --border-highlight: rgba(51, 65, 85, 0.25);
+        --accent: #4f46e5;
+        --accent-glow: rgba(79, 70, 229, 0.18);
+        --accent-light: #4338ca;
+        --accent-strong: #6366f1;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --surface-hover: rgba(15, 23, 42, 0.08);
+        --tab-active-bg: rgba(99, 102, 241, 0.12);
+        --tab-active-border: rgba(79, 70, 229, 0.32);
+        --link-text: #1e293b;
+        --link-hover-bg: rgba(99, 102, 241, 0.1);
+        --link-hover-border: rgba(79, 70, 229, 0.35);
       }
       * { box-sizing: border-box; }
       button, a { font: inherit; color: inherit; }
@@ -268,7 +345,7 @@
         width: 30px;
         height: 30px;
         border-radius: 9px;
-        background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+        background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
         box-shadow: 0 2px 10px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
         color: #fff;
         font-size: 14px;
@@ -313,13 +390,13 @@
       }
       .tab:hover {
         color: var(--text-main);
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--surface-hover);
       }
       .tab[aria-selected="true"] {
-        color: #fff;
-        background: rgba(99, 102, 241, 0.18);
-        border-color: rgba(129, 140, 248, 0.32);
-        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+        color: var(--text-main);
+        background: var(--tab-active-bg);
+        border-color: var(--tab-active-border);
+        box-shadow: 0 2px 8px var(--accent-glow);
       }
 
       .tab-arrow {
@@ -356,8 +433,8 @@
         transition: all 0.16s ease;
       }
       .control:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.08);
+        color: var(--text-main);
+        background: var(--surface-hover);
         border-color: var(--border-highlight);
         transform: translateY(-1px);
       }
@@ -421,14 +498,14 @@
         font-size: 16px;
         font-weight: 700;
         letter-spacing: -0.02em;
-        color: #fff;
+        color: var(--text-main);
       }
 
       .panel-badge {
         padding: 2px 8px;
         border-radius: 99px;
-        background: rgba(99, 102, 241, 0.16);
-        border: 1px solid rgba(129, 140, 248, 0.25);
+        background: var(--tab-active-bg);
+        border: 1px solid var(--tab-active-border);
         color: var(--accent-light);
         font-size: 11px;
         font-weight: 600;
@@ -453,8 +530,8 @@
         transition: all 0.15s ease;
       }
       .panel-close:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        background: var(--surface-hover);
+        color: var(--text-main);
       }
 
       /* Game Grid */
@@ -482,7 +559,7 @@
         text-decoration: none;
         font-size: 13px;
         font-weight: 550;
-        color: #e2e8f0;
+        color: var(--link-text);
         transition: all 0.16s cubic-bezier(0.2, 0, 0, 1);
       }
 
@@ -495,9 +572,9 @@
       }
 
       .game-link:hover {
-        background: rgba(99, 102, 241, 0.12);
-        border-color: rgba(129, 140, 248, 0.35);
-        color: #fff;
+        background: var(--link-hover-bg);
+        border-color: var(--link-hover-border);
+        color: var(--text-main);
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       }
@@ -525,7 +602,7 @@
         transition: background 0.15s ease, padding 0.15s ease;
       }
       .edge:hover {
-        background: rgba(99, 102, 241, 0.85);
+        background: var(--accent);
         padding-top: 7px;
       }
 
@@ -620,6 +697,9 @@
     <button class="edge" type="button" aria-label="Show navigation">${icons.menuDown}<span>Menu</span></button>
   `;
   document.body.appendChild(host);
+  window.RCG_setNavTheme = theme => {
+    if (navThemes.includes(theme)) host.setAttribute("theme", theme);
+  };
 
   const panel = shadow.querySelector(".panel");
   const tabs = [...shadow.querySelectorAll(".tab")];
