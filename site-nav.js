@@ -174,8 +174,10 @@
       select{max-width:145px;padding:6px;border-radius:7px;background:#1e293b;color:#fff;border:1px solid #475569;font:inherit}
       .message{margin:0;color:#fca5a5;font-size:12px}
       .edge{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
-      :host([mode=hover]:not([pinned])) .bar{transform:translateY(calc(-100% + 7px))}
-      :host([mode=hover]:not([pinned])):hover .bar,:host([mode=hover]:not([pinned])):focus-within .bar{transform:translateY(0)}
+      .hover-trigger{display:none;position:absolute;top:0;left:50%;transform:translateX(-50%);padding:5px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 12px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+      :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .bar{transform:translateY(calc(-100% + 7px))}
+      :host([mode=hover][revealed]) .bar,:host([mode=hover][pinned]) .bar{transform:translateY(0)}
+      :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .hover-trigger{display:block}
       :host([collapsed]) .bar{transform:translateY(-110%)}
       :host([collapsed]) .edge{display:block}
       .edge{display:none}
@@ -190,6 +192,7 @@
       <button class="control settings-toggle" type="button" aria-expanded="false" aria-label="Navigation settings">⚙</button>
       <button class="control hide" type="button" aria-label="Hide navigation" title="Hide navigation">−</button>
     </header>
+    <button class="hover-trigger" type="button" aria-label="Show game navigation">Games</button>
     <button class="edge" type="button" aria-label="Show navigation">Show menu</button>
     <div class="panel" id="game-links" hidden></div>
     <section class="settings" hidden aria-label="Navigation settings">
@@ -208,25 +211,56 @@
   const settingsToggle = shadow.querySelector(".settings-toggle");
   const modeSelect = shadow.querySelector("#nav-mode");
   const message = shadow.querySelector(".message");
+  const hoverAreas = [shadow.querySelector(".hover-trigger"), shadow.querySelector(".bar"), panel, settings];
+  let hoverHideTimer;
 
   const getMode = () => {
     try {
-      return localStorage.getItem("rcg-nav-mode") === "always" ? "always" : "hover";
+      return localStorage.getItem("rcg-nav-mode-v2") === "hover" ? "hover" : "always";
     } catch {
-      return "hover";
+      return "always";
     }
   };
   const setMode = mode => {
     host.setAttribute("mode", mode);
     try {
-      localStorage.setItem("rcg-nav-mode", mode);
+      localStorage.setItem("rcg-nav-mode-v2", mode);
     } catch {
       message.textContent = "Could not save this setting in your browser.";
       message.hidden = false;
     }
+    if (mode === "always") {
+      host.removeAttribute("collapsed");
+      host.removeAttribute("pinned");
+      host.removeAttribute("revealed");
+    } else {
+      host.setAttribute("revealed", "");
+    }
   };
   setMode(getMode());
   modeSelect.value = host.getAttribute("mode");
+
+  const revealNavigation = () => {
+    clearTimeout(hoverHideTimer);
+    if (host.getAttribute("mode") === "hover") host.setAttribute("revealed", "");
+  };
+  const scheduleHideNavigation = () => {
+    clearTimeout(hoverHideTimer);
+    hoverHideTimer = setTimeout(() => {
+      if (host.getAttribute("mode") !== "hover" || host.hasAttribute("pinned")) return;
+      host.removeAttribute("revealed");
+      panel.hidden = true;
+      settings.hidden = true;
+      tabs.forEach(tab => tab.setAttribute("aria-pressed", "false"));
+      settingsToggle.setAttribute("aria-expanded", "false");
+    }, 250);
+  };
+  hoverAreas.forEach(area => {
+    area.addEventListener("pointerenter", revealNavigation);
+    area.addEventListener("pointerleave", scheduleHideNavigation);
+    area.addEventListener("focusin", revealNavigation);
+    area.addEventListener("focusout", scheduleHideNavigation);
+  });
 
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
@@ -263,16 +297,22 @@
     message.hidden = true;
     setMode(modeSelect.value);
   });
+  shadow.querySelector(".hover-trigger").addEventListener("click", () => {
+    revealNavigation();
+    host.setAttribute("pinned", "");
+  });
   shadow.querySelector(".hide").addEventListener("click", () => {
     host.setAttribute("collapsed", "");
+    host.removeAttribute("pinned");
+    host.removeAttribute("revealed");
     panel.hidden = true;
     settings.hidden = true;
   });
   shadow.querySelector(".edge").addEventListener("click", () => {
     host.removeAttribute("collapsed");
     host.setAttribute("pinned", "");
+    host.setAttribute("revealed", "");
     shadow.querySelector(".bar").focus();
-    setTimeout(() => host.removeAttribute("pinned"), 1500);
   });
   shadow.querySelector(".fullscreen").addEventListener("click", async () => {
     message.hidden = true;
