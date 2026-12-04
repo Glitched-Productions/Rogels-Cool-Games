@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RCG - Quoridor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0e12;
+        }
+        canvas {
+            touch-action: none;
+        }
+        /* Custom glowing shadow effects */
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-slate-100 p-4 overflow-x-hidden">
+
+    <!-- Top Navigation / Header -->
+    <header class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+            <div class="bg-amber-500 text-slate-950 font-extrabold px-3 py-1.5 rounded-md text-sm tracking-wider">Rogel's Cool Quoridor</div>
+            <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">Grid Strategy</h1>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Mode Selector Toggle -->
+            <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-1">
+                <button id="btnModeAI" onclick="setGameMode('ai')" class="bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-md transition">VS Computer</button>
+                <button id="btnModeLocal" onclick="setGameMode('local')" class="text-slate-400 font-bold text-xs px-3 py-1.5 rounded-md transition hover:text-white">Local 2P</button>
+            </div>
+
+            <button onclick="userResign()" class="bg-red-600 hover:bg-red-500 text-white font-bold text-sm px-4 py-2 rounded-lg transition duration-200 shadow-lg shadow-red-600/20">
+                Resign
+            </button>
+            <button onclick="resetGame()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-4 py-2 rounded-lg transition duration-200 shadow-lg shadow-amber-500/20">
+                Restart Match
+            </button>
+            <button onclick="toggleHowToPlay()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm px-3 py-2 rounded-lg transition">
+                Rules
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Panel -->
+    <main class="w-full max-w-6xl flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6">
+        
+        <!-- Left Sidebar Panel: AI Difficulty Controls -->
+        <div id="leftPanel" class="w-full lg:w-72 flex flex-col gap-4">
+            <div id="difficultyControlPanel" class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">AI Difficulty</h3>
+                    <span id="difficultyBadge" class="bg-blue-500/10 text-blue-400 border-blue-500/20 font-extrabold text-[10px] px-2 py-0.5 rounded-full border uppercase tracking-wider">ELO 5000 - NORMAL</span>
+                </div>
+                
+                <input type="range" id="difficultySlider" min="250" max="10000" step="250" value="5000" oninput="updateDifficultyDisplay()" class="w-full accent-amber-500 cursor-pointer h-1 bg-slate-800 rounded-lg appearance-none">
+                
+                <!-- Tick Marks for Presets -->
+                <div class="flex justify-between text-[9px] font-bold text-slate-500 px-1">
+                    <span class="flex flex-col items-start"><span>250</span><span class="text-[8px]">STUPID</span></span>
+                    <span class="flex flex-col items-center"><span>3000</span><span class="text-[8px]">EASY</span></span>
+                    <span class="flex flex-col items-center"><span>6000</span><span class="text-[8px]">HARD</span></span>
+                    <span class="flex flex-col items-end"><span>10000</span><span class="text-[8px]">GOD</span></span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400 leading-tight">
+                    Higher ELO makes the bot look further ahead and block effectively. The bot is programmed to evaluate dynamically and play diversely so games aren't identical. Max ELO plays perfect moves.
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Canvas Board Container -->
+        <div class="relative bg-slate-950 border border-slate-800 rounded-2xl p-4 shadow-2xl flex items-center justify-center shrink-0">
+            <canvas id="gameCanvas" width="540" height="540" class="rounded-xl"></canvas>
+            
+            <!-- Turn & Game Over Overlay alerts -->
+            <div id="winnerOverlay" class="absolute inset-0 bg-slate-950/90 rounded-2xl flex flex-col items-center justify-center hidden z-10">
+                <div id="winnerSubtext" class="text-amber-400 text-lg font-bold uppercase tracking-widest mb-2">Match Concluded</div>
+                <div id="winnerText" class="text-4xl font-extrabold mb-6 text-white text-center px-4">Player 1 Wins!</div>
+                <button onclick="resetGame()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition shadow-lg shadow-amber-500/30 text-lg">
+                    Play Again
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Sidebar Panel: Match Status & Turn Info -->
+        <div id="rightPanel" class="w-full lg:w-72 flex flex-col gap-4">
+            <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col gap-4">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Match Status</h3>
+                
+                <!-- Player 1 Details -->
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/50 border border-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div id="p1Indicator" class="w-4 h-4 rounded-full bg-blue-500 glow-blue animate-pulse"></div>
+                        <div>
+                            <div class="font-bold text-sm">Player 1</div>
+                            <div class="text-xs text-slate-400">Target: Top Row</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-slate-500">Walls Remaining</div>
+                        <div id="p1WallsCount" class="font-extrabold text-amber-400 text-lg">10</div>
+                    </div>
+                </div>
+
+                <!-- Player 2 Details -->
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950/50 border border-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div id="p2Indicator" class="w-4 h-4 rounded-full bg-red-500 glow-red hidden"></div>
+                        <div>
+                            <div id="p2Title" class="font-bold text-sm">Computer AI</div>
+                            <div class="text-xs text-slate-400">Target: Bottom Row</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-slate-500">Walls Remaining</div>
+                        <div id="p2WallsCount" class="font-extrabold text-amber-400 text-lg">10</div>
+                    </div>
+                </div>
+
+                <!-- Turn Indicator Card -->
+                <div id="turnCard" class="bg-blue-950/40 border border-blue-800/50 text-blue-300 p-4 rounded-xl text-center font-semibold text-sm transition-all duration-300">
+                    Loading Game...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rules Modal Drawer Overlay -->
+    <div id="howToPlayModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4 z-50 hidden flex">
+        <div class="bg-slate-900 border border-slate-800 max-w-lg w-full rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+            <button onclick="toggleHowToPlay()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-lg">&times;</button>
+            <h2 class="text-xl font-extrabold mb-4 text-amber-400">How to Play Quoridor</h2>
+            <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                <p><strong>Objective:</strong> Be the first player to move your pawn to any of the 9 spaces on your opponent's baseline row (top row for you, bottom row for opponent).</p>
+                <p><strong>On Your Turn:</strong> You must choose one of two actions:</p>
+                <ul class="list-disc list-inside space-y-1 pl-2">
+                    <li><strong>Move your pawn</strong> one space horizontally or vertically. Jump over an adjacent opponent if they block your path!</li>
+                    <li><strong>Place a wall</strong> to obstruct your opponent. Each player starts with exactly 10 walls.</li>
+                </ul>
+                <p><strong>Wall Placement Rules:</strong></p>
+                <ul class="list-disc list-inside space-y-1 pl-2">
+                    <li>Each wall is exactly <strong>2 squares thick</strong>.</li>
+                    <li>They cannot overlap other placed walls.</li>
+                    <li><strong>Crucial:</strong> You are forbidden from placing any wall that completely cuts off all paths to the goal.</li>
+                </ul>
+            </div>
+            <button onclick="toggleHowToPlay()" class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-lg transition">
+                Got It, Let's Play!
+            </button>
+        </div>
+    </div>
+
+<script>
+    // --- Web Audio Synthesizer For SFX ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+        try {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            const now = audioCtx.currentTime;
+            
+            if (type === 'move') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.15);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'wall') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.setValueAtTime(120, now + 0.1);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(120, now);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'win') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.setValueAtTime(520, now + 0.1);
+                osc.frequency.setValueAtTime(659, now + 0.2);
+                osc.frequency.setValueAtTime(880, now + 0.3);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            }
+        } catch (e) {
+            console.warn("Audio Context blocked or failed:", e);
+        }
+    }
+
+    // --- Core Canvas & Engine Setup ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Grid Configurations
+    const GRID_COUNT = 9;
+    const CELL_SIZE = 46;
+    const WALL_THICKNESS = 12;
+    const PADDING = 24;
+    const TOTAL_BOARD_SIZE = GRID_COUNT * CELL_SIZE + (GRID_COUNT - 1) * WALL_THICKNESS + PADDING * 2;
+    
+    function setupCanvasDPI() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = TOTAL_BOARD_SIZE * dpr;
+        canvas.height = TOTAL_BOARD_SIZE * dpr;
+        canvas.style.width = `${TOTAL_BOARD_SIZE}px`;
+        canvas.style.height = `${TOTAL_BOARD_SIZE}px`;
+        ctx.scale(dpr, dpr);
+    }
+    setupCanvasDPI();
+
+    // --- State Modeling ---
+    let state = {
+        p1: { r: 8, c: 4, wallsCount: 10 },
+        p2: { r: 0, c: 4, wallsCount: 10 },
+        turn: 1, // 1 or 2
+        gameOver: false,
+        gameMode: 'ai', // 'ai' or 'local'
+        aiElo: 5000, 
+        aiDepth: 3, 
+        
+        hWalls: Array(8).fill(null).map(() => Array(8).fill(false)),
+        vWalls: Array(8).fill(null).map(() => Array(8).fill(false)),
+
+        hoveredCell: null,
+        hoveredWall: null,
+        
+        // Track game history to heavily penalize oscillating loops
+        moveHistory: [] 
+    };
+
+    let isThinking = false;
+
+    // --- UI Handlers ---
+    function setGameMode(mode) {
+        if(isThinking) return;
+        state.gameMode = mode;
+        const btnAI = document.getElementById('btnModeAI');
+        const btnLocal = document.getElementById('btnModeLocal');
+        const leftPanel = document.getElementById('leftPanel');
+
+        if (mode === 'ai') {
+            btnAI.className = "bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-md transition";
+            btnLocal.className = "text-slate-400 font-bold text-xs px-3 py-1.5 rounded-md transition hover:text-white";
+            leftPanel.classList.remove('hidden', 'lg:flex');
+            leftPanel.classList.add('flex');
+        } else {
+            btnAI.className = "text-slate-400 font-bold text-xs px-3 py-1.5 rounded-md transition hover:text-white";
+            btnLocal.className = "bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-md transition";
+            leftPanel.classList.add('hidden');
+            leftPanel.classList.remove('flex', 'lg:flex');
+        }
+        resetGame();
+    }
+
+    function updateDifficultyDisplay() {
+        const slider = document.getElementById('difficultySlider');
+        const badge = document.getElementById('difficultyBadge');
+        state.aiElo = parseInt(slider.value);
+
+        // Scaled depths for AI intelligence mapping
+        if (state.aiElo < 1000) state.aiDepth = 1;
+        else if (state.aiElo < 4000) state.aiDepth = 2;
+        else if (state.aiElo < 7000) state.aiDepth = 3;
+        else if (state.aiElo < 9500) state.aiDepth = 4;
+        else state.aiDepth = 5; // God mode search depth
+
+        let presetName = "Stupid";
+        let colorClass = "bg-green-500/10 text-green-400 border-green-500/20";
+        
+        if (state.aiElo < 1000) {
+            presetName = "Stupid";
+        } else if (state.aiElo < 4000) {
+            presetName = "Normal";
+            colorClass = "bg-blue-500/10 text-blue-400 border-blue-500/20";
+        } else if (state.aiElo < 7000) {
+            presetName = "Hard";
+            colorClass = "bg-amber-500/10 text-amber-400 border-amber-500/20";
+        } else if (state.aiElo < 9500) {
+            presetName = "Extreme";
+            colorClass = "bg-red-500/10 text-red-400 border-red-500/20";
+        } else {
+            presetName = "God Mode";
+            colorClass = "bg-purple-500/10 text-purple-400 border-purple-500/20";
+        }
+
+        badge.innerText = `ELO ${state.aiElo} - ${presetName}`;
+        badge.className = `font-extrabold text-[10px] px-2 py-0.5 rounded-full border uppercase tracking-wider ${colorClass}`;
+    }
+
+    function resetGame() {
+        if(isThinking) return;
+        state.p1 = { r: 8, c: 4, wallsCount: 10 };
+        state.p2 = { r: 0, c: 4, wallsCount: 10 };
+        state.turn = 1;
+        state.gameOver = false;
+        state.hWalls = Array(8).fill(null).map(() => Array(8).fill(false));
+        state.vWalls = Array(8).fill(null).map(() => Array(8).fill(false));
+        state.hoveredCell = null;
+        state.hoveredWall = null;
+        state.moveHistory = []; // Reset history
+
+        document.getElementById('winnerOverlay').classList.add('hidden');
+        const p2Title = document.getElementById('p2Title');
+        p2Title.innerText = state.gameMode === 'ai' ? "Computer AI" : "Player 2";
+
+        updateDifficultyDisplay();
+        updateUI();
+        draw();
+    }
+
+    function toggleHowToPlay() {
+        const modal = document.getElementById('howToPlayModal');
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+
+    function updateUI() {
+        document.getElementById('p1WallsCount').innerText = state.p1.wallsCount;
+        document.getElementById('p2WallsCount').innerText = state.p2.wallsCount;
+
+        const turnCard = document.getElementById('turnCard');
+        const p1Ind = document.getElementById('p1Indicator');
+        const p2Ind = document.getElementById('p2Indicator');
+
+        if (state.gameOver) return;
+
+        if (state.turn === 1) {
+            p1Ind.classList.add('animate-pulse', 'glow-blue', 'block');
+            p1Ind.classList.remove('hidden');
+            p2Ind.classList.remove('animate-pulse', 'glow-red');
+            p2Ind.classList.add('hidden');
+
+            turnCard.innerText = "YOUR TURN (PLAYER 1)";
+            turnCard.className = "bg-blue-950/60 border border-blue-800 text-blue-300 p-4 rounded-xl text-center font-extrabold text-sm shadow-md shadow-blue-500/10";
+        } else {
+            p2Ind.classList.add('animate-pulse', 'glow-red', 'block');
+            p2Ind.classList.remove('hidden');
+            p1Ind.classList.remove('animate-pulse', 'glow-blue');
+            p1Ind.classList.add('hidden');
+
+            if (state.gameMode === 'ai') {
+                turnCard.innerText = `AI IS PROJECTING...`;
+                turnCard.className = "bg-amber-950/60 border border-amber-800 text-amber-300 p-4 rounded-xl text-center font-extrabold text-sm animate-pulse";
+            } else {
+                turnCard.innerText = "PLAYER 2'S TURN";
+                turnCard.className = "bg-red-950/60 border border-red-800 text-red-300 p-4 rounded-xl text-center font-extrabold text-sm shadow-md shadow-red-500/10";
+            }
+        }
+    }
+
+    function userResign() {
+        if(state.gameOver) return;
+        let resigner = state.turn === 1 ? "Player 1" : (state.gameMode === 'ai' ? "Player 1" : "Player 2");
+        endGame(resigner === "Player 1" ? 2 : 1, `${resigner} Resigned`);
+    }
+
+    function endGame(winningPlayerNum, reason = "Match Concluded") {
+        state.gameOver = true;
+        isThinking = false;
+        playSound('win');
+        
+        const overlay = document.getElementById('winnerOverlay');
+        const subtext = document.getElementById('winnerSubtext');
+        const text = document.getElementById('winnerText');
+        
+        overlay.classList.remove('hidden');
+        subtext.innerText = reason;
+        
+        if (winningPlayerNum === 1) {
+            text.innerText = "Player 1 Wins!";
+            text.className = "text-4xl font-extrabold mb-6 text-blue-400 text-center px-4";
+        } else {
+            text.innerText = state.gameMode === 'ai' ? "Computer AI Wins!" : "Player 2 Wins!";
+            text.className = "text-4xl font-extrabold mb-6 text-red-400 text-center px-4";
+        }
+        updateUI();
+        draw();
+    }
+
+    // --- Game Logic Engines ---
+    function isWallInBetween(r1, c1, r2, c2) {
+        if (r1 === r2) {
+            const minC = Math.min(c1, c2);
+            if (minC >= 0 && minC < 8) {
+                if (r1 < 8 && state.vWalls[r1][minC]) return true;
+                if (r1 > 0 && state.vWalls[r1-1][minC]) return true;
+            }
+        } else if (c1 === c2) {
+            const minR = Math.min(r1, r2);
+            if (minR >= 0 && minR < 8) {
+                if (c1 < 8 && state.hWalls[minR][c1]) return true;
+                if (c1 > 0 && state.hWalls[minR][c1-1]) return true;
+            }
+        }
+        return false;
+    }
+
+    function getValidPawnSteps(r, c) {
+        const steps = [];
+        const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (const [dr, dc] of directions) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (nr >= 0 && nr < GRID_COUNT && nc >= 0 && nc < GRID_COUNT) {
+                if (!isWallInBetween(r, c, nr, nc)) {
+                    steps.push({r: nr, c: nc, dr, dc});
+                }
+            }
+        }
+        return steps;
+    }
+
+    function getValidPawnMoves(playerNum) {
+        const player = playerNum === 1 ? state.p1 : state.p2;
+        const opponent = playerNum === 1 ? state.p2 : state.p1;
+        const validMoves = [];
+        
+        const steps = getValidPawnSteps(player.r, player.c);
+        for (const step of steps) {
+            if (step.r === opponent.r && step.c === opponent.c) {
+                // Jump logic
+                const jumpR = step.r + step.dr;
+                const jumpC = step.c + step.dc;
+                if (jumpR >= 0 && jumpR < GRID_COUNT && jumpC >= 0 && jumpC < GRID_COUNT && !isWallInBetween(step.r, step.c, jumpR, jumpC)) {
+                    validMoves.push({ r: jumpR, c: jumpC });
+                } else {
+                    // Diagonal jump
+                    const diagonals = (step.dr !== 0) ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+                    for (const [ddr, ddc] of diagonals) {
+                        const diagR = step.r + ddr;
+                        const diagC = step.c + ddc;
+                        if (diagR >= 0 && diagR < GRID_COUNT && diagC >= 0 && diagC < GRID_COUNT) {
+                            if (!isWallInBetween(step.r, step.c, diagR, diagC)) {
+                                validMoves.push({ r: diagR, c: diagC });
+                            }
+                        }
+                    }
+                }
+            } else {
+                validMoves.push({ r: step.r, c: step.c });
+            }
+        }
+        return validMoves;
+    }
+
+    function canPlaceWall(type, r, c) {
+        if (r < 0 || r >= 8 || c < 0 || c >= 8) return false;
+        const activePlayer = state.turn === 1 ? state.p1 : state.p2;
+        if (activePlayer.wallsCount <= 0) return false;
+
+        if (type === 'h') {
+            if (state.hWalls[r][c] || (c > 0 && state.hWalls[r][c-1]) || (c < 7 && state.hWalls[r][c+1])) return false;
+            if (state.vWalls[r][c]) return false;
+        } else {
+            if (state.vWalls[r][c] || (r > 0 && state.vWalls[r-1][c]) || (r < 7 && state.vWalls[r+1][c])) return false;
+            if (state.hWalls[r][c]) return false;
+        }
+
+        // Anti-Trapping validation
+        if (type === 'h') state.hWalls[r][c] = true;
+        else state.vWalls[r][c] = true;
+
+        const p1Dist = getShortestPathDist(state.p1.r, state.p1.c, 0);
+        const p2Dist = getShortestPathDist(state.p2.r, state.p2.c, 8);
+
+        if (type === 'h') state.hWalls[r][c] = false;
+        else state.vWalls[r][c] = false;
+
+        return p1Dist !== -1 && p2Dist !== -1;
+    }
+
+    // High performance BFS distance check
+    function getShortestPathDist(startR, startC, targetR) {
+        let queue = new Int8Array(162); 
+        let head = 0, tail = 0;
+        queue[tail++] = startR;
+        queue[tail++] = startC;
+        
+        let visited = new Uint8Array(81);
+        visited[startR * 9 + startC] = 1;
+        
+        let dist = new Uint8Array(81);
+        dist[startR * 9 + startC] = 0;
+
+        while(head < tail) {
+            let r = queue[head++];
+            let c = queue[head++];
+            
+            if (r === targetR) return dist[r * 9 + c];
+
+            const steps = getValidPawnSteps(r, c);
+            for(let i=0; i<steps.length; i++) {
+                let nr = steps[i].r;
+                let nc = steps[i].c;
+                let idx = nr * 9 + nc;
+                if(!visited[idx]) {
+                    visited[idx] = 1;
+                    dist[idx] = dist[r * 9 + c] + 1;
+                    queue[tail++] = nr;
+                    queue[tail++] = nc;
+                }
+            }
+        }
+        return -1; // No path
+    }
+
+    // Need path nodes to smartly generate blocking walls
+    function getShortestPathNodes(startR, startC, targetR) {
+        let queue = [{r: startR, c: startC, path: []}];
+        let visited = Array(9).fill(0).map(() => Array(9).fill(false));
+        visited[startR][startC] = true;
+
+        while (queue.length > 0) {
+            let curr = queue.shift();
+            if (curr.r === targetR) return curr.path;
+
+            const steps = getValidPawnSteps(curr.r, curr.c);
+            for (let step of steps) {
+                if (!visited[step.r][step.c]) {
+                    visited[step.r][step.c] = true;
+                    queue.push({r: step.r, c: step.c, path: [...curr.path, {r: curr.r, c: curr.c, nr: step.r, nc: step.c}]});
+                }
+            }
+        }
+        return [];
+    }
+
+    function doMove(move) {
+        move.player = state.turn; // Inject player identity for tracking
+        let p = state.turn === 1 ? state.p1 : state.p2;
+        if (move.type === 'pawn') {
+            move.prevR = p.r;
+            move.prevC = p.c;
+            p.r = move.r;
+            p.c = move.c;
+        } else {
+            if (move.wType === 'h') state.hWalls[move.r][move.c] = true;
+            else state.vWalls[move.r][move.c] = true;
+            p.wallsCount--;
+        }
+        
+        state.moveHistory.push(move);
+        state.turn = state.turn === 1 ? 2 : 1;
+    }
+
+    function undoMove() {
+        let move = state.moveHistory.pop();
+        state.turn = state.turn === 1 ? 2 : 1;
+        let p = state.turn === 1 ? state.p1 : state.p2;
+        if (move.type === 'pawn') {
+            p.r = move.prevR;
+            p.c = move.prevC;
+        } else {
+            if (move.wType === 'h') state.hWalls[move.r][move.c] = false;
+            else state.vWalls[move.r][move.c] = false;
+            p.wallsCount++;
+        }
+    }
+
+    // --- Interaction & Rendering ---
+    function getBoardInteraction(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = TOTAL_BOARD_SIZE / rect.width;
+        const scaleY = TOTAL_BOARD_SIZE / rect.height;
+        const bx = (clientX - rect.left) * scaleX - PADDING;
+        const by = (clientY - rect.top) * scaleY - PADDING;
+
+        const u = CELL_SIZE + WALL_THICKNESS;
+
+        const col = Math.floor(bx / u);
+        const row = Math.floor(by / u);
+        const rx = bx % u;
+        const ry = by % u;
+
+        const inCellX = rx < CELL_SIZE;
+        const inGrooveX = rx >= CELL_SIZE;
+        const inCellY = ry < CELL_SIZE;
+        const inGrooveY = ry >= CELL_SIZE;
+
+        if (row >= 0 && row < GRID_COUNT && col >= 0 && col < GRID_COUNT && inCellX && inCellY) {
+            return { type: 'cell', r: row, c: col };
+        }
+        if (inCellX && inGrooveY && row < 8 && col < 9) {
+            let c = col < 8 ? col : 7; // Clamp to rightmost valid intersection
+            return { type: 'wall', wType: 'h', r: row, c: c };
+        }
+        if (inGrooveX && inCellY && col < 8 && row < 9) {
+            let r = row < 8 ? row : 7; // Clamp to bottommost
+            return { type: 'wall', wType: 'v', r: r, c: col };
+        }
+        if (inGrooveX && inGrooveY && row < 8 && col < 8) {
+            return { type: 'wall', wType: 'h', r: row, c: col }; // Default corner to horizontal
+        }
+        return null;
+    }
+
+    function handleInput(e, isClick) {
+        if (state.gameOver || isThinking) return;
+        if (state.gameMode === 'ai' && state.turn === 2) return;
+
+        let clientX = e.clientX;
+        let clientY = e.clientY;
+        if (e.touches && e.touches.length > 0) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else if (e.changedTouches && e.changedTouches.length > 0) {
+            clientX = e.changedTouches[0].clientX;
+            clientY = e.changedTouches[0].clientY;
+        }
+
+        const interact = getBoardInteraction(clientX, clientY);
+        
+        state.hoveredCell = null;
+        state.hoveredWall = null;
+
+        if (interact) {
+            if (interact.type === 'cell') {
+                state.hoveredCell = { r: interact.r, c: interact.c };
+                if (isClick) {
+                    const validMoves = getValidPawnMoves(state.turn);
+                    if (validMoves.some(m => m.r === interact.r && m.c === interact.c)) {
+                        doMove({type: 'pawn', r: interact.r, c: interact.c});
+                        playSound('move');
+                        postMoveCheck();
+                    } else {
+                        if(isClick) playSound('error');
+                    }
+                }
+            } else if (interact.type === 'wall') {
+                state.hoveredWall = { type: interact.wType, r: interact.r, c: interact.c };
+                if (isClick) {
+                    if (canPlaceWall(interact.wType, interact.r, interact.c)) {
+                        doMove({type: 'wall', wType: interact.wType, r: interact.r, c: interact.c});
+                        playSound('wall');
+                        postMoveCheck();
+                    } else {
+                        playSound('error');
+                    }
+                }
+            }
+        }
+        draw();
+    }
+
+    canvas.addEventListener('mousemove', e => handleInput(e, false));
+    canvas.addEventListener('click', e => handleInput(e, true));
+    canvas.addEventListener('touchstart', e => handleInput(e, false), {passive: true});
+    canvas.addEventListener('touchend', e => {
+        handleInput(e, true);
+        e.preventDefault(); 
+    }, {passive: false});
+
+
+    function postMoveCheck() {
+        if (state.p1.r === 0) {
+            endGame(1);
+            return;
+        }
+        if (state.p2.r === 8) {
+            endGame(2);
+            return;
+        }
+        updateUI();
+        draw();
+
+        if (state.gameMode === 'ai' && state.turn === 2) {
+            isThinking = true;
+            setTimeout(executeAIMove, 50); // slight delay to allow UI to update to "PROJECTING..."
+        }
+    }
+
+
+    // --- AI Brain (Minimax with Alpha Beta Pruning, History, & Diversity) ---
+    
+    function evaluateBoard() {
+        const p1Dist = getShortestPathDist(state.p1.r, state.p1.c, 0);
+        const p2Dist = getShortestPathDist(state.p2.r, state.p2.c, 8);
+        
+        // Impossible states
+        if (p1Dist === -1) return 9999; 
+        if (p2Dist === -1) return -9999;
+        if (p2Dist === 0) return 9999;
+        if (p1Dist === 0) return -9999;
+
+        // Base evaluation: Difference in shortest path logic (10 points per step)
+        let score = (p1Dist - p2Dist) * 10;
+        
+        // Remaining walls bonus
+        score += (state.p2.wallsCount - state.p1.wallsCount) * 1.5;
+
+        // --- LAYERED TIE-BREAKERS TO PREVENT LOOPING/OSCILLATION ---
+        
+        // 1. Physical Progression tie-breaker (favors moving toward goal even if shortest path length is the same sideways)
+        score += (state.p2.r * 0.2); // P2 wants higher row
+        score -= ((8 - state.p1.r) * 0.2); // P1 wants lower row
+
+        // 2. Central preference tie-breaker (favors staying away from edges)
+        score -= (Math.abs(state.p2.c - 4) * 0.05);
+        score += (Math.abs(state.p1.c - 4) * 0.05);
+
+        // 3. History Loop / Backtracking Penalty 
+        let p2BacktrackPenalty = 0;
+        let p1BacktrackPenalty = 0;
+        
+        // Look back through the most recent sequence to check if we are looping
+        let limit = Math.max(0, state.moveHistory.length - 8);
+        for (let i = state.moveHistory.length - 1; i >= limit; i--) {
+            let m = state.moveHistory[i];
+            if (m.type === 'pawn') {
+                // If a player visits a cell they just occupied recently, heavily penalize it 
+                // This forcefully breaks infinite oscillating ties unless moving back is strictly required
+                if (m.player === 2 && m.prevR === state.p2.r && m.prevC === state.p2.c) {
+                    p2BacktrackPenalty += 8; 
+                } else if (m.player === 1 && m.prevR === state.p1.r && m.prevC === state.p1.c) {
+                    p1BacktrackPenalty += 8;
+                }
+            }
+        }
+        score -= p2BacktrackPenalty; // Subtracted because Backtracking for P2 is bad
+        score += p1BacktrackPenalty; // Added because Backtracking for P1 is good for P2
+
+        // 4. Diversity noise
+        let noiseFactor = Math.max(0, 10 - (state.aiElo / 1000));
+        
+        if (state.aiElo === 10000) {
+            noiseFactor = 0; // Purely deterministic best mathematical moves for God Mode
+        }
+
+        score += (Math.random() * noiseFactor) - (noiseFactor / 2);
+
+        return score;
+    }
+
+    function generateSmartMoves(playerNum) {
+        let moves = [];
+        
+        // 1. Pawn Moves (always consider)
+        let pawnMoves = getValidPawnMoves(playerNum);
+        for (let pm of pawnMoves) {
+            moves.push({ type: 'pawn', r: pm.r, c: pm.c });
+        }
+
+        const p = playerNum === 1 ? state.p1 : state.p2;
+        if (p.wallsCount > 0) {
+            // To be smart & fast, we only generate walls that block the opponent's current shortest path.
+            let oppStartR = playerNum === 1 ? state.p2.r : state.p1.r;
+            let oppStartC = playerNum === 1 ? state.p2.c : state.p1.c;
+            let oppTarget = playerNum === 1 ? 8 : 0;
+            
+            let oppPath = getShortestPathNodes(oppStartR, oppStartC, oppTarget);
+            
+            let consideredWalls = new Set();
+            for (let step of oppPath) {
+                // If step goes vertical
+                if (step.nr !== step.r) {
+                    let minR = Math.min(step.r, step.nr);
+                    // Try blocking horizontal walls intersecting this path
+                    if (step.c > 0 && canPlaceWall('h', minR, step.c - 1)) consideredWalls.add(`h,${minR},${step.c-1}`);
+                    if (step.c < 8 && canPlaceWall('h', minR, step.c)) consideredWalls.add(`h,${minR},${step.c}`);
+                }
+                // If step goes horizontal
+                else if (step.nc !== step.c) {
+                    let minC = Math.min(step.c, step.nc);
+                    if (step.r > 0 && canPlaceWall('v', step.r - 1, minC)) consideredWalls.add(`v,${step.r-1},${minC}`);
+                    if (step.r < 8 && canPlaceWall('v', step.r, minC)) consideredWalls.add(`v,${step.r},${minC}`);
+                }
+            }
+
+            // Also consider walls near our own player to build corridors or safe zones
+            // only on lower difficulties for variety, or if we have plenty of walls.
+            if (state.aiElo < 5000 && p.wallsCount > 5) {
+                let r = p.r, c = p.c;
+                if(r < 8 && c < 8 && canPlaceWall('h', r, c)) consideredWalls.add(`h,${r},${c}`);
+            }
+
+            for(let w of consideredWalls) {
+                let parts = w.split(',');
+                moves.push({ type: 'wall', wType: parts[0], r: parseInt(parts[1]), c: parseInt(parts[2]) });
+            }
+        }
+
+        // Move ordering: put pawn moves towards the goal first to improve alpha-beta pruning speed
+        if (playerNum === 2) {
+            moves.sort((a,b) => {
+                if(a.type === 'pawn' && b.type === 'pawn') return b.r - a.r; // P2 wants to go down (r=8)
+                return 0;
+            });
+        }
+
+        return moves;
+    }
+
+    function minimax(depth, alpha, beta, maximizingPlayer) {
+        if (depth === 0) return evaluateBoard();
+
+        // Check terminal states early
+        if (state.p1.r === 0) return -9999;
+        if (state.p2.r === 8) return 9999;
+
+        let moves = generateSmartMoves(maximizingPlayer ? 2 : 1);
+        
+        if (moves.length === 0) return evaluateBoard(); // Fallback
+
+        if (maximizingPlayer) {
+            let maxEval = -Infinity;
+            for (let move of moves) {
+                doMove(move);
+                let ev = minimax(depth - 1, alpha, beta, false);
+                undoMove();
+                maxEval = Math.max(maxEval, ev);
+                alpha = Math.max(alpha, ev);
+                if (beta <= alpha) break;
+            }
+            return maxEval;
+        } else {
+            let minEval = Infinity;
+            for (let move of moves) {
+                doMove(move);
+                let ev = minimax(depth - 1, alpha, beta, true);
+                undoMove();
+                minEval = Math.min(minEval, ev);
+                beta = Math.min(beta, ev);
+                if (beta <= alpha) break;
+            }
+            return minEval;
+        }
+    }
+
+    function executeAIMove() {
+        if (state.gameOver) return;
+
+        // Bot resignation check: if hopeless, give up instead of stalling
+        const p1Dist = getShortestPathDist(state.p1.r, state.p1.c, 0);
+        const p2Dist = getShortestPathDist(state.p2.r, state.p2.c, 8);
+        if (state.p2.wallsCount === 0 && p2Dist > p1Dist + 3) {
+            endGame(1, "Computer AI Resigned");
+            return;
+        }
+
+        let moves = generateSmartMoves(2);
+        
+        // STUPID BOT LOGIC: If ELO is very low, chance to just randomly guess a move completely.
+        if (state.aiElo <= 500 && Math.random() < 0.5) {
+             let randomMove = moves[Math.floor(Math.random() * moves.length)];
+             doMove(randomMove);
+             if(randomMove.type === 'pawn') playSound('move');
+             else playSound('wall');
+             isThinking = false;
+             postMoveCheck();
+             return;
+        }
+
+        let bestScore = -Infinity;
+        let bestMovesPool = [];
+
+        // Depth adjusts dynamically to prevent freezing on very complex board states
+        let actualDepth = state.aiDepth;
+        if (state.aiElo < 7000) {
+            // Lower ELO gets scaled down more aggressively to play fast and loose
+            if (moves.length > 20 && actualDepth > 3) actualDepth = 3; 
+        } else {
+            // God mode handles deeper depths but still protects against full browser freeze
+            if (moves.length > 30 && actualDepth > 4) actualDepth = 4;
+        }
+
+        for (let move of moves) {
+            doMove(move);
+            let score = minimax(actualDepth - 1, -Infinity, Infinity, false);
+            undoMove();
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestMovesPool = [move];
+            } else if (Math.abs(score - bestScore) < 0.5) { // Diversity pool
+                bestMovesPool.push(move);
+            }
+        }
+
+        if (bestScore < -50) {
+             // Bot recognizes unavoidable defeat in the horizon
+             endGame(1, "Computer AI Resigned (Hopeless Position)");
+             return;
+        }
+
+        if (bestMovesPool.length > 0) {
+            // Pick randomly from the best comparable moves for diversity
+            let chosenMove = bestMovesPool[Math.floor(Math.random() * bestMovesPool.length)];
+            doMove(chosenMove);
+            if(chosenMove.type === 'pawn') playSound('move');
+            else playSound('wall');
+        }
+
+        isThinking = false;
+        postMoveCheck();
+    }
+
+
+    // --- Painting Logic ---
+
+    function getCellCoords(r, c) {
+        const x = PADDING + c * (CELL_SIZE + WALL_THICKNESS);
+        const y = PADDING + r * (CELL_SIZE + WALL_THICKNESS);
+        return { x, y };
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, TOTAL_BOARD_SIZE, TOTAL_BOARD_SIZE);
+
+        ctx.fillStyle = '#161720';
+        ctx.fillRect(0, 0, TOTAL_BOARD_SIZE, TOTAL_BOARD_SIZE);
+        
+        ctx.fillStyle = '#1e202e';
+        for(let i = 0; i < 8; i++) {
+            const offset = PADDING + (i + 1) * CELL_SIZE + i * WALL_THICKNESS;
+            ctx.fillRect(PADDING, offset, TOTAL_BOARD_SIZE - PADDING * 2, WALL_THICKNESS);
+            ctx.fillRect(offset, PADDING, WALL_THICKNESS, TOTAL_BOARD_SIZE - PADDING * 2);
+        }
+
+        for (let r = 0; r < GRID_COUNT; r++) {
+            for (let c = 0; c < GRID_COUNT; c++) {
+                const { x, y } = getCellCoords(r, c);
+                
+                ctx.fillStyle = '#2a2d3e';
+                
+                if (state.hoveredCell && state.hoveredCell.r === r && state.hoveredCell.c === c && !isThinking) {
+                    ctx.fillStyle = '#3a3f5c';
+                }
+
+                drawRoundRect(ctx, x, y, CELL_SIZE, CELL_SIZE, 6, true, false);
+            }
+        }
+
+        if (!state.gameOver && !isThinking && state.turn === 1) {
+            const validMoves = getValidPawnMoves(state.turn);
+            validMoves.forEach(move => {
+                const { x, y } = getCellCoords(move.r, move.c);
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.7)';
+                ctx.lineWidth = 2;
+                drawRoundRect(ctx, x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4, 6, true, true);
+            });
+        }
+
+        for (let r = 0; r < 8; r++) {
+            for (let c = 0; c < 8; c++) {
+                if (state.hWalls[r][c]) drawWall('h', r, c, '#f59e0b', true);
+                if (state.vWalls[r][c]) drawWall('v', r, c, '#f59e0b', true);
+            }
+        }
+
+        if (state.hoveredWall && !state.gameOver && !isThinking) {
+            const isValid = canPlaceWall(state.hoveredWall.type, state.hoveredWall.r, state.hoveredWall.c);
+            const color = isValid ? 'rgba(245, 158, 11, 0.5)' : 'rgba(239, 68, 68, 0.4)';
+            drawWall(state.hoveredWall.type, state.hoveredWall.r, state.hoveredWall.c, color, false);
+        }
+
+        drawPlayer(1, state.p1.r, state.p1.c);
+        drawPlayer(2, state.p2.r, state.p2.c);
+    }
+
+    function drawWall(type, r, c, color, shadow) {
+        const { x: x1, y: y1 } = getCellCoords(r, c);
+        ctx.fillStyle = color;
+
+        if (shadow) {
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 8;
+        }
+
+        if (type === 'h') {
+            const wx = x1;
+            const wy = y1 + CELL_SIZE;
+            const wWidth = CELL_SIZE * 2 + WALL_THICKNESS;
+            const wHeight = WALL_THICKNESS;
+            drawRoundRect(ctx, wx, wy, wWidth, wHeight, 4, true, false);
+        } else {
+            const wx = x1 + CELL_SIZE;
+            const wy = y1;
+            const wWidth = WALL_THICKNESS;
+            const wHeight = CELL_SIZE * 2 + WALL_THICKNESS;
+            drawRoundRect(ctx, wx, wy, wWidth, wHeight, 4, true, false);
+        }
+
+        ctx.shadowBlur = 0;
+    }
+
+    function drawPlayer(playerNum, r, c) {
+        const { x, y } = getCellCoords(r, c);
+        const cx = x + CELL_SIZE / 2;
+        const cy = y + CELL_SIZE / 2;
+        const radius = CELL_SIZE * 0.35;
+
+        const gradient = ctx.createRadialGradient(cx - 3, cy - 3, 1, cx, cy, radius);
+        if (playerNum === 1) {
+            gradient.addColorStop(0, '#93c5fd');
+            gradient.addColorStop(1, '#1d4ed8');
+            ctx.shadowColor = 'rgba(59, 130, 246, 0.6)';
+        } else {
+            gradient.addColorStop(0, '#fca5a5');
+            gradient.addColorStop(1, '#b91c1c');
+            ctx.shadowColor = 'rgba(239, 68, 68, 0.6)';
+        }
+
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+    }
+
+    function drawRoundRect(ctx, x, y, width, height, radius, fill, stroke) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+        if (fill) ctx.fill();
+        if (stroke) ctx.stroke();
+    }
+
+    // Initialize display on load
+    resetGame();
+</script>
+</body>
+</html>
