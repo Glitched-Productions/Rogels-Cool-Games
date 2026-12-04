@@ -185,7 +185,7 @@
     <style>
       :host{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc}
       *{box-sizing:border-box}
-      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+      .bar{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(148,163,184,.24);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px);pointer-events:auto}
       .brand{color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap;margin-right:4px}
       .tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;flex:1}
       button,a{font:inherit}
@@ -199,7 +199,7 @@
       .panel{display:flex;gap:6px;overflow-x:auto}
       .game-link{display:block;padding:8px 10px;font-size:12px}
       .edge{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
-      .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:22px;padding:0;border:0;background:transparent;color:transparent;opacity:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+      .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:var(--rcg-reveal-zone,24px);padding:0;border:0;background:transparent;color:transparent;opacity:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .bar{transform:translateY(calc(-100% + 7px))}
       :host([mode=hover][revealed]) .bar,:host([mode=hover][pinned]) .bar{transform:translateY(0)}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .hover-trigger{display:block}
@@ -226,6 +226,7 @@
 
   const panel = shadow.querySelector(".panel");
   const tabs = [...shadow.querySelectorAll(".tab")];
+  const bar = shadow.querySelector(".bar");
   const hoverAreas = [shadow.querySelector(".hover-trigger"), shadow.querySelector(".bar"), panel];
   let hoverHideTimer;
 
@@ -238,17 +239,59 @@
   };
   host.setAttribute("mode", getMode());
 
+  try {
+    const savedZone = localStorage.getItem("rcg-nav-reveal-zone");
+    const revealZone = ["16", "24", "32"].includes(savedZone) ? savedZone : "24";
+    host.style.setProperty("--rcg-reveal-zone", `${revealZone}px`);
+  } catch {
+    host.style.setProperty("--rcg-reveal-zone", "24px");
+  }
+  window.RCG_setRevealZone = value => host.style.setProperty("--rcg-reveal-zone", `${value}px`);
+
+  const animateBar = updateState => {
+    const from = getComputedStyle(bar).transform;
+    bar.getAnimations().forEach(animation => animation.cancel());
+    updateState();
+    const to = getComputedStyle(bar).transform;
+    if (from === to) return;
+    const duration = animationsEnabled ? 520 : 1;
+    bar.animate([{ transform: from }, { transform: to }], {
+      duration,
+      easing: "cubic-bezier(.22,1,.36,1)",
+      fill: "both"
+    });
+  };
+  let animationsEnabled = true;
+  try {
+    animationsEnabled = localStorage.getItem("rcg-nav-animation") !== "false";
+  } catch {
+    animationsEnabled = true;
+  }
+  window.RCG_setNavAnimation = enabled => { animationsEnabled = enabled; };
+  window.RCG_setNavMode = mode => {
+    animateBar(() => {
+      host.setAttribute("mode", mode);
+      host.removeAttribute("collapsed");
+      host.removeAttribute("pinned");
+      host.removeAttribute("revealed");
+    });
+  };
+
   const revealNavigation = () => {
     clearTimeout(hoverHideTimer);
-    if (host.getAttribute("mode") === "hover") host.setAttribute("revealed", "");
+    if (host.getAttribute("mode") === "hover" && !host.hasAttribute("revealed")) {
+      animateBar(() => host.setAttribute("revealed", ""));
+    }
   };
   const scheduleHideNavigation = () => {
     clearTimeout(hoverHideTimer);
     hoverHideTimer = setTimeout(() => {
       if (host.getAttribute("mode") !== "hover" || host.hasAttribute("pinned")) return;
-      host.removeAttribute("revealed");
-      panel.hidden = true;
-      tabs.forEach(tab => tab.setAttribute("aria-pressed", "false"));
+      animateBar(() => {
+        host.removeAttribute("revealed");
+        panel.hidden = true;
+        tabs.forEach(tab => tab.setAttribute("aria-pressed", "false"));
+      });
     }, 250);
   };
   hoverAreas.forEach(area => {
@@ -282,20 +325,26 @@
   });
 
   shadow.querySelector(".hover-trigger").addEventListener("click", () => {
-    revealNavigation();
-    host.setAttribute("pinned", "");
+    animateBar(() => {
+      host.setAttribute("revealed", "");
+      host.setAttribute("pinned", "");
+    });
   });
   shadow.querySelector(".hide").addEventListener("click", () => {
-    host.setAttribute("collapsed", "");
-    host.removeAttribute("pinned");
-    host.removeAttribute("revealed");
-    panel.hidden = true;
+    animateBar(() => {
+      host.setAttribute("collapsed", "");
+      host.removeAttribute("pinned");
+      host.removeAttribute("revealed");
+      panel.hidden = true;
+    });
   });
   shadow.querySelector(".edge").addEventListener("click", () => {
-    host.removeAttribute("collapsed");
-    host.setAttribute("pinned", "");
-    host.setAttribute("revealed", "");
-    shadow.querySelector(".bar").focus();
+    animateBar(() => {
+      host.removeAttribute("collapsed");
+      host.setAttribute("pinned", "");
+      host.setAttribute("revealed", "");
+    });
+    bar.focus();
   });
   shadow.querySelector(".fullscreen").addEventListener("click", async () => {
     const fullscreenButton = shadow.querySelector(".fullscreen");
