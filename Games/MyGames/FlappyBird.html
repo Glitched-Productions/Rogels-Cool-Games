@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - Perfect Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Arial Black', Impact, sans-serif;
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            background-color: #70c5ce;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<!-- Custom Modal for Score Cheat -->
+<div id="scoreModal" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #ded895; border: 4px solid #543847; padding: 20px; border-radius: 8px; text-align: center; font-family: 'Press Start 2P', monospace; z-index: 10; box-shadow: 0 8px 16px rgba(0,0,0,0.5);">
+    <p style="font-size: 12px; color: #f3752b; margin-top: 0; text-shadow: 1px 1px 0 #fff;">SET SCORE</p>
+    <p style="font-size: 8px; color: #543847; margin-bottom: 8px;">(1 - 1250)</p>
+    <div style="font-size: 7px; color: #543847; margin-bottom: 12px; line-height: 1.5; text-align: left; background: #f3ecb1; padding: 6px; border: 1px solid #543847; border-radius: 4px;">
+        1000 = Boss Phase 1<br>
+        1050 = Boss Phase 2<br>
+        1100 = Boss Phase 3<br>
+        1150 = Boss Phase 4
+    </div>
+    <input type="number" id="scoreInput" min="1" max="1250" placeholder="1000" style="width: 100px; padding: 5px; font-family: 'Press Start 2P', monospace; font-size: 14px; text-align: center; border: 2px solid #543847; margin-bottom: 15px; outline: none;"><br>
+    <button id="scoreSubmit" style="font-family: 'Press Start 2P', monospace; font-size: 12px; background: #1ba524; color: white; border: 2px solid #fff; border-radius: 4px; padding: 8px 16px; cursor: pointer;">APPLY</button>
+</div>
+
+<script>
+    const cvs = document.getElementById("gameCanvas");
+    const ctx = cvs.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    const scoreModal = document.getElementById("scoreModal");
+    const scoreInput = document.getElementById("scoreInput");
+    const scoreSubmit = document.getElementById("scoreSubmit");
+
+    let frames = 0;
+    const DEGREE = Math.PI / 180;
+    
+    // Viewport scaling variables
+    let scale = 1;
+    let offsetX = 0;
+
+    // Cheat code variables
+    let isPaused = false;
+    let hitboxScale = 1.0;
+    let lPresses = [];
+    
+    let showHitbox = false;
+    let pPresses = [];
+
+    let oPresses = [];
+
+    let gameSpeed = 2; // Dynamic game speed
+
+    // --- ASSET LOADER (From Open Source Repo) ---
+    function loadImg(src) {
+        let img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.src = src;
+        return img;
+    }
+
+    const spriteBg = loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/background-day.png");
+    const spriteFg = loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/base.png");
+    const spritePipe = loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/pipe-green.png");
+    
+    // UI Elements
+    const spriteMsg = loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/message.png"); // Get Ready
+    const spriteGameOver = loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/gameover.png"); // Game Over
+
+    // Bird Animation Frames
+    const birdImg = [
+        loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/yellowbird-downflap.png"),
+        loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/yellowbird-midflap.png"),
+        loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/yellowbird-upflap.png"),
+        loadImg("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/sprites/yellowbird-midflap.png")
+    ];
+
+    // Audio
+    const audioFlap = new Audio("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/audio/wing.wav");
+    const audioScore = new Audio("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/audio/point.wav");
+    const audioHit = new Audio("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/audio/hit.wav");
+    const audioDie = new Audio("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/audio/die.wav");
+    const audioSwoosh = new Audio("https://raw.githubusercontent.com/samuelcust/flappy-bird-assets/master/audio/swoosh.wav");
+
+    function playSound(audioEl) {
+        if(audioEl.readyState >= 2) {
+            audioEl.currentTime = 0;
+            audioEl.play().catch(e => console.log("Audio play blocked"));
+        }
+    }
+
+    // --- GAME STATE ---
+    const state = {
+        current: 0,
+        getReady: 0,
+        game: 1,
+        over: 2
+    };
+
+    // Helper to draw precise rounded rect for custom UI panels
+    function drawRoundRectPath(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+    }
+
+    // --- ENTITIES ---
+    const fg = {
+        h: 112,
+        w: 336, 
+        x: 0,
+        draw: function() {
+            ctx.save();
+            // Ground scrolls and repeats across the entire widescreen width
+            let groundY = cvs.height - this.h * scale;
+            let drawWidth = this.w * scale;
+            let currentX = (this.x * scale) % drawWidth;
+
+            // Render tiled ground to cover full width
+            for (let xPos = currentX - drawWidth; xPos < cvs.width + drawWidth; xPos += drawWidth) {
+                if(spriteFg.complete && spriteFg.naturalWidth !== 0) {
+                    ctx.drawImage(spriteFg, xPos, groundY, drawWidth, this.h * scale);
+                } else {
+                    // Gorgeous 1:1 Ground procedural fallback
+                    ctx.fillStyle = "#ded895"; // Dirt
+                    ctx.fillRect(xPos, groundY, drawWidth, this.h * scale);
+                    ctx.fillStyle = "#73bf2e"; // Grass top
+                    ctx.fillRect(xPos, groundY, drawWidth, 14 * scale);
+                    ctx.fillStyle = "#543847"; // Dark divider line
+                    ctx.fillRect(xPos, groundY + 14 * scale, drawWidth, 3 * scale);
+                    ctx.fillStyle = "#9de64a"; // Bright grass highlight
+                    ctx.fillRect(xPos, groundY, drawWidth, 4 * scale);
+                    
+                    // Cute grass blades
+                    ctx.fillStyle = "#543847";
+                    for(let i = 0; i < drawWidth; i += 16 * scale) {
+                        ctx.fillRect(xPos + i, groundY + 10 * scale, 3 * scale, 4 * scale);
+                    }
+                }
+            }
+            ctx.restore();
+        },
+        update: function() {
+            if(state.current == state.game || state.current == state.getReady) {
+                this.x = (this.x - gameSpeed) % (this.w / 2);
+            }
+        }
+    };
+
+    const bird = {
+        x: 50, y: 150, w: 34, h: 24, radius: 12, 
+        gravity: 0.25, jump: 4.6, speed: 0, rotation: 0,
+        animationIndex: 0,
+
+        draw: function() {
+            let currentBird = birdImg[this.animationIndex];
+            ctx.save();
+            ctx.translate(offsetX + this.x * scale, this.y * scale);
+            ctx.rotate(this.rotation);
+            
+            let drawW = this.w * scale;
+            let drawH = this.h * scale;
+
+            if(currentBird.complete && currentBird.naturalWidth !== 0) {
+                ctx.drawImage(currentBird, -drawW/2, -drawH/2, drawW, drawH);
+            } else {
+                // Procedural pixel-art style yellow bird
+                ctx.fillStyle = "#f3c70f"; 
+                drawRoundRectPath(ctx, -drawW/2, -drawH/2, drawW, drawH, 6 * scale);
+                ctx.fill();
+                ctx.strokeStyle = "#543847";
+                ctx.lineWidth = 2 * scale;
+                ctx.stroke();
+
+                // Eye
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(drawW/4, -drawH/5, 4 * scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = "#000000";
+                ctx.beginPath();
+                ctx.arc(drawW/4 + 1 * scale, -drawH/5, 1.5 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Beak
+                ctx.fillStyle = "#f77033"; 
+                drawRoundRectPath(ctx, drawW/4, -drawH/12, 10 * scale, 8 * scale, 2 * scale);
+                ctx.fill();
+                ctx.stroke();
+
+                // Wing (flaps up/down based on index)
+                ctx.fillStyle = "#ffffff";
+                let flapOffset = (this.animationIndex === 2) ? -2 * scale : 2 * scale;
+                drawRoundRectPath(ctx, -drawW/3, -drawH/6 + flapOffset, 12 * scale, 8 * scale, 3 * scale);
+                ctx.fill();
+                ctx.stroke();
+            }
+            ctx.restore();
+            
+            // Draw Visual Hitbox 
+            if(showHitbox) {
+                ctx.save();
+                let hitRadius = this.radius * hitboxScale * scale;
+                ctx.strokeStyle = (hitboxScale === 1.0) ? "red" : "#00ffff";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(offsetX + this.x * scale - hitRadius, this.y * scale - hitRadius, hitRadius * 2, hitRadius * 2);
+                ctx.restore();
+            }
+        },
+
+        flap: function() {
+            // Keep jump force identical to classic first-load settings (4.6)
+            let currentJump = 4.6;
+            this.speed = -currentJump;
+            playSound(audioFlap);
+        },
+
+        update: function() {
+            let period = state.current == state.getReady ? 10 : 5;
+            if(frames % period == 0 && state.current !== state.over) {
+                this.animationIndex = (this.animationIndex + 1) % birdImg.length;
+            } else if(state.current === state.over) {
+                this.animationIndex = 1; // Freeze mid-flap when dead
+            }
+
+            if(state.current === state.getReady) {
+                this.y = 150 + Math.cos(frames / 10) * 5; 
+                this.rotation = 0 * DEGREE;
+            } else {
+                // Keep gravity identical to classic first-load settings (0.25)
+                let currentGravity = 0.25;
+                this.speed += currentGravity;
+                this.y += this.speed;
+
+                // Ground Collision logic (ground collision remains standard size)
+                if(this.y + this.h/2 >= 512 - fg.h) {
+                    this.y = 512 - fg.h - this.h/2;
+                    if(state.current === state.game) {
+                        state.current = state.over;
+                        score.hitFrame = frames;
+                        score.grounded = true;
+                        score.boardFrame = frames + 10;
+                        playSound(audioHit);
+                        score.checkBest();
+                    } else if (state.current === state.over && !score.grounded) {
+                        // Triggers when falling to the ground after hitting a pipe
+                        score.grounded = true;
+                        score.boardFrame = frames + 10; 
+                    }
+                }
+                
+                // Top Screen Ceiling Collision (Classic Flappy Bird mechanic: hitting top triggers death)
+                if(this.y - this.h/2 <= 0) {
+                    this.y = this.h/2;
+                    if(state.current === state.game) {
+                        pipes.triggerHit();
+                    } else {
+                        this.speed = 0;
+                    }
+                }
+
+                // Smooth rotation physics like the original
+                if (state.current === state.over) {
+                    this.rotation += 5 * DEGREE; // Plummets faster
+                    if (this.rotation > 90 * DEGREE) this.rotation = 90 * DEGREE;
+                } else {
+                    let currentJump = 4.6;
+                    if(this.speed >= currentJump) {
+                        this.rotation += 4 * DEGREE;
+                        if (this.rotation > 90 * DEGREE) this.rotation = 90 * DEGREE;
+                    } else {
+                        this.rotation = -25 * DEGREE;
+                    }
+                }
+            }
+        },
+
+        speedReset: function() {
+            this.speed = 0;
+            this.y = 150;
+            this.rotation = 0;
+        }
+    };
+
+    const pipes = {
+        position: [],
+        w: 52, h: 320, gap: 100,
+        spawnDistanceAccumulator: 200, // Starts high so the first pipe spawns quickly
+
+        draw: function() {
+            ctx.save();
+            for(let i = 0; i < this.position.length; i++) {
+                let p = this.position[i];
+                let currentGap = p.gap || this.gap;
+                let topYPos = p.y;
+                let bottomYPos = p.y + this.h + currentGap;
+
+                let drawX = offsetX + p.x * scale;
+                let drawW = this.w * scale;
+                let drawH = this.h * scale;
+
+                if (p.isCustom) {
+                    // Custom Red Mario-style Pipes for final approach
+                    ctx.fillStyle = "#e86101"; 
+                    ctx.strokeStyle = "#543847"; 
+                    ctx.lineWidth = 2 * scale;
+                    
+                    // Top pipe body & cap
+                    ctx.fillRect(drawX, topYPos * scale, drawW, drawH);
+                    ctx.strokeRect(drawX, topYPos * scale, drawW, drawH);
+                    ctx.fillRect(drawX - 2 * scale, (topYPos + this.h - 24) * scale, drawW + 4 * scale, 24 * scale);
+                    ctx.strokeRect(drawX - 2 * scale, (topYPos + this.h - 24) * scale, drawW + 4 * scale, 24 * scale);
+                    
+                    // Bottom pipe body & cap
+                    ctx.fillRect(drawX, bottomYPos * scale, drawW, drawH);
+                    ctx.strokeRect(drawX, bottomYPos * scale, drawW, drawH);
+                    ctx.fillRect(drawX - 2 * scale, bottomYPos * scale, drawW + 4 * scale, 24 * scale);
+                    ctx.strokeRect(drawX - 2 * scale, bottomYPos * scale, drawW + 4 * scale, 24 * scale);
+                    
+                    // Highlights
+                    ctx.fillStyle = "#ff9966";
+                    ctx.fillRect(drawX + 4 * scale, topYPos * scale, 4 * scale, drawH);
+                    ctx.fillRect(drawX + 4 * scale, bottomYPos * scale, 4 * scale, drawH);
+                }
+                else if(spritePipe.complete && spritePipe.naturalWidth !== 0) {
+                    ctx.save();
+                    ctx.translate(drawX, (topYPos + this.h) * scale);
+                    ctx.scale(1, -1);
+                    ctx.drawImage(spritePipe, 0, 0, drawW, drawH);
+                    ctx.restore();
+                    ctx.drawImage(spritePipe, drawX, bottomYPos * scale, drawW, drawH);
+                } else {
+                    // Perfect procedural retro Green Pipe fallback 
+                    ctx.fillStyle = "#73bf2e"; 
+                    ctx.strokeStyle = "#543847"; 
+                    ctx.lineWidth = 2 * scale;
+
+                    // Top Pipe Cap & Body
+                    ctx.fillRect(drawX, topYPos * scale, drawW, drawH);
+                    ctx.strokeRect(drawX, topYPos * scale, drawW, drawH);
+                    ctx.fillRect(drawX - 2 * scale, (topYPos + this.h - 24) * scale, drawW + 4 * scale, 24 * scale);
+                    ctx.strokeRect(drawX - 2 * scale, (topYPos + this.h - 24) * scale, drawW + 4 * scale, 24 * scale);
+
+                    // Bottom Pipe Cap & Body
+                    ctx.fillRect(drawX, bottomYPos * scale, drawW, drawH);
+                    ctx.strokeRect(drawX, bottomYPos * scale, drawW, drawH);
+                    ctx.fillRect(drawX - 2 * scale, bottomYPos * scale, drawW + 4 * scale, 24 * scale);
+                    ctx.strokeRect(drawX - 2 * scale, bottomYPos * scale, drawW + 4 * scale, 24 * scale);
+
+                    // Authentic Pipe Highlights
+                    ctx.fillStyle = "#9de64a";
+                    ctx.fillRect(drawX + 4 * scale, topYPos * scale, 6 * scale, drawH);
+                    ctx.fillRect(drawX + 4 * scale, bottomYPos * scale, 6 * scale, drawH);
+                }
+                
+                // Draw Visual Hitbox 
+                if(showHitbox) {
+                    ctx.strokeStyle = "red";
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(drawX, topYPos * scale, drawW, drawH);
+                    ctx.strokeRect(drawX, bottomYPos * scale, drawW, drawH);
+                }
+            }
+            ctx.restore();
+        },
+
+        update: function() {
+            if(state.current !== state.game) return;
+
+            // Allow pipe spawning if score < 1000 OR if boss is active and has survived long enough (Phase 3 & Phase 4 Chaos)
+            let pipesAllowed = (score.value < 1000) || (boss.active && boss.activeTimer > 1800);
+
+            if (pipesAllowed) {
+                // Increment distance-based spawning rather than frame checks
+                this.spawnDistanceAccumulator += gameSpeed;
+
+                // Spacing increases slightly at higher speeds to remain 100% playable
+                let targetDistance = 240; 
+
+                if (this.spawnDistanceAccumulator >= targetDistance) {
+                    this.spawnDistanceAccumulator = 0; // Reset accumulator
+
+                    let minY = this.h * -1;     // -320
+                    let maxY = this.h * -0.5;   // -160
+                    let newY = this.h * (Math.random() + 1) * -0.5;
+
+                    // Smoothed progressive clamping that starts at score 0
+                    if (this.position.length > 0) {
+                        let lastY = this.position[this.position.length - 1].y;
+                        
+                        // Linear interpolation factor from score 0 to 999
+                        let clampProgress = Math.min(1, Math.min(score.value, 999) / 999); 
+                        
+                        // Smoothly restricts maximum height jump
+                        let maxJump = 250 - clampProgress * (250 - 70); 
+                        
+                        if (newY > lastY + maxJump) newY = lastY + maxJump;
+                        if (newY < lastY - maxJump) newY = lastY - maxJump;
+                    }
+
+                    newY = Math.max(minY, Math.min(maxY, newY));
+
+                    // Calculate the true screen spawn coordinate dynamically in logical units
+                    let logicalSpawnX = (cvs.width - offsetX) / scale;
+
+                    // Dynamic pipe tightness based on boss phase
+                    let currentGap = 100; // Default gap
+                    if (boss.active) {
+                        if (boss.activeTimer >= 2700) {
+                            currentGap = 125; // Phase 4: 25% easier gap (100 -> 125)
+                        } else if (boss.activeTimer >= 1800) {
+                            currentGap = 120; // Phase 3: 20% easier gap (100 -> 120)
+                        }
+                    }
+
+                    this.position.push({
+                        x: logicalSpawnX,
+                        y: newY,
+                        gap: currentGap,
+                        passed: false,
+                        isCustom: (score.value >= 995 && score.value < 1000)
+                    });
+                }
+            }
+
+            for(let i = 0; i < this.position.length; i++) {
+                let p = this.position[i];
+                let currentGap = p.gap || this.gap;
+                let bottomPipeYPos = p.y + this.h + currentGap;
+
+                // Pipe Collision Logic (Includes the cheat multiplier)
+                let hitRadius = bird.radius * hitboxScale;
+                
+                if(bird.x + hitRadius > p.x && bird.x - hitRadius < p.x + this.w &&
+                   bird.y + hitRadius > p.y && bird.y - hitRadius < p.y + this.h) {
+                    this.triggerHit();
+                }
+                if(bird.x + hitRadius > p.x && bird.x - hitRadius < p.x + this.w &&
+                   bird.y + hitRadius > bottomPipeYPos && bird.y - hitRadius < bottomPipeYPos + this.h) {
+                    this.triggerHit();
+                }
+
+                p.x -= gameSpeed;
+
+                // Exact scoring timing (When bird passes the pipe gap)
+                if(!p.passed && bird.x > p.x + this.w) {
+                    score.value += 1;
+                    p.passed = true;
+                    playSound(audioScore);
+                }
+
+                // Despawn check modified to reflect dynamic logical left edge
+                let logicalDespawnX = -offsetX / scale;
+                if(p.x + this.w <= logicalDespawnX) {
+                    this.position.shift();
+                    i--; // Prevent skipping items after array shift
+                }
+            }
+        },
+
+        triggerHit: function() {
+            state.current = state.over;
+            score.hitFrame = frames;
+            score.grounded = false; 
+            playSound(audioHit);
+            setTimeout(() => playSound(audioDie), 300); 
+            score.checkBest();
+        },
+
+        reset: function() {
+            this.position = [];
+            this.spawnDistanceAccumulator = 200; // Reset accumulator safely
+        }
+    };
+
+    // --- BOSS ENTITY ---
+    const boss = {
+        x: 0, 
+        y: 256, 
+        w: 48, 
+        h: 48,
+        active: false,
+        direction: 1,
+        shootCooldown: 0,
+        currentInterval: 70,
+        flashTimer: 0,
+        propellerAngle: 0,
+        activeTimer: 0, // Keeps track of boss state timing for progressive difficulty phases
+        
+        // Independent Phase 4 Baby Bosses
+        babies: [
+            { y: 130, direction: 1, offsetBehind: 38 }, // Top child (strictly above main boss)
+            { y: 290, direction: -1, offsetBehind: 38 } // Bottom child (strictly below main boss)
+        ],
+        
+        draw: function() {
+            if (!this.active) return;
+            ctx.save();
+            let px = offsetX + this.x * scale;
+            let py = this.y * scale;
+            let s = 4 * scale; // Pixel scale size
+            
+            // --- KOOPA CLOWN CAR HOMAGE ---
+            // Propeller (animated spinning propeller at the bottom)
+            ctx.fillStyle = "#543847";
+            let propW = Math.sin(this.propellerAngle) * 20 * scale;
+            ctx.fillRect(px - propW/2, py + s*6, propW, 3 * scale);
+            ctx.fillRect(px - 1 * scale, py + s*5, 2 * scale, 3 * scale);
+
+            // Main Car Bowl Base
+            ctx.fillStyle = (this.flashTimer > 0) ? "#ff7777" : "#ffffff";
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = 2 * scale;
+            drawRoundRectPath(ctx, px - s*5, py, s*10, s*6, 12 * scale);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Green Rim top
+            ctx.fillStyle = "#1ba524";
+            ctx.fillRect(px - s*6, py - s*2, s*12, s*2);
+            ctx.strokeRect(px - s*6, py - s*2, s*12, s*2);
+            
+            // Animated Clown Car Face Mouth
+            let isTelegraphing = (this.shootCooldown > this.currentInterval - 25 && this.activeTimer >= 300);
+            ctx.fillStyle = (isTelegraphing || this.shootCooldown < 15) ? "#ff0000" : "#000000"; // Opens mouth wide/red on attack warning
+            let mouthH = (isTelegraphing || this.shootCooldown < 15) ? s*2.5 : s*1.2;
+            ctx.fillRect(px - s*2.5, py + s*1.5, s*5, mouthH);
+            ctx.strokeRect(px - s*2.5, py + s*1.5, s*5, mouthH);
+
+            // Animated Clown Car Blushing Cheeks
+            ctx.fillStyle = "#ff8888";
+            ctx.fillRect(px - s*4, py + s*1.5, s*1, s*1);
+            ctx.fillRect(px + s*3, py + s*1.5, s*1, s*1);
+            
+            // Animated Eyes
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(px - s*2.5, py - s*0.8, s*1, s*1.5);
+            ctx.fillRect(px + s*1.5, py - s*0.8, s*1, s*1.5);
+
+            // --- BOWSER/BOSS HOMAGE INSIDE ---
+            // Scaled body and head bobbing independently
+            let bob = Math.sin(frames / 8) * 1.5 * scale;
+            ctx.fillStyle = "#ffcc00"; // Golden Skin
+            ctx.fillRect(px - s*3.5, py - s*7 + bob, s*7, s*5);
+            ctx.strokeRect(px - s*3.5, py - s*7 + bob, s*7, s*5);
+            
+            // Big Angry Eye-brows/Horns
+            ctx.fillStyle = "#ffffff"; // Horns
+            ctx.fillRect(px - s*4.5, py - s*8.5 + bob, s*1.5, s*2);
+            ctx.fillRect(px + s*3, py - s*8.5 + bob, s*1.5, s*2);
+
+            ctx.fillStyle = "#e86101"; // Fiery Hair
+            ctx.fillRect(px - s*2.5, py - s*10 + bob, s*5, s*3.2);
+            ctx.strokeRect(px - s*2.5, py - s*10 + bob, s*5, s*3.2);
+
+            // Bowser Snout/Beak
+            ctx.fillStyle = "#ded895";
+            ctx.fillRect(px - s*2, py - s*4.5 + bob, s*4, s*3.2);
+            ctx.strokeRect(px - s*2, py - s*4.5 + bob, s*4, s*3.2);
+
+            // Bowser Red Pupil (Aggressive)
+            ctx.fillStyle = "#ff0000";
+            ctx.fillRect(px - s*1.5, py - s*6 + bob, s*0.8, s*1.2);
+            ctx.fillRect(px + s*0.7, py - s*6 + bob, s*0.8, s*1.2);
+
+            // --- PHASE 4: TWO LITTLE CHILDREN BOSSES (POSITIONED BEHIND WITH INDEPENDENT POSITIONS) ---
+            if (this.activeTimer >= 2700) {
+                let childConfigs = [
+                    { xOffset: this.babies[0].offsetBehind, yPos: this.babies[0].y }, // Top child
+                    { xOffset: this.babies[1].offsetBehind, yPos: this.babies[1].y }  // Bottom child
+                ];
+
+                for (let c of childConfigs) {
+                    let cpx = px + c.xOffset * scale;
+                    let cpy = c.yPos * scale;
+                    let cs = 2.2 * scale; // Smaller scale for children
+
+                    // Child Propeller
+                    ctx.fillStyle = "#543847";
+                    let cpropW = Math.sin(this.propellerAngle * 1.2) * 10 * scale;
+                    ctx.fillRect(cpx - cpropW/2, cpy + cs*6, cpropW, 2 * scale);
+
+                    // Child Clown Car Base
+                    ctx.fillStyle = (this.flashTimer > 0) ? "#ff7777" : "#ffe680";
+                    ctx.strokeStyle = "#000";
+                    ctx.lineWidth = 1.5 * scale;
+                    drawRoundRectPath(ctx, cpx - cs*5, cpy, cs*10, cs*6, 6 * scale);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Child Green Rim
+                    ctx.fillStyle = "#1ba524";
+                    ctx.fillRect(cpx - cs*6, cpy - cs*2, cs*12, cs*2);
+                    ctx.strokeRect(cpx - cs*6, cpy - cs*2, cs*12, cs*2);
+
+                    // Child Mouth
+                    ctx.fillStyle = isTelegraphing ? "#ff0000" : "#000000";
+                    ctx.fillRect(cpx - cs*2.5, cpy + cs*1.5, cs*5, isTelegraphing ? cs*2.5 : cs*1.2);
+
+                    // Child Eyes & Face
+                    ctx.fillStyle = "#000";
+                    ctx.fillRect(cpx - cs*2, cpy - cs*0.8, cs*1, cs*1.2);
+                    ctx.fillRect(cpx + cs*1, cpy - cs*0.8, cs*1, cs*1.2);
+
+                    // Child Horns
+                    ctx.fillStyle = "#ffcc00";
+                    ctx.fillRect(cpx - cs*2.5, cpy - cs*5, cs*5, cs*3);
+                    ctx.strokeRect(cpx - cs*2.5, cpy - cs*5, cs*5, cs*3);
+
+                    if(showHitbox) {
+                        ctx.strokeStyle = "#ff00ff";
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(cpx - 12*scale, cpy - 12*scale, 24*scale, 24*scale);
+                    }
+                }
+            }
+            
+            if(showHitbox) {
+                ctx.strokeStyle = "red";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(px - (this.w/2)*scale, py - (this.h/2)*scale, this.w*scale, this.h*scale);
+            }
+            ctx.restore();
+        },
+        
+        update: function() {
+            if(state.current !== state.game) return;
+            
+            if (score.value >= 1000) {
+                this.active = true;
+            }
+            
+            if (!this.active) return;
+            
+            // Increment the active fight timer
+            this.activeTimer++;
+
+            // Spin propeller
+            this.propellerAngle += 0.4;
+
+            // Decaying Flash timer
+            if (this.flashTimer > 0) this.flashTimer--;
+
+            // Slide in from right screen edge but STOP directly inside the logical playable view zone!
+            let targetX = 220; // Exact center-right play zone position 
+            if (this.x > targetX) {
+                this.x -= 1.5;
+            } else {
+                this.x = targetX; // Snap in place
+
+                // Check if telegraphing or firing
+                let isTelegraphing = (this.shootCooldown > this.currentInterval - 25 && this.activeTimer >= 300);
+                let isFiring = (this.flashTimer > 0);
+
+                // Stop moving during attack build-up & recoil so wind warnings remain 100% accurate
+                if (!isTelegraphing && !isFiring) {
+                    // Bob up and down 35% faster inside playable limits
+                    this.y += 2.97 * this.direction;
+                    if (this.y < 90 || this.y > 512 - fg.h - 90) {
+                        this.direction *= -1;
+                    }
+                }
+            }
+
+            // --- PHASE 4: INDEPENDENT MOVEMENT FOR CHILDREN (15% FASTER THAN MAIN BOSS) ---
+            if (this.activeTimer >= 2700) {
+                let babySpeed = 2.97 * 1.15; // 15% faster speed = ~3.415 px/frame
+
+                // 1. Top Baby: Moves independently, strictly bounded ABOVE the main boss Y
+                let topMinY = 65;
+                let topMaxY = Math.max(topMinY + 10, this.y - 42);
+                this.babies[0].y += babySpeed * this.babies[0].direction;
+                if (this.babies[0].y < topMinY) {
+                    this.babies[0].y = topMinY;
+                    this.babies[0].direction = 1;
+                } else if (this.babies[0].y > topMaxY) {
+                    this.babies[0].y = topMaxY;
+                    this.babies[0].direction = -1;
+                }
+
+                // 2. Bottom Baby: Moves independently, strictly bounded BELOW the main boss Y
+                let botMaxY = 512 - fg.h - 65;
+                let botMinY = Math.min(botMaxY - 10, this.y + 42);
+                this.babies[1].y += babySpeed * this.babies[1].direction;
+                if (this.babies[1].y < botMinY) {
+                    this.babies[1].y = botMinY;
+                    this.babies[1].direction = 1;
+                } else if (this.babies[1].y > botMaxY) {
+                    this.babies[1].y = botMaxY;
+                    this.babies[1].direction = -1;
+                }
+            }
+            
+            // Direct collision with Boss kills the bird
+            let hitRadius = bird.radius * hitboxScale;
+            if (bird.x + hitRadius > this.x - this.w/2 && bird.x - hitRadius < this.x + this.w/2 &&
+                bird.y + hitRadius > this.y - this.h/2 && bird.y - hitRadius < this.y + this.h/2) {
+                pipes.triggerHit();
+            }
+
+            // Phase 4 Children direct collision
+            if (this.activeTimer >= 2700) {
+                for (let baby of this.babies) {
+                    let bx = this.x + baby.offsetBehind;
+                    let by = baby.y;
+                    let bw = 24;
+                    let bh = 24;
+                    if (bird.x + hitRadius > bx - bw/2 && bird.x - hitRadius < bx + bw/2 &&
+                        bird.y + hitRadius > by - bh/2 && bird.y - hitRadius < by + bh/2) {
+                        pipes.triggerHit();
+                    }
+                }
+            }
+        },
+        
+        reset: function() {
+            this.active = false;
+            this.x = 288 + 100; // Recalculated accurately by resizeCanvas
+            this.y = 210;
+            this.shootCooldown = 0;
+            this.currentInterval = 70;
+            this.flashTimer = 0;
+            this.activeTimer = 0; // Reset active timeline
+            this.babies = [
+                { y: 130, direction: 1, offsetBehind: 38 },
+                { y: 290, direction: -1, offsetBehind: 38 }
+            ];
+        }
+    };
+
+    // Mario-inspired Fireball Boss Obstacles
+    const fireballs = {
+        position: [],
+        radius: 10,
+        
+        // Animated wind warning bar indicating where fireballs will travel
+        drawWarningBar: function(targetY, radius, endX) {
+            ctx.save();
+            let barH = radius * 2 * scale;
+            let barY = targetY * scale - barH / 2;
+            let startX = 0;
+            if (endX === undefined) endX = offsetX + boss.x * scale;
+
+            // Translucent warning fill
+            let pulseAlpha = 0.22 + Math.sin(frames / 3) * 0.1;
+            ctx.fillStyle = `rgba(255, 60, 0, ${pulseAlpha})`;
+            ctx.fillRect(startX, barY, endX - startX, barH);
+
+            // Pulsing warning top and bottom borders
+            ctx.strokeStyle = `rgba(255, 120, 0, 0.7)`;
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.moveTo(startX, barY);
+            ctx.lineTo(endX, barY);
+            ctx.moveTo(startX, barY + barH);
+            ctx.lineTo(endX, barY + barH);
+            ctx.stroke();
+
+            // Horizontal wind lines streaming leftwards to show trajectory
+            ctx.strokeStyle = `rgba(255, 255, 255, 0.8)`;
+            ctx.lineWidth = 2 * scale;
+            ctx.setLineDash([16 * scale, 12 * scale]);
+            ctx.lineDashOffset = -frames * 6 * scale;
+            
+            ctx.beginPath();
+            ctx.moveTo(startX, barY + barH / 2);
+            ctx.lineTo(endX, barY + barH / 2);
+            ctx.stroke();
+
+            ctx.restore();
+        },
+
+        draw: function() {
+            ctx.save();
+
+            // Render visual wind warning bar when boss is telegraphing an attack
+            let isTelegraphing = (boss.active && boss.shootCooldown > boss.currentInterval - 25 && boss.activeTimer >= 300 && boss.x <= 220);
+            if (isTelegraphing) {
+                // Main boss trajectory
+                this.drawWarningBar(boss.y + 12, this.radius, offsetX + boss.x * scale);
+
+                // Phase 4 children trajectories (reflecting independent Y positions)
+                if (boss.activeTimer >= 2700) {
+                    this.drawWarningBar(boss.babies[0].y + 5, 5, offsetX + (boss.x + boss.babies[0].offsetBehind) * scale);
+                    this.drawWarningBar(boss.babies[1].y + 5, 5, offsetX + (boss.x + boss.babies[1].offsetBehind) * scale);
+                }
+            }
+
+            for(let i = 0; i < this.position.length; i++) {
+                let f = this.position[i];
+                let fRadius = f.radius || this.radius;
+                
+                // Draw 8-bit Pixel Art Fireball
+                let px = offsetX + f.x * scale - fRadius * scale;
+                let py = f.y * scale - fRadius * scale;
+                let s = (fRadius * 2 * scale) / 8; // Pixel block size
+                
+                // Fireball sparks smoke tail
+                ctx.fillStyle = "rgba(255, 120, 0, 0.4)";
+                ctx.fillRect(px + s*9, py + s*Math.sin(frames/3 + i)*2, s*3, s*3);
+                ctx.fillRect(px + s*11, py + s*Math.cos(frames/3 + i)*1.5, s*2, s*2);
+
+                // Outer Red blocky shape
+                ctx.fillStyle = "#ff0000";
+                ctx.fillRect(px + s*2, py, s*4, s*8);
+                ctx.fillRect(px, py + s*2, s*8, s*4);
+                
+                // Inner Orange highlight
+                ctx.fillStyle = "#ff8800";
+                ctx.fillRect(px + s*2, py + s*2, s*4, s*4);
+                ctx.fillRect(px + s*3, py + s*1, s*2, s*6);
+                ctx.fillRect(px + s*1, py + s*3, s*6, s*2);
+                
+                // Center Yellow core
+                ctx.fillStyle = "#ffff00";
+                ctx.fillRect(px + s*3, py + s*3, s*2, s*2);
+                
+                // Draw Visual Hitbox 
+                if(showHitbox) {
+                    ctx.strokeStyle = "red";
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(px, py, fRadius * 2 * scale, fRadius * 2 * scale);
+                }
+            }
+            ctx.restore();
+        },
+        
+        update: function() {
+            if(state.current !== state.game) return;
+            
+            // Fireball Spawning logic triggered directly by Boss coordinates and the active phase timer
+            if(boss.active && boss.x <= 220) {
+                boss.shootCooldown++;
+
+                let shootInterval = 70;
+                let fSpeed = 4.8;
+
+                // Difficulty Timeline Progression
+                if (boss.activeTimer < 300) {
+                    // Phase 0: 5-Second Grace period (Boss does nothing)
+                    boss.shootCooldown = 0;
+                    shootInterval = 999;
+                } else if (boss.activeTimer < 900) {
+                    // Phase 1 (Easy): Shoots slow fireballs with larger gaps
+                    shootInterval = 100;
+                    fSpeed = 3.8;
+                } else if (boss.activeTimer < 1800) {
+                    // Phase 2 (Medium): Shoots medium fireballs
+                    shootInterval = 75;
+                    fSpeed = 4.5;
+                } else if (boss.activeTimer < 2700) {
+                    // Phase 3 (Pipes & Fire): 12% less fast attack rate (cooldown ~68 frames)
+                    shootInterval = 68;
+                    fSpeed = 5.0;
+                } else {
+                    // Phase 4 (Boss + 2 Children):
+                    // Main boss is 43% less fast at firing fireballs (cooldown ~105 frames),
+                    // but has 2 little children that fire smaller fireballs on the SAME cooldown!
+                    shootInterval = 105; 
+                    fSpeed = 4.8;
+                }
+
+                boss.currentInterval = shootInterval;
+
+                if (boss.activeTimer >= 300 && boss.shootCooldown >= shootInterval) {
+                    // Main boss fireball
+                    this.position.push({
+                        x: boss.x - 22,
+                        y: boss.y + 12, // Shoots out of the clown car's mouth
+                        speed: fSpeed,
+                        radius: 10,
+                        passed: false
+                    });
+
+                    // Phase 4 Children fireballs (Smaller size: radius = 5, firing strictly from above & below main boss)
+                    if (boss.activeTimer >= 2700) {
+                        // Top child fireball
+                        this.position.push({
+                            x: boss.x + boss.babies[0].offsetBehind - 10,
+                            y: boss.babies[0].y + 5,
+                            speed: fSpeed,
+                            radius: 5,
+                            passed: false
+                        });
+                        // Bottom child fireball
+                        this.position.push({
+                            x: boss.x + boss.babies[1].offsetBehind - 10,
+                            y: boss.babies[1].y + 5,
+                            speed: fSpeed,
+                            radius: 5,
+                            passed: false
+                        });
+                    }
+
+                    boss.shootCooldown = 0;
+                    boss.flashTimer = 10; // flash boss red on fire
+                    playSound(audioFlap); // Retro swoop effect on fire
+                }
+            }
+            
+            for(let i = 0; i < this.position.length; i++) {
+                let f = this.position[i];
+                let fRadius = f.radius || this.radius;
+                
+                // Collision Logic
+                let hitRadius = bird.radius * hitboxScale;
+                let dx = bird.x - f.x;
+                let dy = bird.y - f.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < hitRadius + fRadius) {
+                    pipes.triggerHit(); 
+                }
+                
+                f.x -= f.speed;
+
+                // Score +1 for every fireball successfully dodged
+                if(!f.passed && bird.x > f.x + fRadius) {
+                    score.value += 1;
+                    f.passed = true;
+                    playSound(audioScore);
+                }
+                
+                // Despawn dynamically at the actual left edge of the widescreen boundary
+                let logicalDespawnX = -offsetX / scale;
+                if(f.x + fRadius <= logicalDespawnX) {
+                    this.position.shift();
+                    i--;
+                }
+            }
+        },
+        
+        reset: function() {
+            this.position = [];
+        }
+    };
+
+    const score = {
+        best: parseInt(localStorage.getItem("flappy_best")) || 0,
+        value: 0,
+        displayScore: 0,
+        hitFrame: 0,
+        boardFrame: 0,
+        grounded: false,
+        isNewBest: false,
+
+        drawText: function(txt, x, y, size) {
+            ctx.fillStyle = "#FFF";
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = size > 30 ? 5 * scale : 3 * scale;
+            ctx.font = `bold ${size * scale}px 'Arial Black', Impact, sans-serif`;
+            
+            let drawX = offsetX + x * scale;
+            let drawY = y * scale;
+            ctx.strokeText(txt, drawX, drawY);
+            ctx.fillText(txt, drawX, drawY);
+        },
+
+        checkBest: function() {
+            if (this.value > this.best) {
+                this.best = this.value;
+                this.isNewBest = true;
+                localStorage.setItem("flappy_best", this.best);
+            }
+        },
+
+        draw: function() {
+            if(state.current === state.game) {
+                ctx.textAlign = "center";
+                this.drawText(this.value, 288 / 2, 50, 45);
+
+                // --- WARNING BOSS BANNER ---
+                if (this.value >= 995 && this.value < 1000) {
+                    ctx.save();
+                    ctx.fillStyle = (frames % 20 < 10) ? "#ff0000" : "#ffffff";
+                    ctx.textAlign = "center";
+                    ctx.font = `${10 * scale}px 'Press Start 2P', monospace`;
+                    let warnY = 110 * scale;
+                    ctx.strokeText("WARNING: BOSS APPROACHES!", offsetX + (288/2)*scale, warnY);
+                    ctx.fillText("WARNING: BOSS APPROACHES!", offsetX + (288/2)*scale, warnY);
+                    ctx.restore();
+                }
+
+                // --- BOSS ACTIVE PHASE WARNINGS ---
+                if (boss.active) {
+                    ctx.save();
+                    ctx.textAlign = "center";
+                    ctx.font = `${8 * scale}px 'Press Start 2P', monospace`;
+                    let phaseY = 110 * scale;
+                    if (boss.activeTimer < 300) {
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillText("BOSS INCOMING...", offsetX + (288/2)*scale, phaseY);
+                    } else if (boss.activeTimer < 900) {
+                        ctx.fillStyle = "#9de64a";
+                        ctx.fillText("PHASE 1: EASY", offsetX + (288/2)*scale, phaseY);
+                    } else if (boss.activeTimer < 1800) {
+                        ctx.fillStyle = "#ffcc00";
+                        ctx.fillText("PHASE 2: FAST FIRE", offsetX + (288/2)*scale, phaseY);
+                    } else if (boss.activeTimer < 2700) {
+                        ctx.fillStyle = (frames % 20 < 10) ? "#ff8800" : "#ffffff";
+                        ctx.fillText("PHASE 3: PIPES & FIRE!", offsetX + (288/2)*scale, phaseY);
+                    } else {
+                        ctx.fillStyle = (frames % 20 < 10) ? "#ff00ff" : "#00ffff";
+                        ctx.fillText("PHASE 4: BOSS & 2 MINIONS!", offsetX + (288/2)*scale, phaseY);
+                    }
+                    ctx.restore();
+                }
+            } 
+            else if(state.current === state.getReady) {
+                if(spriteMsg.complete && spriteMsg.naturalWidth !== 0) {
+                    ctx.drawImage(spriteMsg, offsetX + (288/2 - 184/2) * scale, 50 * scale, 184 * scale, 267 * scale);
+                } else {
+                    // Procedural Get Ready UI
+                    ctx.textAlign = "center";
+                    this.drawText("GET READY", 288/2, 140, 24);
+                    
+                    // Tap Instructions
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "bold 12px Arial";
+                    ctx.fillText("Click or Tap to Jump", offsetX + (288/2) * scale, 240 * scale);
+                }
+            } 
+            else if(state.current === state.over) {
+                // Flash Effect on Hit
+                if (frames - this.hitFrame < 10) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${1 - (frames - this.hitFrame) / 10})`;
+                    ctx.fillRect(0, 0, cvs.width, cvs.height);
+                }
+
+                // Slide Up and Count Animations
+                if (this.grounded && frames >= this.boardFrame) {
+                    let elapsed = frames - this.boardFrame;
+
+                    if (elapsed === 1) playSound(audioSwoosh);
+
+                    let slideProgress = Math.min(1, elapsed / 15);
+                    let targetSbY = 160;
+                    let startSbY = 512;
+                    let sbY = startSbY - slideProgress * (startSbY - targetSbY);
+
+                    // Fade in Game Over sprite
+                    if(spriteGameOver.complete && spriteGameOver.naturalWidth !== 0) {
+                        ctx.globalAlpha = slideProgress;
+                        ctx.drawImage(spriteGameOver, offsetX + (288/2 - 192/2) * scale, (sbY - 70) * scale, 192 * scale, 42 * scale);
+                        ctx.globalAlpha = 1.0;
+                    } else {
+                        // Procedural Pixel Art Game Over
+                        ctx.globalAlpha = slideProgress;
+                        ctx.fillStyle = "#ff0000";
+                        ctx.textAlign = "center";
+                        this.drawText("GAME OVER", 288/2, sbY - 45, 26);
+                        ctx.globalAlpha = 1.0;
+                    }
+
+                    // Scoreboard layout matching image coordinates
+                    let sbX = 288/2 - 113;
+                    
+                    // Board Shadow
+                    ctx.fillStyle = "rgba(0,0,0,0.2)";
+                    drawRoundRectPath(ctx, offsetX + (sbX + 2) * scale, (sbY + 2) * scale, 226 * scale, 114 * scale, 6 * scale);
+                    ctx.fill();
+
+                    // Board Base Border
+                    ctx.fillStyle = "#ded895";
+                    ctx.strokeStyle = "#543847";
+                    ctx.lineWidth = 3 * scale;
+                    drawRoundRectPath(ctx, offsetX + sbX * scale, sbY * scale, 226 * scale, 114 * scale, 6 * scale);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Inner Highlight panel
+                    ctx.fillStyle = "#f3ecb1";
+                    drawRoundRectPath(ctx, offsetX + (sbX + 2) * scale, (sbY + 2) * scale, 222 * scale, 110 * scale, 5 * scale);
+                    ctx.fill();
+                    ctx.fillStyle = "#ded895";
+                    drawRoundRectPath(ctx, offsetX + (sbX + 4) * scale, (sbY + 4) * scale, 220 * scale, 108 * scale, 4 * scale);
+                    ctx.fill();
+
+                    // Headers
+                    ctx.fillStyle = "#f77033";
+                    ctx.font = `${10 * scale}px 'Press Start 2P', monospace`;
+                    ctx.textAlign = "center";
+                    ctx.fillText("MEDAL", offsetX + (sbX + 53) * scale, (sbY + 30) * scale);
+                    ctx.textAlign = "right";
+                    ctx.fillText("SCORE", offsetX + (sbX + 205) * scale, (sbY + 30) * scale);
+                    ctx.fillText("BEST", offsetX + (sbX + 205) * scale, (sbY + 75) * scale);
+
+                    // Score Counting Logic
+                    if (slideProgress === 1) {
+                        let countProgress = Math.min(1, (elapsed - 15) / 30);
+                        this.displayScore = Math.floor(countProgress * this.value);
+                    }
+                    
+                    // Values
+                    ctx.fillStyle = "#ffffff";
+                    ctx.strokeStyle = "#000000";
+                    ctx.lineWidth = 3 * scale;
+                    ctx.font = `${14 * scale}px 'Press Start 2P', monospace`;
+
+                    ctx.strokeText(this.displayScore, offsetX + (sbX + 205) * scale, (sbY + 55) * scale);
+                    ctx.fillText(this.displayScore, offsetX + (sbX + 205) * scale, (sbY + 55) * scale);
+
+                    ctx.strokeText(this.best, offsetX + (sbX + 205) * scale, (sbY + 100) * scale);
+                    ctx.fillText(this.best, offsetX + (sbX + 205) * scale, (sbY + 100) * scale);
+
+                    // NEW Best Indicator
+                    if (this.isNewBest && slideProgress === 1 && elapsed > 45) {
+                        ctx.fillStyle = "#ff0000";
+                        ctx.strokeStyle = "#fff";
+                        ctx.lineWidth = 2 * scale;
+                        ctx.font = `${12 * scale}px 'Press Start 2P', monospace`;
+                        ctx.strokeText("NEW", offsetX + (sbX + 160) * scale, (sbY + 75) * scale);
+                        ctx.fillText("NEW", offsetX + (sbX + 160) * scale, (sbY + 75) * scale);
+                    }
+
+                    // Medal Reveal
+                    if (slideProgress === 1 && elapsed > 45) {
+                        let medalColor = "";
+                        if(this.value >= 10 && this.value < 20) medalColor = "#cd7f32"; // Bronze
+                        if(this.value >= 20 && this.value < 30) medalColor = "#c0c0c0"; // Silver
+                        if(this.value >= 30 && this.value < 40) medalColor = "#ffd700"; // Gold
+                        if(this.value >= 40) medalColor = "#e5e4e2"; // Platinum
+
+                        let medX = offsetX + (sbX + 53) * scale;
+                        let medY = (sbY + 65) * scale;
+
+                        if(medalColor !== "") {
+                            let medalScale = Math.min(1, (elapsed - 45) / 5);
+                            ctx.save();
+                            ctx.translate(medX, medY);
+                            ctx.scale(medalScale, medalScale);
+                            
+                            ctx.fillStyle = medalColor;
+                            ctx.beginPath();
+                            ctx.arc(0, 0, 22 * scale, 0, 2 * Math.PI);
+                            ctx.fill();
+                            ctx.strokeStyle = "#fff";
+                            ctx.lineWidth = 2 * scale;
+                            ctx.stroke();
+                            
+                            ctx.restore();
+                        } else {
+                            // Blank Recessed Hole for Medal
+                            ctx.fillStyle = "#b4a582";
+                            ctx.beginPath();
+                            ctx.arc(medX, medY + 1 * scale, 22 * scale, 0, 2 * Math.PI);
+                            ctx.fill();
+                            ctx.fillStyle = "#c5b68f";
+                            ctx.beginPath();
+                            ctx.arc(medX, medY, 22 * scale, 0, 2 * Math.PI);
+                            ctx.fill();
+                        }
+                    } else if (slideProgress === 1) {
+                        // Empty placeholder
+                        let medX = offsetX + (sbX + 53) * scale;
+                        let medY = (sbY + 65) * scale;
+                        ctx.fillStyle = "#b4a582";
+                        ctx.beginPath();
+                        ctx.arc(medX, medY + 1 * scale, 22 * scale, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.fillStyle = "#c5b68f";
+                        ctx.beginPath();
+                        ctx.arc(medX, medY, 22 * scale, 0, 2 * Math.PI);
+                        ctx.fill();
+                    }
+
+                    // Play Button Reveal
+                    if (slideProgress === 1) {
+                        let btnAlpha = Math.min(1, (elapsed - 15) / 10);
+                        ctx.globalAlpha = btnAlpha;
+
+                        let btnX = offsetX + (288/2 - 52) * scale;
+                        let btnY = (sbY + 130) * scale;
+                        let btnW = 104 * scale;
+                        let btnH = 58 * scale;
+
+                        // Button Shadow
+                        ctx.fillStyle = "rgba(0,0,0,0.2)";
+                        drawRoundRectPath(ctx, btnX + 2 * scale, btnY + 2 * scale, btnW, btnH, 6 * scale);
+                        ctx.fill();
+
+                        // Button Border
+                        ctx.strokeStyle = "#543847";
+                        ctx.lineWidth = 3 * scale;
+                        drawRoundRectPath(ctx, btnX, btnY, btnW, btnH, 6 * scale);
+
+                        // Gradient Fill
+                        let grad = ctx.createLinearGradient(0, btnY, 0, btnY + btnH);
+                        grad.addColorStop(0, "#ffffff");
+                        grad.addColorStop(0.5, "#ffffff");
+                        grad.addColorStop(0.51, "#e6e6e6");
+                        grad.addColorStop(1, "#e6e6e6");
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // Shiny Play Icon Triangle
+                        ctx.fillStyle = "#1ba524";
+                        ctx.beginPath();
+                        ctx.moveTo(btnX + 40 * scale, btnY + 16 * scale);
+                        ctx.lineTo(btnX + 68 * scale, btnY + 29 * scale);
+                        ctx.lineTo(btnX + 40 * scale, btnY + 42 * scale);
+                        ctx.fill();
+
+                        ctx.globalAlpha = 1.0;
+                    }
+                }
+            }
+        },
+        reset: function() {
+            this.value = 0;
+            this.displayScore = 0;
+            this.isNewBest = false;
+            this.grounded = false;
+        }
+    };
+
+    function drawBackground() {
+        ctx.save();
+        let bgWidth = 288 * scale;
+        
+        // Render sky background continuously across widescreen viewports
+        for (let xPos = 0; xPos < cvs.width + bgWidth; xPos += bgWidth) {
+            if(spriteBg.complete && spriteBg.naturalWidth !== 0) {
+                ctx.drawImage(spriteBg, xPos, 0, bgWidth, cvs.height);
+            } else {
+                // Procedural Sky Fallback
+                ctx.fillStyle = "#70c5ce"; // Sky Blue
+                ctx.fillRect(xPos, 0, bgWidth, cvs.height);
+
+                // Pretty vector cloud shapes
+                ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+                ctx.fillRect(xPos + 30 * scale, 120 * scale, 80 * scale, 24 * scale);
+                ctx.fillRect(xPos + 50 * scale, 105 * scale, 50 * scale, 45 * scale);
+                ctx.fillRect(xPos + 180 * scale, 180 * scale, 90 * scale, 20 * scale);
+                ctx.fillRect(xPos + 200 * scale, 170 * scale, 60 * scale, 35 * scale);
+
+                // Minimalist city skyline silhouette right above ground
+                ctx.fillStyle = "#81dae3";
+                ctx.fillRect(xPos + 20 * scale, cvs.height - 180 * scale, 40 * scale, 80 * scale);
+                ctx.fillRect(xPos + 80 * scale, cvs.height - 150 * scale, 30 * scale, 50 * scale);
+                ctx.fillRect(xPos + 140 * scale, cvs.height - 190 * scale, 50 * scale, 90 * scale);
+                ctx.fillRect(xPos + 210 * scale, cvs.height - 160 * scale, 45 * scale, 60 * scale);
+            }
+        }
+        ctx.restore();
+    }
+
+    // --- SCREEN RESIZE FUNCTION ---
+    function resizeCanvas() {
+        cvs.width = window.innerWidth || document.documentElement.clientWidth || 320;
+        cvs.height = window.innerHeight || document.documentElement.clientHeight || 480;
+        
+        // Game height is always standard 512px logically. Guard against divide by zero/loading states.
+        scale = (cvs.height / 512) || 1;
+        if (scale < 0.1) scale = 0.1; 
+        
+        offsetX = (cvs.width - 288 * scale) / 2;
+        
+        ctx.imageSmoothingEnabled = false;
+        
+        // Adjust Boss positioning relative to new screen dimensions
+        if (typeof boss !== 'undefined' && boss && !boss.active) {
+            boss.x = (cvs.width - offsetX) / scale + 100;
+        }
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas(); // Initialize sizing
+
+    // --- MAIN INPUT HANDLE ---
+    function handleInput() {
+        if(scoreModal.style.display === "block") return; // Prevent flapping while modal is open
+
+        switch(state.current) {
+            case state.getReady:
+                state.current = state.game;
+                playSound(audioSwoosh);
+                bird.flap();
+                break;
+            case state.game:
+                bird.flap();
+                break;
+            case state.over:
+                // Only allow restart after the scoreboard slide/fade animation finishes
+                if(score.grounded && frames > score.boardFrame + 25) {
+                    pipes.reset();
+                    fireballs.reset();
+                    boss.reset();
+                    bird.speedReset();
+                    score.reset();
+                    gameSpeed = 2; // Reset progressive speed
+                    state.current = state.getReady;
+                    playSound(audioSwoosh);
+                }
+                break;
+        }
+    }
+
+    // Global listener ensures click and touch events work perfectly in embeds / Google Sites frames!
+    window.addEventListener("mousedown", function(evt) {
+        if (scoreModal.style.display === "block") return;
+        if (evt.target === scoreModal || scoreModal.contains(evt.target)) return;
+        handleInput();
+    });
+
+    window.addEventListener("touchstart", function(evt) {
+        if (scoreModal.style.display === "block") return;
+        if (evt.target === scoreModal || scoreModal.contains(evt.target)) return;
+        
+        // Only prevent scrolling/zooming when actively playing the game
+        if (state.current === state.game) {
+            evt.preventDefault();
+        }
+        handleInput();
+    }, { passive: false });
+    
+    document.addEventListener("keydown", function(evt){
+        // If modal is open, handle Enter key and block game input
+        if(scoreModal.style.display === "block") {
+            if(evt.key === "Enter") scoreSubmit.click();
+            if(evt.key === "Escape") {
+                scoreModal.style.display = "none";
+                isPaused = false; // Unpause if cancelled
+            }
+            return; 
+        }
+
+        if(evt.code === "Space" || evt.code === "ArrowUp") {
+            handleInput();
+        }
+        
+        let now = Date.now();
+        
+        // 0.85x Hitbox Cheat Code (Press L 3 times within 2 seconds)
+        if(evt.code === "KeyL" || evt.key.toLowerCase() === "l") {
+            lPresses.push(now);
+            if(lPresses.length > 3) lPresses.shift(); // Keep only last 3 presses
+            
+            if (lPresses.length === 3 && (now - lPresses[0] <= 2000)) {
+                // Toggle between 1.0 and 0.85
+                hitboxScale = (hitboxScale === 1.0) ? 0.85 : 1.0; 
+                console.log("Cheat Activated: Hitbox Scale is now " + hitboxScale);
+                lPresses = []; // Reset after activating
+            }
+        } else {
+            lPresses = []; // Break combo if a different key is pressed
+        }
+        
+        // View Hitbox Cheat Code (Press P 3 times within 2 seconds)
+        if(evt.code === "KeyP" || evt.key.toLowerCase() === "p") {
+            pPresses.push(now);
+            if(pPresses.length > 3) pPresses.shift(); // Keep only last 3 presses
+            
+            if (pPresses.length === 3 && (now - pPresses[0] <= 2000)) {
+                showHitbox = !showHitbox; // Toggle on/off
+                console.log("Cheat Activated: Hitbox Visibility Toggled!");
+                pPresses = []; // Reset after activating
+            }
+        } else {
+            pPresses = []; // Break combo if a different key is pressed
+        }
+
+        // Set Score to Custom Value Cheat Code (Press O 3 times within 2 seconds)
+        if(evt.code === "KeyO" || evt.key.toLowerCase() === "o") {
+            oPresses.push(now);
+            if(oPresses.length > 3) oPresses.shift(); 
+            
+            if (oPresses.length === 3 && (now - oPresses[0] <= 2000)) {
+                isPaused = true; // Pause the game loop
+                scoreModal.style.display = "block";
+                scoreInput.value = ""; // Clear old value
+                scoreInput.focus();
+                console.log("Cheat Activated: Score modal opened!");
+                oPresses = []; // Reset after activating
+            }
+        } else {
+            oPresses = []; // Break combo if a different key is pressed
+        }
+    });
+
+    // Handle Modal Submit
+    scoreSubmit.addEventListener("click", () => {
+        let val = parseInt(scoreInput.value);
+        if (!isNaN(val)) {
+            // Clamp the value between 1 and 1250
+            val = Math.max(1, Math.min(1250, val));
+            score.value = val;
+
+            // Debug Boss Phase Jumping logic
+            if (val >= 1000) {
+                boss.active = true;
+                boss.x = 220; // Move boss directly into active screen area
+                if (val >= 1150) {
+                    boss.activeTimer = 2700; // Phase 4
+                } else if (val >= 1100) {
+                    boss.activeTimer = 1800; // Phase 3
+                } else if (val >= 1050) {
+                    boss.activeTimer = 900;  // Phase 2
+                } else {
+                    boss.activeTimer = 300;  // Phase 1
+                }
+            } else {
+                boss.active = false;
+                boss.activeTimer = 0;
+            }
+
+            console.log("Score set to: " + val);
+        }
+        scoreModal.style.display = "none";
+        isPaused = false; // Resume the game
+    });
+
+    // --- MAIN UPDATE AND DRAW LOOP ---
+    function draw() {
+        // Draw widescreen-stretched background layer first
+        drawBackground();
+        
+        // Draw regular game elements aligned inside center column
+        pipes.draw();
+        boss.draw();
+        fireballs.draw();
+        
+        // Ground tiles full width over the top
+        fg.draw();
+        
+        // Playable bird and scorecard center aligned
+        bird.draw();
+        score.draw();
+    }
+
+    function update() {
+        // Dynamic speed scaling curve
+        if(state.current === state.game) {
+            if (score.value >= 1000) {
+                gameSpeed = 2.5; // 25% faster than base speed (2.0 -> 2.5) for the Boss Fight!
+            } else {
+                gameSpeed = 2 + (Math.min(score.value, 999) / 999) * 3.5;
+            }
+        }
+
+        bird.update();
+        fg.update();
+        pipes.update();
+        boss.update();
+        fireballs.update();
+    }
+
+    // Initial resets
+    boss.reset();
+
+    function loop() {
+        if (!isPaused) {
+            update();
+            frames++;
+        }
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    // Start Engine
+    loop();
+</script>
+
+</body>
+</html>
