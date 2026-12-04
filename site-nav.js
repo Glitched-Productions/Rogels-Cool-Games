@@ -185,33 +185,37 @@
     <style>
       :host{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f8fafc}
       *{box-sizing:border-box}
-      .bar{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 32px);max-width:1180px;min-height:62px;margin:0 auto;padding:10px 14px 0;border:1px solid rgba(165,180,252,.22);border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(120deg,rgba(30,41,75,.98),rgba(15,23,42,.97) 55%,rgba(49,46,129,.92));box-shadow:0 14px 38px rgba(2,6,23,.4);backdrop-filter:blur(16px);pointer-events:auto}
-      .brand{align-self:center;color:#fff;text-decoration:none;font-size:13px;font-weight:850;white-space:nowrap;margin-right:4px;letter-spacing:-.02em}
-      .tabs{align-self:stretch;display:flex;align-items:stretch;gap:5px;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
+      .bar{position:relative;display:flex;align-items:center;gap:14px;width:calc(100% - 32px);max-width:1120px;min-height:60px;margin:0 auto;padding:9px 14px 0;border:1px solid rgba(148,163,184,.2);border-top:0;border-radius:0 0 16px 16px;background:rgba(15,23,42,.97);box-shadow:0 12px 32px rgba(2,6,23,.34);backdrop-filter:blur(16px);pointer-events:auto}
+      .brand{display:flex;align-items:center;gap:9px;flex:none;color:#f8fafc;text-decoration:none;font-size:13px;font-weight:750;white-space:nowrap;letter-spacing:-.02em}
+      .brand-mark{display:grid;width:30px;height:30px;place-items:center;border:1px solid rgba(165,180,252,.3);border-radius:9px;background:linear-gradient(145deg,#6366f1,#4f46e5);color:#fff;font-size:14px;font-weight:900;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+      .tabs{align-self:stretch;display:flex;align-items:stretch;gap:3px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+      .tabs::-webkit-scrollbar{display:none}
       button,a{font:inherit}
-      .tab,.control,.game-link,.panel-close{border:1px solid transparent;border-radius:10px;background:transparent;color:#cbd5e1;text-decoration:none;cursor:pointer;white-space:nowrap}
-      .tab{position:relative;align-self:stretch;display:flex;align-items:center;gap:7px;padding:9px 11px 8px;border-color:transparent;border-radius:11px 11px 0 0;font-size:12px;font-weight:750;transition:background .16s ease,color .16s ease,border-color .16s ease}
-      .tab:hover{background:rgba(255,255,255,.08);color:#fff}
-      .tab[aria-selected=true]{z-index:1;border-color:rgba(165,180,252,.4);border-bottom-color:#1d2945;background:linear-gradient(180deg,rgba(129,140,248,.24),rgba(30,41,69,.96));color:#fff;box-shadow:inset 0 2px 0 #a5b4fc}
-      .tab-count{display:inline-grid;min-width:20px;height:18px;place-items:center;padding:0 5px;border:1px solid rgba(165,180,252,.25);border-radius:999px;background:rgba(15,23,42,.42);color:#a5b4fc;font-size:10px;font-weight:800}
-      .tab-arrow{color:#94a3b8;font-size:13px;transition:transform .18s ease}
-      .tab[aria-selected=true] .tab-arrow{transform:rotate(180deg);color:#c7d2fe}
-      .control{padding:7px 9px;border-color:rgba(203,213,225,.2);background:rgba(15,23,42,.28);font-size:12px}
-      .control:hover{border-color:rgba(165,180,252,.55);background:rgba(129,140,248,.16);color:#fff}
-      .hide{font-size:17px;line-height:1;padding:7px 10px}
-      .panel{position:absolute;top:calc(100% + 8px);left:0;width:min(920px,calc(100vw - 24px));padding:17px;border:1px solid rgba(165,180,252,.28);border-radius:16px;background:linear-gradient(145deg,rgba(30,41,69,.99),rgba(15,23,42,.99) 70%);box-shadow:0 22px 54px rgba(2,6,23,.58);pointer-events:auto}
+      .tab,.control,.game-link,.panel-close{border:1px solid transparent;border-radius:9px;background:transparent;color:#b8c2d4;text-decoration:none;cursor:pointer;white-space:nowrap}
+      .tab:focus-visible,.control:focus-visible,.game-link:focus-visible,.panel-close:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px}
+      .tab{position:relative;align-self:stretch;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px 9px 0 0;font-size:12px;font-weight:650;transition:background .16s ease,color .16s ease}
+      .tab:hover{background:rgba(148,163,184,.09);color:#fff}
+      .tab[aria-selected=true]{border-color:rgba(148,163,184,.17);border-bottom-color:#1b263b;background:#1b263b;color:#fff;box-shadow:inset 0 2px 0 #818cf8}
+      .tab-arrow{color:#77849b;font-size:12px;transition:transform .18s ease}
+      .tab[aria-selected=true] .tab-arrow{transform:rotate(180deg);color:#a5b4fc}
+      .actions{display:flex;align-items:center;gap:5px;flex:none;padding-left:9px;border-left:1px solid rgba(148,163,184,.16)}
+      .control{display:grid;min-width:34px;height:34px;place-items:center;padding:0 9px;border-color:rgba(148,163,184,.17);background:rgba(255,255,255,.025);font-size:12px}
+      .control:hover{border-color:rgba(165,180,252,.36);background:rgba(129,140,248,.11);color:#fff}
+      .hide{font-size:17px;line-height:1}
+      .panel{position:absolute;top:calc(100% + 7px);left:0;width:min(820px,calc(100vw - 32px));padding:18px;border:1px solid rgba(148,163,184,.2);border-radius:14px;background:#111b2d;box-shadow:0 20px 46px rgba(2,6,23,.52);pointer-events:auto}
       .panel:not([hidden]){display:block}
       .panel[hidden]{display:none}
-      .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
-      .panel-kicker{display:block;margin-bottom:2px;color:#a5b4fc;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-      .panel-title{margin:0;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em}
-      .panel-description{margin:3px 0 0;color:#94a3b8;font-size:12px}
-      .panel-close{width:32px;height:32px;border-color:rgba(203,213,225,.16);background:rgba(255,255,255,.05);font-size:19px;line-height:1}
-      .panel-close:hover{background:rgba(129,140,248,.2);color:white}
-      .game-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}
-      .game-link{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 12px;border-color:rgba(148,163,184,.13);background:rgba(255,255,255,.035);font-size:12px;font-weight:650;transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease}
-      .game-link::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#818cf8;box-shadow:0 0 10px rgba(129,140,248,.52)}
-      .game-link:hover{transform:translateY(-1px);border-color:rgba(165,180,252,.4);background:rgba(129,140,248,.13);color:#fff}
+      .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid rgba(148,163,184,.13)}
+      .panel-kicker{display:block;margin-bottom:3px;color:#a5b4fc;font-size:10px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+      .panel-title{margin:0;color:#fff;font-size:17px;font-weight:750;letter-spacing:-.02em}
+      .panel-description{margin:3px 0 0;color:#93a1b7;font-size:12px}
+      .panel-close{width:32px;height:32px;border-color:rgba(148,163,184,.16);background:rgba(255,255,255,.04);font-size:19px;line-height:1}
+      .panel-close:hover{background:rgba(129,140,248,.15);color:white}
+      .game-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+      .game-link{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border-color:rgba(148,163,184,.13);background:rgba(255,255,255,.025);font-size:12px;font-weight:600;transition:border-color .16s ease,background .16s ease,color .16s ease}
+      .game-link::before{content:"";width:24px;height:24px;flex:none;border-radius:7px;background:linear-gradient(145deg,rgba(129,140,248,.28),rgba(79,70,229,.12));box-shadow:inset 0 0 0 1px rgba(165,180,252,.18)}
+      .game-link::after{content:"›";margin-left:auto;color:#77849b;font-size:17px}
+      .game-link:hover{border-color:rgba(165,180,252,.3);background:rgba(129,140,248,.08);color:#fff}
       .edge{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 14px;border:0;border-radius:0 0 10px 10px;background:#312e81;color:white;font:600 11px system-ui,sans-serif;cursor:pointer;pointer-events:auto}
       .hover-trigger{display:none;position:absolute;top:0;left:0;width:100%;height:var(--rcg-reveal-zone,24px);padding:0;border:0;background:transparent;color:transparent;opacity:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
       :host([mode=hover]:not([revealed]):not([pinned]):not([collapsed])) .bar{transform:translateY(calc(-100% + 7px))}
@@ -220,17 +224,19 @@
       :host([collapsed]) .bar{transform:translateY(-110%)}
       :host([collapsed]) .edge{display:block}
       .edge{display:none}
-      @media(max-width:700px){.bar{width:calc(100% - 16px);gap:5px;padding:8px 8px 0;min-height:58px}.brand{font-size:11px;margin-right:1px}.tab{gap:5px;padding:8px 8px;font-size:11px}.tab-count{min-width:18px;height:16px;font-size:9px}.settings-link{font-size:0}.settings-link::before{content:"⚙";font-size:14px}.fullscreen{font-size:0}.fullscreen::before{content:"⛶";font-size:16px}.control{padding:7px}}
-      @media(max-width:420px){.bar{width:100%;border-radius:0 0 14px 14px;gap:4px;padding-right:6px;padding-left:8px}.brand{max-width:80px;white-space:normal;line-height:1.05}.tabs{gap:2px}.tab{gap:4px;padding-right:6px;padding-left:6px}.tab-count{display:none}.panel{left:8px;width:calc(100vw - 16px);padding:14px}.game-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:700px){.bar{width:calc(100% - 16px);gap:8px;padding:8px 9px 0;min-height:56px}.brand{gap:6px;font-size:11px}.brand-mark{width:27px;height:27px}.tab{gap:5px;padding:8px 9px;font-size:11px}.settings-link{font-size:0}.settings-link::before{content:"⚙";font-size:14px}.fullscreen{font-size:0}.fullscreen::before{content:"⛶";font-size:16px}.control{min-width:31px;height:31px}}
+      @media(max-width:420px){.bar{width:100%;gap:5px;padding-right:7px;padding-left:8px;border-radius:0 0 13px 13px}.brand-text{display:none}.tabs{gap:1px}.tab{gap:4px;padding-right:7px;padding-left:7px;font-size:10px}.panel{left:8px;width:calc(100vw - 16px);padding:14px}.game-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
     </style>
     <header class="bar" tabindex="-1" aria-label="Game navigation">
-      <a class="brand" href="${path("index.html")}">Rogels Cool Games</a>
+      <a class="brand" href="${path("index.html")}"><span class="brand-mark" aria-hidden="true">R</span><span class="brand-text">Rogels Games</span></a>
       <nav class="tabs" role="tablist" aria-label="Game categories">
-        ${groups.map((group, index) => `<button class="tab" type="button" role="tab" id="game-tab-${index}" data-group="${index}" aria-controls="game-links" aria-selected="false" aria-expanded="false" aria-label="${group.label}, ${group.games.length} games"><span>${group.label}</span><span class="tab-count" aria-hidden="true">${String(group.games.length).padStart(2, "0")}</span><span class="tab-arrow" aria-hidden="true">⌄</span></button>`).join("")}
+        ${groups.map((group, index) => `<button class="tab" type="button" role="tab" id="game-tab-${index}" data-group="${index}" aria-controls="game-links" aria-selected="false" aria-expanded="false" aria-label="${group.label}, ${group.games.length} games"><span>${group.label}</span><span class="tab-arrow" aria-hidden="true">⌄</span></button>`).join("")}
       </nav>
-      <a class="control settings-link" href="${path("settings.html")}" aria-label="Navigation settings">⚙ Settings</a>
-      <button class="control fullscreen" type="button">Enter fullscreen</button>
-      <button class="control hide" type="button" aria-label="Hide navigation" title="Hide navigation">−</button>
+      <div class="actions">
+        <a class="control settings-link" href="${path("settings.html")}" aria-label="Navigation settings" title="Settings">⚙</a>
+        <button class="control fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
+        <button class="control hide" type="button" aria-label="Hide navigation" title="Hide navigation">−</button>
+      </div>
     </header>
     <button class="hover-trigger" type="button" aria-label="Show game navigation">Games</button>
     <button class="edge" type="button" aria-label="Show navigation">Show menu</button>
@@ -403,13 +409,19 @@
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      fullscreenButton.textContent = "Fullscreen unavailable";
+      fullscreenButton.setAttribute("aria-label", "Fullscreen unavailable");
+      fullscreenButton.title = "Fullscreen unavailable";
       setTimeout(() => {
-        fullscreenButton.textContent = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+        const label = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+        fullscreenButton.setAttribute("aria-label", label);
+        fullscreenButton.title = label;
       }, 2000);
     }
   });
   document.addEventListener("fullscreenchange", () => {
-    shadow.querySelector(".fullscreen").textContent = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+    const fullscreenButton = shadow.querySelector(".fullscreen");
+    const label = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+    fullscreenButton.setAttribute("aria-label", label);
+    fullscreenButton.title = label;
   });
 })();
