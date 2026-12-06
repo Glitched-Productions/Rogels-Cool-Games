@@ -445,6 +445,28 @@
       }
       .control:active { transform: translateY(0); }
 
+      .account-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: auto;
+        min-width: 82px;
+        padding: 0 9px;
+        border-color: var(--tab-active-border);
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        box-shadow: 0 3px 12px var(--accent-glow);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .account-link:hover {
+        background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+        border-color: var(--accent-light);
+        box-shadow: 0 4px 16px var(--accent-glow);
+        color: #fff;
+      }
+
       .tab:focus-visible, .control:focus-visible, .game-link:focus-visible, .panel-close:focus-visible, .edge:focus-visible {
         outline: 2px solid var(--accent-light);
         outline-offset: 2px;
@@ -677,7 +699,7 @@
         </nav>
         <div class="divider" aria-hidden="true"></div>
         <div class="actions">
-          <a class="control account-link" href="${accountHref()}" aria-label="Account: sign in to keep saves" title="Account">${icons.account}</a>
+          <a class="control account-link" href="${accountHref()}" aria-label="Account: sign in to keep saves" title="Account">${icons.account}<span>Account</span></a>
           <a class="control settings-link" href="${path("settings.html")}" aria-label="Navigation settings" title="Settings">${icons.settings}</a>
           <button class="control fullscreen" type="button" aria-label="Enter fullscreen" title="Fullscreen">${icons.fullscreen}</button>
           <button class="control hide" type="button" aria-label="Hide navigation" title="Hide navigation">${icons.minimize}</button>
