@@ -68,26 +68,74 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 </head>
 <body class="rcg-home-page">
 
-<div class="nav-pointer" aria-hidden="true">
-  <div class="pointer-text">Hover at the top to browse games</div>
-</div>
-
-<main class="container">
-  <h1>Rogels Cool Gamez</h1>
-  <p class="description">Submit your suggestions securely using your school Google account.</p>
-
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0PjbIq_jiuEaonEv3_zJEEGLMWC-iw1UDGvzKk-EfyPZW6w/viewform" target="_blank" rel="noopener noreferrer" class="btn-redirect">Open Secure Request Form ↗</a>
-
-  <div class="changelog-wrapper" id="changelogWrapper">
-    <button type="button" class="changelog-toggle" id="changelogBtn" aria-expanded="false" aria-controls="changelogList" disabled>
-      <span id="buttonTitleText"><span class="spinner"></span>Loading changelog...</span>
-      <span id="toggleArrow">⏳</span>
-    </button>
-    <div class="changelog-content" id="changelogList"></div>
-    <div class="site-sync-status">
-      <span><span class="status-dot" id="statusDot"></span><span id="statusText">Syncing with Google Sheets...</span></span>
-      <a href="https://glitched-productions.github.io/Rogels-Cool-Games/index.html" target="_blank" rel="noopener noreferrer" class="site-link">rcoolgames ↗</a>
+<main class="hub">
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hero-copy">
+      <p class="hub-eyebrow"><span class="live-dot"></span> YOUR NEXT FAVORITE GAME</p>
+      <h1 id="hub-title">Play something<br><span>awesome.</span></h1>
+      <p class="hero-description">A hand-picked collection of games, ready when you are. Find a new favorite and jump straight in.</p>
+      <a class="hero-button" href="Games/MotoX3M/Normal.html">Play Moto X3M <span aria-hidden="true">→</span></a>
+      <div class="hero-meta"><span>🏁 Racing</span><span class="meta-divider"></span><span>Quick to play</span></div>
     </div>
+    <a class="hero-art" href="Games/MotoX3M/Normal.html" aria-label="Play Moto X3M">
+      <span class="hero-art-glow"></span>
+      <span class="hero-track" aria-hidden="true"></span>
+      <span class="hero-bike" aria-hidden="true">🏍️</span>
+      <span class="hero-art-caption"><span>FEATURED GAME</span><strong>Moto X3M</strong></span>
+      <span class="hero-play" aria-hidden="true">▶</span>
+    </a>
+  </section>
+
+  <div class="hub-layout">
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <p class="section-kicker">THE LIBRARY</p>
+          <h2 id="library-title">Explore games</h2>
+        </div>
+        <label class="game-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <nav class="game-filters" aria-label="Filter games">
+        <button type="button" class="filter-chip active" data-filter="All" aria-pressed="true">All games</button>
+        <button type="button" class="filter-chip" data-filter="Arcade" aria-pressed="false">Arcade</button>
+        <button type="button" class="filter-chip" data-filter="Racing" aria-pressed="false">Racing</button>
+        <button type="button" class="filter-chip" data-filter="Action" aria-pressed="false">Action</button>
+        <button type="button" class="filter-chip" data-filter="Puzzle" aria-pressed="false">Puzzle</button>
+      </nav>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <p class="empty-games" id="emptyGames" hidden>No games match that search. Try another title or category.</p>
+    </section>
+
+    <aside class="hub-sidebar" aria-label="More from Rogels Cool Games">
+      <section class="sidebar-card request-card">
+        <span class="sidebar-icon" aria-hidden="true">✦</span>
+        <p class="section-kicker">HAVE AN IDEA?</p>
+        <h2>What should we add next?</h2>
+        <p>Send a game suggestion and help grow the collection.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0PjbIq_jiuEaonEv3_zJEEGLMWC-iw1UDGvzKk-EfyPZW6w/viewform" target="_blank" rel="noopener noreferrer" class="sidebar-link">Suggest a game <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="sidebar-card changelog-wrapper" id="changelogWrapper" aria-label="Latest updates">
+        <div class="sidebar-section-heading">
+          <div><p class="section-kicker">WHAT'S NEW</p><h2>Latest updates</h2></div>
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="changelog-toggle" id="changelogBtn" aria-expanded="false" aria-controls="changelogList" disabled>
+          <span id="buttonTitleText"><span class="spinner"></span>Loading changelog...</span>
+          <span id="toggleArrow" aria-hidden="true">⏳</span>
+        </button>
+        <div class="changelog-content" id="changelogList"></div>
+        <div class="site-sync-status">
+          <span id="statusText">Syncing with Google Sheets...</span>
+          <a href="https://glitched-productions.github.io/Rogels-Cool-Games/index.html" target="_blank" rel="noopener noreferrer" class="site-link">rcoolgames ↗</a>
+        </div>
+      </section>
+      <p class="hub-footer">Made for game breaks. <span>Have fun!</span></p>
+    </aside>
   </div>
 </main>
 
@@ -108,6 +156,81 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 
 <script>
 const $ = id => document.getElementById(id);
+
+/* ---------- Game library ---------- */
+const games = [
+  { title: "Moto X3M", category: "Racing", icon: "🏍️", href: "Games/MotoX3M/Normal.html", art: "linear-gradient(145deg,#24445a,#46735f 55%,#c18a48)" },
+  { title: "Flappy Bird", category: "Arcade", icon: "🐤", href: "Games/MyGames/FlappyBird.html", art: "linear-gradient(145deg,#4a9cc4,#85c96c 65%,#4c873c)" },
+  { title: "PolyTrack", category: "Racing", icon: "🏎️", href: "Games/Others/PolyTrack.html", art: "linear-gradient(145deg,#29375d,#5755a3 58%,#e05b75)" },
+  { title: "Basketball Stars", category: "Arcade", icon: "🏀", href: "Games/Others/BasketBall Stars.html", art: "linear-gradient(145deg,#5b3554,#b95745 58%,#e9a94c)" },
+  { title: "Undertale", category: "Action", icon: "❤️", href: "Games/TobyFox'sGames/Undertale.html", art: "linear-gradient(145deg,#1d1b28,#473452 58%,#a94858)" },
+  { title: "Solitaire", category: "Puzzle", icon: "🂡", href: "Games/Others/Solitare.html", art: "linear-gradient(145deg,#155b55,#21856b 58%,#7cad66)" },
+  { title: "Age of War 2", category: "Action", icon: "⚔️", href: "Games/Others/Age Of War 2.html", art: "linear-gradient(145deg,#49334f,#99534c 58%,#d89b55)" },
+  { title: "Buckshot Roulette", category: "Action", icon: "🎲", href: "Games/Others/Buckshot Roullete.html", art: "linear-gradient(145deg,#21222c,#49313d 58%,#9a454c)" },
+  { title: "Road Crossing", category: "Arcade", icon: "🐔", href: "Games/MyGames/RoadCrossing.html", art: "linear-gradient(145deg,#36736b,#75a959 58%,#d1b466)" },
+  { title: "Better Chess", category: "Puzzle", icon: "♟️", href: "Games/MyGames/BetterChess.html", art: "linear-gradient(145deg,#343b53,#526b81 58%,#a3b3a5)" },
+  { title: "Deltarune", category: "Action", icon: "🌟", href: "Games/TobyFox'sGames/Deltarune.html", art: "linear-gradient(145deg,#1f294d,#414b90 58%,#a65087)" },
+  { title: "Quoridor", category: "Puzzle", icon: "🧩", href: "Games/MyGames/Quoridor.html", art: "linear-gradient(145deg,#32546d,#578c91 58%,#c3ab73)" }
+];
+const gameGrid = $("gameGrid");
+const searchInput = $("gameSearch");
+const emptyGames = $("emptyGames");
+let activeFilter = "All";
+
+function renderGames() {
+  const query = searchInput.value.trim().toLowerCase();
+  const filteredGames = games.filter(game =>
+    (activeFilter === "All" || game.category === activeFilter) &&
+    game.title.toLowerCase().includes(query)
+  );
+  gameGrid.replaceChildren();
+  filteredGames.forEach(game => {
+    const card = document.createElement("a");
+    card.className = "game-card";
+    card.href = game.href;
+    card.setAttribute("aria-label", `Play ${game.title}, ${game.category}`);
+
+    const art = document.createElement("span");
+    art.className = "game-art";
+    art.style.setProperty("--game-art-bg", game.art);
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = game.icon;
+    art.appendChild(icon);
+
+    const info = document.createElement("span");
+    info.className = "game-card-info";
+    const title = document.createElement("strong");
+    title.textContent = game.title;
+    const category = document.createElement("span");
+    category.textContent = game.category;
+    info.append(title, category);
+    card.append(art, info);
+    gameGrid.appendChild(card);
+  });
+  emptyGames.hidden = filteredGames.length > 0;
+  gameGrid.hidden = filteredGames.length === 0;
+}
+
+document.querySelectorAll(".filter-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    activeFilter = chip.dataset.filter;
+    document.querySelectorAll(".filter-chip").forEach(item => {
+      const selected = item === chip;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderGames();
+  });
+});
+searchInput.addEventListener("input", renderGames);
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && !(event.target instanceof Element && event.target.matches("input, textarea, select"))) {
+    event.preventDefault();
+    searchInput.focus();
+  }
+});
+renderGames();
 
 /* ---------- Changelog ---------- */
 const REMOTE_CHANGELOG_URL = "https://script.google.com/macros/s/AKfycbz3z67pX2cyDb8-fiHrWaV0P5zoUE3qVJAEXJJO6drD5M78uArYHjLpMN3kR_CsyhWInA/exec";

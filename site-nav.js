@@ -680,6 +680,96 @@
         .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
         .game-link { padding: 8px 9px; font-size: 12px; gap: 8px; }
       }
+
+      /* Full-width, compact header with GitHub-inspired surfaces. */
+      :host {
+        --bg-glass: #010409;
+        --bg-panel: #0d1117;
+        --border-subtle: #30363d;
+        --border-highlight: #484f58;
+        --accent: #2f81f7;
+        --accent-glow: rgba(47, 129, 247, 0.2);
+        --accent-light: #79c0ff;
+        --text-main: #e6edf3;
+        --text-muted: #8b949e;
+        --accent-strong: #58a6ff;
+        --surface-hover: rgba(177, 186, 196, 0.12);
+        --tab-active-bg: rgba(47, 129, 247, 0.12);
+        --tab-active-border: rgba(88, 166, 255, 0.32);
+        --link-text: #e6edf3;
+        --link-hover-bg: rgba(47, 129, 247, 0.12);
+        --link-hover-border: rgba(88, 166, 255, 0.35);
+      }
+      .dock-wrapper {
+        align-items: stretch;
+        padding: 0;
+      }
+      .bar {
+        max-width: none;
+        height: 62px;
+        padding: 0 max(18px, calc((100vw - 1260px) / 2));
+        border: 0;
+        border-bottom: 1px solid var(--border-subtle);
+        border-radius: 0;
+        background: #010409;
+        box-shadow: none;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(240, 246, 252, 0.18);
+        border-radius: 50%;
+        background: #161b22;
+        box-shadow: none;
+        font-size: 13px;
+      }
+      .tab {
+        border-radius: 6px;
+      }
+      .tab[aria-selected="true"] {
+        border-color: transparent;
+        background: var(--tab-active-bg);
+        box-shadow: inset 0 -2px 0 var(--accent-strong);
+      }
+      .control {
+        border-radius: 6px;
+        background: transparent;
+      }
+      .account-link {
+        border-color: var(--border-highlight);
+        background: #21262d;
+        box-shadow: none;
+      }
+      .account-link:hover {
+        border-color: var(--border-highlight);
+        background: #30363d;
+        box-shadow: none;
+      }
+      .panel {
+        max-width: 980px;
+        margin: 8px auto 0;
+        border-radius: 10px;
+        background: var(--bg-panel);
+      }
+      .game-link,
+      .game-list {
+        border-radius: 6px;
+      }
+      .hover-trigger {
+        border-radius: 0 0 8px 8px;
+      }
+
+      @media (max-width: 720px) {
+        .bar {
+          height: 54px;
+          padding: 0 10px;
+          gap: 6px;
+        }
+        .actions { gap: 3px; }
+        .account-link { min-width: 34px; padding: 0; }
+      }
     </style>
 
     <div class="dock-wrapper">
@@ -922,4 +1012,4 @@
     fullscreenButton.setAttribute("aria-label", label);
     fullscreenButton.title = label;
   });
-})();zzzz
+})();
