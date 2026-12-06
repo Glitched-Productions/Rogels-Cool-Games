@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- ============ SETTINGS ============ -->
+<script>
+// The Worker that has the accounts database (the one you added the DB binding and SIGNUP_CODE to).
+const WORKER_URL = 'https://rcg.bobiseugrogel.workers.dev/';
+</script>
+<!-- ================================== -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sign in - Rogels Cool Gamez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Same palette and themes as Rogels Cool Gamez (default "midnight") */
+  :root{color-scheme:dark;--bg:#0f172a;--glow:#1e293b;--card:rgba(15,23,42,.8);--card-alt:rgba(15,23,42,.6);
+    --border:rgba(255,255,255,.1);--ctl-bg:rgba(15,23,42,.9);--ctl-border:#475569;--text:#f8fafc;--muted:#94a3b8;
+    --accent:#6366f1;--accent2:#a855f7;--light:#a5b4fc;--soft:rgba(99,102,241,.2);--danger:#fca5a5}
+  :root[data-rcg-theme="ocean"]{--bg:#071a22;--glow:#155e75;--card:rgba(8,32,43,.88);--card-alt:rgba(8,32,43,.72);--border:rgba(103,232,249,.2);--ctl-bg:rgba(8,32,43,.94);--ctl-border:#0e7490;--text:#ecfeff;--muted:#a5f3fc;--accent:#0891b2;--accent2:#22d3ee;--light:#67e8f9;--soft:rgba(8,145,178,.2)}
+  :root[data-rcg-theme="sunset"]{--bg:#211417;--glow:#7c2d12;--card:rgba(53,29,32,.88);--card-alt:rgba(53,29,32,.72);--border:rgba(253,186,116,.2);--ctl-bg:rgba(53,29,32,.94);--ctl-border:#9a3412;--text:#fff7ed;--muted:#fed7aa;--accent:#ea580c;--accent2:#e11d48;--light:#fdba74;--soft:rgba(234,88,12,.2)}
+  :root[data-rcg-theme="forest"]{--bg:#091b12;--glow:#166534;--card:rgba(16,40,29,.88);--card-alt:rgba(16,40,29,.72);--border:rgba(134,239,172,.2);--ctl-bg:rgba(16,40,29,.94);--ctl-border:#166534;--text:#f0fdf4;--muted:#bbf7d0;--accent:#16a34a;--accent2:#4ade80;--light:#86efac;--soft:rgba(22,163,74,.2)}
+  :root[data-rcg-theme="light"]{color-scheme:light;--bg:#eff6ff;--glow:#c7d2fe;--card:rgba(255,255,255,.88);--card-alt:rgba(226,232,240,.8);--border:rgba(51,65,85,.18);--ctl-bg:rgba(255,255,255,.94);--ctl-border:#94a3b8;--text:#0f172a;--muted:#475569;--accent:#4f46e5;--accent2:#7c3aed;--light:#4338ca;--soft:rgba(99,102,241,.12);--danger:#b91c1c}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{min-height:100vh;min-height:100dvh;padding:20px;display:flex;align-items:center;justify-content:center;
+    font:16px/1.5 'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    background-image:radial-gradient(circle at top right,var(--glow),var(--bg));background-attachment:fixed}
+  #card{width:100%;max-width:440px;text-align:center;background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
+  @media(max-width:420px){#card{padding:28px 20px}}
+  h1{margin:0;font-size:2.2rem;font-weight:900;letter-spacing:-.025em;
+    background:linear-gradient(to bottom,var(--text),var(--muted));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .sub{color:var(--muted);margin:10px 0 26px;font-size:1rem}
+  label{display:block;text-align:left;font-size:.85rem;font-weight:600;margin:0 0 14px}
+  input{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;color:var(--text);
+    background:var(--ctl-bg);border:1px solid var(--ctl-border);border-radius:12px;outline:0;transition:border-color .2s,box-shadow .2s}
+  input:hover{border-color:var(--light)}
+  input:focus{border-color:var(--light);box-shadow:0 0 0 3px var(--soft)}
+  #extra[hidden]{display:none}
+  #submit{width:100%;margin-top:8px;padding:15px;border-radius:14px;font:inherit;font-weight:700;font-size:1.05rem;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 10px 20px var(--soft);transition:all .2s ease}
+  #submit:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  #submit:active{transform:none}
+  #submit:disabled{opacity:.6;cursor:wait;transform:none}
+  :focus-visible{outline:2px solid var(--light);outline-offset:3px}
+  #msg{margin:12px 0 0;min-height:1.3em;font-size:.88rem;color:var(--danger)}
+  #msg:empty{margin:0;min-height:0}
+  .alt{margin-top:22px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
+  .alt p{margin:0}
+  .link,a{font:inherit;color:var(--light);background:none;border:0;padding:0;cursor:pointer;text-decoration:none;font-weight:600}
+  .link:hover,a:hover{text-decoration:underline}
+  .quiet{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+  .quiet a{color:var(--muted);font-weight:400}
+  [hidden]{display:none!important}
+  #auth.show{display:block;position:fixed;inset:0;z-index:5;width:100%;height:100%;border:0;background:#0f172a}
+  @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+<script>
+  // Use the theme picked in the site's settings, when this page shares its storage
+  try{var t=localStorage.getItem('rcg-nav-theme');if(['ocean','sunset','forest','light'].indexOf(t)>-1)document.documentElement.setAttribute('data-rcg-theme',t)}catch(e){}
+</script>
+</head>
+<body>
+<main id="card">
+  <h1 id="heading">Sign in</h1>
+  <p class="sub" id="sub">Log in to keep your game saves on every device.</p>
+  <form id="login">
+    <label>Username
+      <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required>
+    </label>
+    <label>Password
+      <input id="pass" type="password" autocomplete="current-password" required>
+    </label>
+    <div id="extra" hidden>
+      <label>Confirm password
+        <input id="pass2" type="password" autocomplete="new-password">
+      </label>
+      <label>Invite code
+        <input id="code" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <button id="submit">Sign in</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="alt">
+    <p><span id="prompt">New here?</span> <button type="button" class="link" id="toggle">Create an account</button></p>
+    <p class="quiet"><a href="index.html">Back to games</a> &nbsp;·&nbsp; <a id="guest" href="#">Continue without saving</a> &nbsp;·&nbsp; <a id="logout" href="#">Sign out</a></p>
+  </div>
+</main>
+<!-- The Worker talks to this hidden frame, so the login lives next to the game frames. Only the
+     scrambled password ("key") is ever sent. -->
+<iframe id="auth" name="auth" title="Sign in" hidden></iframe>
+<form id="send" method="post" target="auth" hidden>
+  <input type="hidden" name="user"><input type="hidden" name="key"><input type="hidden" name="mode"><input type="hidden" name="code">
+</form>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const base = WORKER_URL.endsWith('/') ? WORKER_URL : WORKER_URL + '/';
+  let creating = false;
+
+  // Where to go afterwards: the page that sent you here (same site only), else the home page.
+  let back = 'index.html';
+  try {
+    const b = new URL(new URLSearchParams(location.search).get('back') || '', location.href);
+    if (b.origin === location.origin && b.pathname !== location.pathname) back = b.href;
+  } catch (e) { /* home page */ }
+
+  const say = text => { $('msg').textContent = text; };
+  const remember = on => { try { on ? localStorage.setItem('rcg-account-worker', base) : localStorage.removeItem('rcg-account-worker'); } catch (e) {} };
+  const frameWin = () => $('auth').contentWindow;
+
+  $('toggle').onclick = () => {
+    creating = !creating;
+    $('extra').hidden = !creating;
+    $('pass').autocomplete = creating ? 'new-password' : 'current-password';
+    $('heading').textContent = creating ? 'Create account' : 'Sign in';
+    $('sub').textContent = creating ? 'You’ll need the invite code to sign up.' : 'Log in to keep your game saves on every device.';
+    $('submit').textContent = creating ? 'Create account' : 'Sign in';
+    $('prompt').textContent = creating ? 'Already have an account?' : 'New here?';
+    $('toggle').textContent = creating ? 'Sign in' : 'Create an account';
+    say('');
+  };
+
+  // The Worker's answer arrives as a message from the hidden frame.
+  window.addEventListener('message', e => {
+    if (e.source !== frameWin() || !e.data || !e.data.rcgLogin) return;
+    const d = e.data;
+    if (d.rcgLogin === 'ok') { remember(true); say('Signed in. Taking you back…'); location.href = back; }
+    else if (d.rcgLogin === 'error') { $('submit').disabled = false; say(String(d.text || 'Could not sign in.')); }
+    else if (d.rcgLogin === 'attention') { $('auth').classList.add('show'); }   // the Worker needs a click
+  });
+
+  // Signing out has to happen in the same frame, so the right cookie and saves are cleared.
+  function leave(goBack) {
+    say('One moment…');
+    $('auth').onload = () => {
+      $('auth').onload = null;
+      remember(false);
+      if (goBack) location.href = back; else say('Signed out. Nothing from your account is left in this browser.');
+    };
+    $('auth').src = base + '__px/logout';
+  }
+  $('guest').onclick = e => { e.preventDefault(); leave(true); };
+  $('logout').onclick = e => { e.preventDefault(); leave(false); };
+
+  // The password never leaves this page: only this slow-to-guess key is sent.
+  // Changing this function locks everyone out of existing accounts.
+  async function passwordKey(user, pass) {
+    const enc = new TextEncoder();
+    const material = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt: enc.encode('proxy-account-v1:' + user) }, material, 256);
+    return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  $('login').onsubmit = async e => {
+    e.preventDefault();
+    const user = $('user').value.trim().toLowerCase();
+    const pass = $('pass').value;
+    if (!/^[a-z0-9_-]{3,24}$/.test(user)) return say('Usernames are 3 to 24 letters, numbers, _ or -.');
+    if (creating && pass.length < 8) return say('Use at least 8 characters for the password.');
+    if (creating && pass !== $('pass2').value) return say('The passwords don’t match.');
+    if (!window.crypto || !crypto.subtle) return say('Open this page over https to sign in.');
+    $('submit').disabled = true;
+    say('');
+    try {
+      const f = $('send').elements;
+      f.namedItem('key').value = await passwordKey(user, pass);
+      f.namedItem('user').value = user;
+      f.namedItem('mode').value = creating ? 'signup' : 'login';
+      f.namedItem('code').value = creating ? $('code').value.trim() : '';
+      $('send').action = base + '__px/auth?q=1';
+      $('send').submit();
+      $('pass').value = $('pass2').value = '';
+    } catch (err) {
+      $('submit').disabled = false;
+      say('Could not sign in: ' + err.message);
+    }
+  };
+
+  window.addEventListener('pageshow', () => { $('submit').disabled = false; });
+})();
+</script>
+</body>
+</html>

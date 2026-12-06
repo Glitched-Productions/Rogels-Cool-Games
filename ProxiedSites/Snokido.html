@@ -2,10 +2,6 @@
 <!-- ============ CHANGE YOUR SITE HERE ============ -->
 <script>
 const TARGET_URL = 'https://www.snokido.com/';
-const WORKER_URL = 'https://rcg.bobiseugrogel.workers.dev/';
-// 'redirect' = open the proxy as the top-level page (same as opening the worker link directly).
-// 'iframe'   = show it inside this page (Snokido breaks when a different site frames it).
-const MODE = 'redirect';
 </script>
 <!-- =============================================== -->
 <html lang="en">
@@ -14,42 +10,92 @@ const MODE = 'redirect';
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loading…</title>
 <style>
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;font:15px system-ui,sans-serif;background:#0b1220;color:#e5e7eb}
-  #go{display:block;padding:40px;color:#9ec1ff}
-  iframe{display:none;width:100%;height:100%;border:0;background:#fff}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  iframe{display:block;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
-<a id="go" href="#">Loading… click here if nothing happens.</a>
 <iframe id="frame" title="Site" allow="fullscreen; autoplay; gamepad" allowfullscreen
   sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals allow-top-navigation-by-user-activation allow-downloads allow-pointer-lock"
   referrerpolicy="no-referrer"></iframe>
 <script>
-(() => {
+(async () => {
+  const WORKER_URLS = [
+    'https://pixel-loader.pittsburghtornadoes.workers.dev/',
+    'https://rcg.bobiseugrogel.workers.dev/'
+  ];
+  // Signed in on one of these Workers? Try that one first so the saves come with it.
+  try {
+    const mine = localStorage.getItem('rcg-account-worker');
+    const at = WORKER_URLS.indexOf(mine);
+    if (at > 0) WORKER_URLS.unshift(WORKER_URLS.splice(at, 1)[0]);
+  } catch (e) { /* no storage: keep the order */ }
+  const PROBE_TIMEOUT_MS = 2500;
+
   let url = TARGET_URL.trim();
   if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
   url = new URL(url).toString();
 
-  // URL-safe base64, same format the worker expects
+  // URL-safe base64, same format as the original page
   let bin = '';
   for (const b of new TextEncoder().encode(url)) bin += String.fromCharCode(b);
   const code = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-  const base = WORKER_URL.endsWith('/') ? WORKER_URL : WORKER_URL + '/';
-  const src = `${base}?u=${code}`;
+  const buildSrc = (workerBase) => {
+    const base = workerBase.endsWith('/') ? workerBase : workerBase + '/';
+    return `${base}?u=${code}`;
+  };
+
+  async function isWorkerHealthy(workerBase) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+    try {
+      // mode: 'no-cors' avoids CORS blocks if the worker doesn't send Access-Control-Allow-Origin,
+      // while still rejecting on network errors or timeout. If CORS is enabled, a normal fetch
+      // lets us explicitly catch HTTP 429 / 5xx rate-limit or error responses.
+      const res = await fetch(buildSrc(workerBase), {
+        method: 'GET',
+        signal: controller.signal,
+        referrerPolicy: 'no-referrer'
+      });
+      if (res.status === 429 || res.status >= 500) {
+        return false;
+      }
+      return true;
+    } catch (err) {
+      // If CORS blocked reading the response on a reachable worker, try a quick no-cors check
+      // to distinguish a blocked CORS response from an unreachable/timed-out worker.
+      if (err && err.name === 'AbortError') return false;
+      try {
+        await fetch(buildSrc(workerBase), {
+          method: 'GET',
+          mode: 'no-cors',
+          signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+          referrerPolicy: 'no-referrer'
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   document.title = new URL(url).hostname;
-  document.getElementById('go').href = src;
+  const frame = document.getElementById('frame');
 
-  if (MODE === 'iframe') {
-    const frame = document.getElementById('frame');
-    frame.style.display = 'block';
-    document.getElementById('go').style.display = 'none';
-    frame.src = src;
-  } else {
-    location.replace(src);
+  let chosenWorker = WORKER_URLS[WORKER_URLS.length - 1];
+  for (const worker of WORKER_URLS) {
+    if (await isWorkerHealthy(worker)) {
+      chosenWorker = worker;
+      break;
+    }
   }
+
+  frame.src = buildSrc(chosenWorker);
 })();
 </script>
+<script src="../site-nav.js" defer></script>
 </body>
 </html>
