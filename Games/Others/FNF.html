@@ -24,6 +24,12 @@ const TARGET_URL = 'https://uploads.ungrounded.net/alternate/1528000/1528775_alt
     'https://pixel-loader.pittsburghtornadoes.workers.dev/',
     'https://rcg.bobiseugrogel.workers.dev/'
   ];
+  // Signed in on one of these Workers? Try that one first so the saves come with it.
+  try {
+    const mine = localStorage.getItem('rcg-account-worker');
+    const at = WORKER_URLS.indexOf(mine);
+    if (at > 0) WORKER_URLS.unshift(WORKER_URLS.splice(at, 1)[0]);
+  } catch (e) { /* no storage: keep the order */ }
   const PROBE_TIMEOUT_MS = 2500;
 
   let url = TARGET_URL.trim();
