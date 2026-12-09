@@ -180,7 +180,8 @@
       "Added personalized game recommendations based on recently played categories.",
       "Added multiple You May Like games. Use the arrows or dots to switch!",
       "Added better game pictures so you can see the names.",
-      "New Quoridor game! Better AI, undo, move log, and a new look."
+      "New Quoridor game! Better AI, undo, move log, and a new look.",
+      "Made the Quoridor AI way smarter at winning and blocking!"
     ]
   }
 ]
