@@ -172,12 +172,13 @@
   },
   {
     "version": "V3.4",
-    "date": "2026-12-09",
+    "date": "2026-12-08",
     "changes": [
       "Redesigned updates to highlight the latest release and make update history collapsible.",
       "Split changelog notes into clearer bullet points.",
-      "Moved changelog editing into the easy-to-update updates.json file.",
-      "Added personalized game recommendations based on recently played categories."
+      "Improved Changelog so there is no more needing to load or error.",
+      "Added personalized game recommendations based on recently played categories.",
+      "Added multiple You May Like games. Use the arrows or dots to switch!"
     ]
   }
 ]
