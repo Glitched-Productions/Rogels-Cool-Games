@@ -726,6 +726,41 @@
   text-align: center;
 }
 
+.rcg-home-page .library-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--rcg-page-muted);
+  font-size: 0.78rem;
+}
+
+.rcg-home-page .library-pagination[hidden] {
+  display: none;
+}
+
+.rcg-home-page .library-pagination button {
+  padding: 7px 12px;
+  border: 1px solid var(--rcg-page-border);
+  border-radius: 6px;
+  background: var(--rcg-page-card);
+  color: var(--rcg-page-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rcg-home-page .library-pagination button:hover:not(:disabled) {
+  border-color: var(--rcg-page-accent);
+  background: var(--rcg-page-accent-soft);
+}
+
+.rcg-home-page .library-pagination button:disabled {
+  color: var(--rcg-page-muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
 .rcg-home-page .hub-sidebar {
   display: grid;
   gap: 14px;

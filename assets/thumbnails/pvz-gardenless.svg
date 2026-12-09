@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#75bd68"/><stop offset="1" stop-color="#d0db73"/></linearGradient>
+    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#408a4d"/><stop offset="1" stop-color="#1b563d"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#sky)"/>
+  <circle cx="572" cy="84" r="44" fill="#ffe47a"/>
+  <path d="M0 251q150-65 301 0t419-2v129H0z" fill="url(#grass)"/>
+  <path d="M0 310h720M0 344h720" stroke="#a9cf61" stroke-width="3" opacity=".5"/>
+  <g transform="translate(402 125)">
+    <path d="M88 107q-4-67 42-91 27 42-3 81 49-18 83 6-25 39-84 25v79H90v-68q-37 33-73 7 11-45 71-39z" fill="#3d924c" stroke="#164f3b" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="92" cy="94" r="22" fill="#f3d87a" stroke="#164f3b" stroke-width="6"/>
+    <circle cx="99" cy="91" r="4" fill="#254235"/>
+    <path d="M95 107q9 7 17 0" fill="none" stroke="#254235" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(574 196)">
+    <path d="M26 5q41 3 39 48l-8 52H12L4 53Q-1 13 26 5z" fill="#798556" stroke="#3b493d" stroke-width="6"/>
+    <path d="m8 43-16-16m69 16 17-17" stroke="#3b493d" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="23" cy="36" r="5" fill="#172921"/><circle cx="45" cy="36" r="5" fill="#172921"/>
+  </g>
+  <text x="38" y="91" fill="#163f36" font-family="Arial, sans-serif" font-size="35" font-weight="900">PVZ</text>
+  <text x="39" y="137" fill="#fff8d5" font-family="Arial, sans-serif" font-size="37" font-weight="900">GARDENLESS</text>
+  <text x="42" y="174" fill="#295d39" font-family="Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="3">DEFEND YOUR PATCH</text>
+</svg>

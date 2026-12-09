@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102c34"/><stop offset="1" stop-color="#245b48"/></linearGradient>
+    <linearGradient id="snake" x2="0" y2="1"><stop stop-color="#b5ec65"/><stop offset="1" stop-color="#48ae63"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#bg)"/>
+  <g fill="none" stroke="#8bd35f" stroke-opacity=".16" stroke-width="2">
+    <path d="M0 76h720M0 151h720M0 226h720M0 301h720M90 0v378M180 0v378M270 0v378M360 0v378M450 0v378M540 0v378M630 0v378"/>
+  </g>
+  <path d="M568 260c-22-68-125-73-135-7-10 64 92 77 84 7-7-64-108-54-112 2-4 60-119 63-118 0 2-64 105-85 100-143" fill="none" stroke="#173c36" stroke-width="53" stroke-linecap="round"/>
+  <path d="M568 260c-22-68-125-73-135-7-10 64 92 77 84 7-7-64-108-54-112 2-4 60-119 63-118 0 2-64 105-85 100-143" fill="none" stroke="url(#snake)" stroke-width="42" stroke-linecap="round" stroke-dasharray="2 2"/>
+  <circle cx="387" cy="118" r="31" fill="#a9e85e" stroke="#173c36" stroke-width="7"/>
+  <circle cx="395" cy="110" r="5" fill="#18382f"/><circle cx="374" cy="110" r="5" fill="#18382f"/>
+  <path d="M380 129q9 8 18 0" fill="none" stroke="#18382f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="246" cy="94" r="10" fill="#ffdb6b"/><circle cx="292" cy="125" r="7" fill="#ffdb6b"/><circle cx="622" cy="93" r="8" fill="#ffdb6b"/>
+  <text x="43" y="100" fill="#ecffd5" font-family="Arial, sans-serif" font-size="48" font-weight="900">SLITHER</text>
+  <text x="46" y="148" fill="#a9e85e" font-family="Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="8">SNAKE</text>
+  <text x="47" y="188" fill="#c1d9c2" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">GROW • DODGE • SURVIVE</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#211b3c"/><stop offset="1" stop-color="#71374b"/></linearGradient>
+    <linearGradient id="moon" x2="1" y2="1"><stop stop-color="#ffd479"/><stop offset="1" stop-color="#ed734e"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#night)"/>
+  <circle cx="553" cy="118" r="81" fill="url(#moon)"/>
+  <path d="M0 258 104 202l91 55 95-115 88 122 90-64 123 67 83-42 46 32v121H0z" fill="#332642"/>
+  <path d="M0 295h720v83H0z" fill="#171c2d"/>
+  <path d="M0 305h720" stroke="#e47454" stroke-width="4" stroke-dasharray="28 23" opacity=".8"/>
+  <g fill="none" stroke="#0c1323" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="438" cy="278" r="34"/><circle cx="557" cy="278" r="34"/>
+    <path d="m438 278 46-42 34 42h-80l34-42 52-5m-61-22 21 5 16 19"/>
+  </g>
+  <path d="M464 202q27-25 53-4l-10 17-30 2z" fill="#0c1323"/>
+  <path d="m482 219-20 31m40-30 30 27" stroke="#0c1323" stroke-width="12" stroke-linecap="round"/>
+  <text x="42" y="83" fill="#ffd47f" font-family="Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="4">MOTO X3M</text>
+  <text x="41" y="139" fill="#fff1d2" font-family="Arial, sans-serif" font-size="43" font-weight="900">SPOOKY</text>
+  <text x="42" y="187" fill="#f27c58" font-family="Arial, sans-serif" font-size="37" font-weight="900" letter-spacing="3">LAND</text>
+</svg>

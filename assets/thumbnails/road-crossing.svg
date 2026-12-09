@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9cc969"/><stop offset="1" stop-color="#4e8b58"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#grass)"/>
+  <path d="M0 100h720v178H0z" fill="#34404a"/>
+  <path d="M0 115h720M0 263h720" stroke="#e1e0cc" stroke-width="4" opacity=".55"/>
+  <path d="M0 187h720" stroke="#f7d873" stroke-width="5" stroke-dasharray="36 28"/>
+  <path d="M75 132h95v113H75zm236 0h95v113h-95zm236 0h95v113h-95z" fill="#e9e9d8" opacity=".9"/>
+  <path d="M0 293q90-35 180 0t180 0 180 0 180 0v85H0z" fill="#39724d"/>
+  <g transform="translate(450 117)">
+    <ellipse cx="0" cy="32" rx="31" ry="27" fill="#f2c64f" stroke="#33453b" stroke-width="5"/>
+    <circle cx="11" cy="25" r="4" fill="#28352e"/>
+    <path d="m28 33 23 7-23 7M-14 54l-9 22m30-22 8 22" fill="none" stroke="#33453b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-25 8q-8-17 4-21 12 0 8 17m10-13q2-18 14-13 9 6-2 20" fill="#f2c64f" stroke="#33453b" stroke-width="4"/>
+  </g>
+  <circle cx="127" cy="60" r="13" fill="#ffe17b"/><circle cx="612" cy="324" r="10" fill="#ffe17b"/>
+  <text x="38" y="54" fill="#fff8dc" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">ROAD</text>
+  <text x="38" y="87" fill="#fff8dc" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">CROSSING</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fc2bf"/><stop offset="1" stop-color="#f1d29a"/></linearGradient>
+    <linearGradient id="land" x2="0" y2="1"><stop stop-color="#b8764f"/><stop offset="1" stop-color="#553d38"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#sky)"/>
+  <circle cx="562" cy="92" r="43" fill="#ffe7ad"/>
+  <path d="m0 254 110-142 88 119 129-171 142 184 97-126 154 149v111H0z" fill="#668276"/>
+  <path d="m111 112 87 119-54-41-34 20-24-31zM327 60l142 184-81-59-42 25-42-34z" fill="#d5dfc4"/>
+  <path d="M0 282q190-39 356 4t364-10v102H0z" fill="url(#land)"/>
+  <path d="M0 339q177-48 373-10t347-13" fill="none" stroke="#e4ba79" stroke-width="15" opacity=".62"/>
+  <g transform="translate(348 194)">
+    <path d="M0 61 48 0h126l48 61z" fill="#b66c43" stroke="#382d32" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M31 57 70 12h83l38 45z" fill="#dfac72"/>
+    <path d="M104 12v47" stroke="#604039" stroke-width="6"/>
+    <circle cx="41" cy="81" r="23" fill="#262b2c" stroke="#e9d8b0" stroke-width="6"/>
+    <circle cx="190" cy="81" r="23" fill="#262b2c" stroke="#e9d8b0" stroke-width="6"/>
+  </g>
+  <text x="43" y="93" fill="#553d38" font-family="Georgia, serif" font-size="39" font-weight="900">OREGON</text>
+  <text x="45" y="143" fill="#f9edcc" font-family="Georgia, serif" font-size="39" font-weight="900" letter-spacing="2">TRAIL</text>
+  <text x="47" y="181" fill="#59423a" font-family="Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="3">THE LONG JOURNEY WEST</text>
+</svg>

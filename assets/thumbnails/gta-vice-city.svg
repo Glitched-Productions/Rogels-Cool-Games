@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#f48c83"/><stop offset=".55" stop-color="#f6b974"/><stop offset="1" stop-color="#694d8d"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#sunset)"/>
+  <circle cx="522" cy="146" r="98" fill="#ffe5b1" opacity=".86"/>
+  <path d="M0 248h720v130H0z" fill="#354a77"/>
+  <path d="M0 260h720M0 286h720M0 319h720M130 248l-24 130m174-130-11 130m172-130 11 130m174-130 24 130" stroke="#edb6c4" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M57 260v-83h58v83m18 0v-117h72v117m23 0v-69h58v69m258 0v-94h69v94m19 0v-125h81v125" fill="#293451"/>
+  <path d="M432 274h173l45 46v22H402v-27z" fill="#1e243a"/>
+  <path d="M481 279h81l29 31H462z" fill="#9ad7e3" opacity=".78"/>
+  <circle cx="461" cy="343" r="17" fill="#171c2d" stroke="#f5d4ac" stroke-width="5"/>
+  <circle cx="600" cy="343" r="17" fill="#171c2d" stroke="#f5d4ac" stroke-width="5"/>
+  <path d="M672 267q-12-79-9-143m-1 75q-32-37-64-36m66 20q26-38 56-46" fill="none" stroke="#263b4f" stroke-width="12" stroke-linecap="round"/>
+  <text x="42" y="97" fill="#fff7df" font-family="Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="5">GTA</text>
+  <text x="42" y="150" fill="#314c7d" stroke="#fff0ce" stroke-width="1" font-family="Arial, sans-serif" font-size="39" font-weight="900">VICE CITY</text>
+  <text x="46" y="185" fill="#fff7df" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">NEON NIGHTS</text>
+</svg>

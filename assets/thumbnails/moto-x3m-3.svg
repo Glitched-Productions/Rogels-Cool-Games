@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#334c77"/><stop offset="1" stop-color="#9d6683"/></linearGradient>
+    <linearGradient id="track" x2="1" y2="1"><stop stop-color="#323d56"/><stop offset="1" stop-color="#182438"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#sky)"/>
+  <path d="M0 232 115 147l97 91 91-120 105 119 93-82 140 94v129H0z" fill="#38415b"/>
+  <path d="M0 290h720v88H0z" fill="url(#track)"/>
+  <path d="m0 313 190-7 130 11 158-8 242 7" fill="none" stroke="#ffca70" stroke-width="5" stroke-dasharray="36 25"/>
+  <path d="M374 286 507 197l12 18-117 88z" fill="#d9e2ed" opacity=".8"/>
+  <g fill="none" stroke="#101b2c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="449" cy="265" r="34"/><circle cx="567" cy="265" r="34"/>
+    <path d="m449 265 48-42 32 42h-80l34-42 52-5m-61-21 22 5 15 19"/>
+  </g>
+  <path d="M472 190q26-24 51-3l-10 17-28 2z" fill="#122039"/>
+  <path d="m488 210-19 31m40-30 30 28" stroke="#122039" stroke-width="12" stroke-linecap="round"/>
+  <text x="43" y="93" fill="#f3f6ff" font-family="Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="5">MOTO X3M</text>
+  <text x="35" y="184" fill="#ffcc72" font-family="Arial, sans-serif" font-size="94" font-weight="900" font-style="italic">3</text>
+  <text x="47" y="218" fill="#e1e8f4" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4">NEW TRACKS AHEAD</text>
+</svg>

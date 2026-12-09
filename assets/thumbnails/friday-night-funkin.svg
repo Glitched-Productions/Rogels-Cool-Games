@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17172d"/><stop offset="1" stop-color="#493266"/></linearGradient>
+    <linearGradient id="mic" x2="0" y2="1"><stop stop-color="#87eaff"/><stop offset="1" stop-color="#a8a3ff"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#bg)"/>
+  <path d="m433 0 121 0-177 378H255zM628 0h61L514 378h-62z" fill="#fb4e9a" opacity=".12"/>
+  <circle cx="534" cy="189" r="120" fill="#8d74ff" opacity=".13"/>
+  <g transform="translate(442 66) rotate(28 82 120)">
+    <rect x="35" y="0" width="92" height="152" rx="46" fill="url(#mic)" stroke="#fff" stroke-width="7"/>
+    <path d="M13 86v31a68 68 0 0 0 136 0V86M81 185v54m-43 0h86" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <path d="M58 31v77m24-86v95m24-77v61" stroke="#4d4a80" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <path d="M373 68v46l-31 19V88zM619 250v44l-31 20v-46z" fill="#ffdb65"/>
+  <path d="M351 80q-28 13 0 26m286 130q-28 13 0 26" fill="none" stroke="#ffdb65" stroke-width="5"/>
+  <text x="43" y="94" fill="#f5ecff" font-family="Arial, sans-serif" font-size="36" font-weight="900">FRIDAY NIGHT</text>
+  <text x="42" y="151" fill="#6fe5ff" font-family="Arial, sans-serif" font-size="53" font-weight="900" letter-spacing="1">FUNKIN</text>
+  <path d="M45 171h255" stroke="#ff5ca8" stroke-width="7" stroke-linecap="round"/>
+  <text x="47" y="207" fill="#d1c6e8" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">HIT THE BEAT</text>
+</svg>

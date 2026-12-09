@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#67a6bf"/><stop offset="1" stop-color="#d5dca9"/></linearGradient>
+    <linearGradient id="truck" x2="0" y2="1"><stop stop-color="#ffcf67"/><stop offset="1" stop-color="#e77b43"/></linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#sky)"/>
+  <circle cx="575" cy="82" r="42" fill="#fff0b0"/>
+  <path d="m0 235 123-135 110 112 102-149 130 160 83-97 172 110v142H0z" fill="#47796e"/>
+  <path d="m280 154 55-91 70 91-61-34-24 20-20-17z" fill="#f2f4dc"/>
+  <path d="M0 282q180-39 330 5t390-2v93H0z" fill="#32494b"/>
+  <path d="M0 322h720" stroke="#e5d38a" stroke-width="4" stroke-dasharray="38 28"/>
+  <g transform="translate(353 196)">
+    <rect x="0" y="26" width="157" height="63" rx="8" fill="url(#truck)" stroke="#27383b" stroke-width="6"/>
+    <path d="M157 47h55l37 37v11H157z" fill="#de7047" stroke="#27383b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M177 54h28l25 27h-53z" fill="#bde6e7"/>
+    <circle cx="47" cy="94" r="20" fill="#192c33" stroke="#dce4d0" stroke-width="6"/>
+    <circle cx="199" cy="94" r="20" fill="#192c33" stroke="#dce4d0" stroke-width="6"/>
+  </g>
+  <text x="43" y="101" fill="#173d4a" font-family="Arial, sans-serif" font-size="44" font-weight="900">BERGEN</text>
+  <text x="45" y="151" fill="#fff8d7" font-family="Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="3">TRUCKING</text>
+  <text x="47" y="190" fill="#17494d" font-family="Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3">TAKE THE LONG ROAD</text>
+</svg>
