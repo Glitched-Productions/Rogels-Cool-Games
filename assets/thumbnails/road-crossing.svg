@@ -1,20 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#9cc969"/><stop offset="1" stop-color="#4e8b58"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2586c3"/><stop offset="1" stop-color="#8bd6e4"/></linearGradient>
+    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8af09f"/><stop offset="1" stop-color="#45b978"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#687b91"/><stop offset="1" stop-color="#3d526a"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#173a45" flood-opacity=".35"/></filter>
   </defs>
-  <rect width="720" height="378" fill="url(#grass)"/>
-  <path d="M0 100h720v178H0z" fill="#34404a"/>
-  <path d="M0 115h720M0 263h720" stroke="#e1e0cc" stroke-width="4" opacity=".55"/>
-  <path d="M0 187h720" stroke="#f7d873" stroke-width="5" stroke-dasharray="36 28"/>
-  <path d="M75 132h95v113H75zm236 0h95v113h-95zm236 0h95v113h-95z" fill="#e9e9d8" opacity=".9"/>
-  <path d="M0 293q90-35 180 0t180 0 180 0 180 0v85H0z" fill="#39724d"/>
-  <g transform="translate(450 117)">
-    <ellipse cx="0" cy="32" rx="31" ry="27" fill="#f2c64f" stroke="#33453b" stroke-width="5"/>
-    <circle cx="11" cy="25" r="4" fill="#28352e"/>
-    <path d="m28 33 23 7-23 7M-14 54l-9 22m30-22 8 22" fill="none" stroke="#33453b" stroke-width="6" stroke-linecap="round"/>
-    <path d="M-25 8q-8-17 4-21 12 0 8 17m10-13q2-18 14-13 9 6-2 20" fill="#f2c64f" stroke="#33453b" stroke-width="4"/>
+  <rect width="720" height="378" fill="url(#sky)"/>
+  <circle cx="638" cy="49" r="25" fill="#ffe28a" opacity=".95"/>
+  <path d="M0 103q112-17 224 0t224 0 272 0v275H0z" fill="url(#grass)"/>
+  <path d="M0 130h720v55H0z" fill="#a2ed9d"/>
+  <path d="M0 185h720v67H0z" fill="#2c9bd0"/>
+  <path d="M0 185h720v8H0zM0 244h720v8H0z" fill="#1675a4" opacity=".65"/>
+  <path d="M0 252h720v77H0z" fill="url(#road)"/>
+  <path d="M0 252h720v5H0zM0 325h720v5H0z" fill="#dbe4d0" opacity=".75"/>
+  <path d="M0 290h720" stroke="#f8d76c" stroke-width="4" stroke-dasharray="35 27" opacity=".9"/>
+  <path d="M0 330h720v48H0z" fill="#56c47d"/>
+  <path d="M0 131h720M0 177h720M0 336h720" stroke="#baf3ae" stroke-width="2" opacity=".48"/>
+
+  <g opacity=".95">
+    <g transform="translate(72 122)" filter="url(#shadow)">
+      <path d="M8 26h36v34H8z" fill="#7b4c2b"/>
+      <path d="M-7 12 26 0l33 12v32L26 57-7 44z" fill="#159871"/>
+      <path d="M-7 12 26 24v33L-7 44z" fill="#0f785e"/>
+      <path d="M26 24 59 12v32L26 57z" fill="#27ae83"/>
+    </g>
+    <g transform="translate(590 122) scale(.8)" filter="url(#shadow)">
+      <path d="M8 26h36v34H8z" fill="#7b4c2b"/>
+      <path d="M-7 12 26 0l33 12v32L26 57-7 44z" fill="#16936c"/>
+      <path d="M-7 12 26 24v33L-7 44z" fill="#0e765b"/>
+      <path d="M26 24 59 12v32L26 57z" fill="#36bd88"/>
+    </g>
   </g>
-  <circle cx="127" cy="60" r="13" fill="#ffe17b"/><circle cx="612" cy="324" r="10" fill="#ffe17b"/>
-  <text x="38" y="54" fill="#fff8dc" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">ROAD</text>
-  <text x="38" y="87" fill="#fff8dc" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">CROSSING</text>
+
+  <g opacity=".85">
+    <g transform="translate(76 201)">
+      <ellipse cx="83" cy="19" rx="82" ry="13" fill="#176f9d" opacity=".55"/>
+      <rect x="7" y="0" width="148" height="20" rx="10" fill="#b96b3d"/>
+      <path d="M22 4h116M32 0v20m28-20v20m30-20v20m28-20v20" stroke="#e19a57" stroke-width="3" opacity=".7"/>
+      <circle cx="158" cy="14" r="13" fill="#55d197"/>
+    </g>
+    <g transform="translate(452 211) scale(.8)">
+      <ellipse cx="83" cy="19" rx="82" ry="13" fill="#176f9d" opacity=".55"/>
+      <rect x="7" y="0" width="148" height="20" rx="10" fill="#b96b3d"/>
+      <path d="M22 4h116M32 0v20m28-20v20m30-20v20m28-20v20" stroke="#e19a57" stroke-width="3" opacity=".7"/>
+    </g>
+  </g>
+
+  <g transform="translate(78 265)" filter="url(#shadow)">
+    <ellipse cx="65" cy="40" rx="72" ry="9" fill="#26394a" opacity=".34"/>
+    <path d="M10 10q5-17 22-17h69q17 0 23 17l7 17H3z" fill="#ff5864"/>
+    <path d="M31-5h22v18H23zm30 0h27q9 0 13 10l2 3H61z" fill="#dff8ff"/>
+    <path d="M8 13h122v15H8z" fill="#e63e52"/>
+    <circle cx="31" cy="29" r="10" fill="#25364b"/><circle cx="105" cy="29" r="10" fill="#25364b"/>
+    <circle cx="31" cy="29" r="4" fill="#d9e6e9"/><circle cx="105" cy="29" r="4" fill="#d9e6e9"/>
+  </g>
+  <g transform="translate(492 270) scale(.82)" filter="url(#shadow)">
+    <ellipse cx="65" cy="40" rx="72" ry="9" fill="#26394a" opacity=".34"/>
+    <path d="M10 10q5-17 22-17h69q17 0 23 17l7 17H3z" fill="#ffd15c"/>
+    <path d="M31-5h22v18H23zm30 0h27q9 0 13 10l2 3H61z" fill="#e5faff"/>
+    <path d="M8 13h122v15H8z" fill="#eea438"/>
+    <circle cx="31" cy="29" r="10" fill="#25364b"/><circle cx="105" cy="29" r="10" fill="#25364b"/>
+    <circle cx="31" cy="29" r="4" fill="#d9e6e9"/><circle cx="105" cy="29" r="4" fill="#d9e6e9"/>
+  </g>
+
+  <g transform="translate(342 277)" filter="url(#shadow)">
+    <ellipse cx="22" cy="55" rx="32" ry="7" fill="#23465c" opacity=".36"/>
+    <path d="M6 38v14m29-14v14" stroke="#f29e35" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1 14h41q8 0 8 8v22H-2V23q0-9 3-9" fill="#fffdf3"/>
+    <path d="M0 24q-13-7-11 5 5 7 15 4m28-8q14-7 12 5-5 7-14 4" fill="#f0ebdc"/>
+    <path d="M8 14q-5-14 2-17 7-3 9 11m6-11q6-10 12-4 3 4-4 14" fill="#ee5253"/>
+    <circle cx="31" cy="22" r="3.7" fill="#25364b"/>
+    <path d="m49 28 17 6-17 6z" fill="#ff9f43"/>
+  </g>
+
+  <g transform="translate(360 28)" filter="url(#shadow)">
+    <rect x="-205" y="-10" width="410" height="57" rx="18" fill="#173c52" opacity=".86"/>
+    <text x="0" y="29" text-anchor="middle" fill="#fff8dc" font-family="Arial, sans-serif" font-size="32" font-weight="900" letter-spacing="2">ROAD CROSSING</text>
+  </g>
 </svg>
