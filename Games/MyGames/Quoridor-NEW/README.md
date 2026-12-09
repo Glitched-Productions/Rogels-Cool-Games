@@ -2,18 +2,17 @@
 
 A browser version of the Quoridor board game. Play against a computer opponent with adjustable difficulty, or against a friend on the same device. It is plain HTML, CSS and JavaScript with no build step and no CDN dependencies.
 
-## Deploy on GitHub Pages
+## Location
 
-1. Put every file from this folder in the root of a GitHub repository.
-2. Go to **Settings, Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
-4. After a minute your game is live at `https://<your-username>.github.io/<repo-name>/`.
+This game lives at `Games/MyGames/Quoridor-NEW` in the Rogel's Cool Games site.
+The main library and game navigation link to it from there; it shares the site's
+global theme and navigation, while keeping its own game files together.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page structure |
+| `index.html` | Page structure and site integration |
 | `style.css` | All styling |
 | `engine.js` | Rules: moves, jumps, wall legality, path finding |
 | `ai.js` | Computer opponent (negamax with alpha-beta pruning) |

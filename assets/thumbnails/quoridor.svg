@@ -1,18 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152a3a"/><stop offset="1" stop-color="#31566b"/></linearGradient>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152333"/><stop offset=".62" stop-color="#23384a"/><stop offset="1" stop-color="#101820"/></linearGradient>
+    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#333d48"/><stop offset="1" stop-color="#1b242e"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#080d12" flood-opacity=".65"/></filter>
   </defs>
   <rect width="720" height="378" fill="url(#bg)"/>
-  <circle cx="223" cy="190" r="160" fill="#9ad9d0" opacity=".08"/>
-  <g transform="translate(88 41)">
-    <rect width="282" height="282" rx="18" fill="#203647" stroke="#d2e8de" stroke-opacity=".55" stroke-width="5"/>
-    <path d="M31 31h220v220H31z" fill="#b5cbb4"/>
-    <path d="M31 58h220M31 85h220M31 112h220M31 139h220M31 166h220M31 193h220M31 220h220M58 31v220M85 31v220M112 31v220M139 31v220M166 31v220M193 31v220M220 31v220" stroke="#78918a" stroke-width="2"/>
-    <path d="M58 85h48v10H58zm111 54h48v10h-48zm-83 54h48v10H86zM139 31h10v48h-10zm54 111h10v48h-10z" fill="#405565"/>
-    <circle cx="140" cy="230" r="12" fill="#3995c5" stroke="#eff7e9" stroke-width="4"/>
-    <circle cx="140" cy="48" r="12" fill="#d47a65" stroke="#fff0dc" stroke-width="4"/>
+  <circle cx="183" cy="187" r="190" fill="#3b82f6" opacity=".08"/>
+  <path d="M0 333q175-62 338 1t382-13v57H0z" fill="#0b121a" opacity=".68"/>
+
+  <g transform="translate(40 43)" filter="url(#shadow)">
+    <rect width="294" height="294" rx="17" fill="#0d131b" stroke="#64748b" stroke-width="3"/>
+    <rect x="14" y="14" width="266" height="266" rx="8" fill="url(#board)"/>
+    <g fill="#293541">
+      <rect x="29" y="29" width="22" height="22" rx="4"/><rect x="57" y="29" width="22" height="22" rx="4"/><rect x="85" y="29" width="22" height="22" rx="4"/><rect x="113" y="29" width="22" height="22" rx="4"/><rect x="141" y="29" width="22" height="22" rx="4"/><rect x="169" y="29" width="22" height="22" rx="4"/><rect x="197" y="29" width="22" height="22" rx="4"/><rect x="225" y="29" width="22" height="22" rx="4"/><rect x="253" y="29" width="22" height="22" rx="4"/>
+      <rect x="29" y="57" width="22" height="22" rx="4"/><rect x="57" y="57" width="22" height="22" rx="4"/><rect x="85" y="57" width="22" height="22" rx="4"/><rect x="113" y="57" width="22" height="22" rx="4"/><rect x="141" y="57" width="22" height="22" rx="4"/><rect x="169" y="57" width="22" height="22" rx="4"/><rect x="197" y="57" width="22" height="22" rx="4"/><rect x="225" y="57" width="22" height="22" rx="4"/><rect x="253" y="57" width="22" height="22" rx="4"/>
+      <rect x="29" y="85" width="22" height="22" rx="4"/><rect x="57" y="85" width="22" height="22" rx="4"/><rect x="85" y="85" width="22" height="22" rx="4"/><rect x="113" y="85" width="22" height="22" rx="4"/><rect x="141" y="85" width="22" height="22" rx="4"/><rect x="169" y="85" width="22" height="22" rx="4"/><rect x="197" y="85" width="22" height="22" rx="4"/><rect x="225" y="85" width="22" height="22" rx="4"/><rect x="253" y="85" width="22" height="22" rx="4"/>
+      <rect x="29" y="113" width="22" height="22" rx="4"/><rect x="57" y="113" width="22" height="22" rx="4"/><rect x="85" y="113" width="22" height="22" rx="4"/><rect x="113" y="113" width="22" height="22" rx="4"/><rect x="141" y="113" width="22" height="22" rx="4"/><rect x="169" y="113" width="22" height="22" rx="4"/><rect x="197" y="113" width="22" height="22" rx="4"/><rect x="225" y="113" width="22" height="22" rx="4"/><rect x="253" y="113" width="22" height="22" rx="4"/>
+      <rect x="29" y="141" width="22" height="22" rx="4"/><rect x="57" y="141" width="22" height="22" rx="4"/><rect x="85" y="141" width="22" height="22" rx="4"/><rect x="113" y="141" width="22" height="22" rx="4"/><rect x="141" y="141" width="22" height="22" rx="4"/><rect x="169" y="141" width="22" height="22" rx="4"/><rect x="197" y="141" width="22" height="22" rx="4"/><rect x="225" y="141" width="22" height="22" rx="4"/><rect x="253" y="141" width="22" height="22" rx="4"/>
+      <rect x="29" y="169" width="22" height="22" rx="4"/><rect x="57" y="169" width="22" height="22" rx="4"/><rect x="85" y="169" width="22" height="22" rx="4"/><rect x="113" y="169" width="22" height="22" rx="4"/><rect x="141" y="169" width="22" height="22" rx="4"/><rect x="169" y="169" width="22" height="22" rx="4"/><rect x="197" y="169" width="22" height="22" rx="4"/><rect x="225" y="169" width="22" height="22" rx="4"/><rect x="253" y="169" width="22" height="22" rx="4"/>
+      <rect x="29" y="197" width="22" height="22" rx="4"/><rect x="57" y="197" width="22" height="22" rx="4"/><rect x="85" y="197" width="22" height="22" rx="4"/><rect x="113" y="197" width="22" height="22" rx="4"/><rect x="141" y="197" width="22" height="22" rx="4"/><rect x="169" y="197" width="22" height="22" rx="4"/><rect x="197" y="197" width="22" height="22" rx="4"/><rect x="225" y="197" width="22" height="22" rx="4"/><rect x="253" y="197" width="22" height="22" rx="4"/>
+      <rect x="29" y="225" width="22" height="22" rx="4"/><rect x="57" y="225" width="22" height="22" rx="4"/><rect x="85" y="225" width="22" height="22" rx="4"/><rect x="113" y="225" width="22" height="22" rx="4"/><rect x="141" y="225" width="22" height="22" rx="4"/><rect x="169" y="225" width="22" height="22" rx="4"/><rect x="197" y="225" width="22" height="22" rx="4"/><rect x="225" y="225" width="22" height="22" rx="4"/><rect x="253" y="225" width="22" height="22" rx="4"/>
+      <rect x="29" y="253" width="22" height="22" rx="4"/><rect x="57" y="253" width="22" height="22" rx="4"/><rect x="85" y="253" width="22" height="22" rx="4"/><rect x="113" y="253" width="22" height="22" rx="4"/><rect x="141" y="253" width="22" height="22" rx="4"/><rect x="169" y="253" width="22" height="22" rx="4"/><rect x="197" y="253" width="22" height="22" rx="4"/><rect x="225" y="253" width="22" height="22" rx="4"/><rect x="253" y="253" width="22" height="22" rx="4"/>
+    </g>
+    <path d="M55 231h55v8H55zm111-84h55v8h-55zm28-84v56h-8V63zm-84 84v56h-8v-56z" fill="#238636"/>
+    <path d="M83 175h55v8H83zm112-56h55v8h-55z" fill="#ef4444"/>
+    <path d="M96 204v51" stroke="#60a5fa" stroke-width="3" stroke-dasharray="4 5" opacity=".8"/>
+    <circle cx="152" cy="258" r="15" fill="url(#blue)" stroke="#dbeafe" stroke-width="3"/>
+    <circle cx="152" cy="38" r="15" fill="url(#red)" stroke="#fee2e2" stroke-width="3"/>
+    <circle cx="152" cy="258" r="3" fill="#fff"/><circle cx="152" cy="38" r="3" fill="#fff"/>
   </g>
-  <text x="414" y="159" fill="#f1f5e8" font-family="Arial, sans-serif" font-size="55" font-weight="900" letter-spacing="2">QUORIDOR</text>
-  <text x="418" y="206" fill="#a9d8ca" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4">BLOCK • PLAN • RACE</text>
-  <path d="M418 230h220" stroke="#83c7bd" stroke-width="5" stroke-linecap="round"/>
+
+  <g transform="translate(371 68)">
+    <rect width="54" height="5" rx="2.5" fill="#3b82f6"/>
+    <text x="0" y="67" fill="#f3f6fa" font-family="Arial, sans-serif" font-size="47" font-weight="900" letter-spacing="1">QUORIDOR</text>
+    <text x="2" y="104" fill="#9fb4c5" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">THE WALL-BUILDING DUEL</text>
+    <path d="M0 128h274" stroke="#455767" stroke-width="2"/>
+    <circle cx="11" cy="160" r="8" fill="#3b82f6"/>
+    <text x="30" y="165" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14" font-weight="700">RACE TO THE FAR SIDE</text>
+    <circle cx="11" cy="196" r="8" fill="#ef4444"/>
+    <text x="30" y="201" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14" font-weight="700">BLOCK WITH YOUR WALLS</text>
+    <rect x="0" y="229" width="136" height="38" rx="9" fill="#213b56" stroke="#416789"/>
+    <text x="68" y="253" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1">VS SMART AI</text>
+    <rect x="147" y="229" width="136" height="38" rx="9" fill="#302b32" stroke="#65505b"/>
+    <text x="215" y="253" text-anchor="middle" fill="#f3d9dd" font-family="Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1">LOCAL 2 PLAYER</text>
+  </g>
 </svg>

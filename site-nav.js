@@ -130,7 +130,7 @@
         ["Road Crossing", "Games/MyGames/RoadCrossing.html"],
         ["Slither Snake", "Games/MyGames/SlitherSnake.html"],
         ["Better Chess", "Games/MyGames/BetterChess.html"],
-        ["Quoridor", "Quoridor-NEW/index.html"]
+        ["Quoridor", "Games/MyGames/Quoridor-NEW/index.html"]
       ]
     },
     {
