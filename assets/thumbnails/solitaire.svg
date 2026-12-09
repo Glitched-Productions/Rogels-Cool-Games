@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="felt" x2="1" y2="1">
+      <stop stop-color="#1b755c"/>
+      <stop offset="1" stop-color="#103f3c"/>
+    </linearGradient>
+    <linearGradient id="card" x2="0" y2="1">
+      <stop stop-color="#fffef5"/>
+      <stop offset="1" stop-color="#e4e6dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#felt)"/>
+  <path d="M0 320c180-54 360 54 720 0M0 338c220-48 420 43 720-6" fill="none" stroke="#c4e6d1" stroke-opacity=".1" stroke-width="3"/>
+  <g transform="translate(70 56) rotate(-8 80 132)">
+    <rect width="150" height="224" rx="13" fill="url(#card)" stroke="#152824" stroke-width="6"/>
+    <text x="19" y="49" fill="#b7283f" font-family="Georgia, serif" font-size="36" font-weight="700">A</text>
+    <path d="M36 64c-14-18-35 2 0 25 35-23 14-43 0-25z" fill="#b7283f"/>
+  </g>
+  <g transform="translate(132 76) rotate(7 80 132)">
+    <rect width="150" height="224" rx="13" fill="url(#card)" stroke="#152824" stroke-width="6"/>
+    <text x="19" y="49" fill="#1e2826" font-family="Georgia, serif" font-size="36" font-weight="700">K</text>
+    <path d="m74 71 30 55-29 49-29-49z" fill="#273c37"/>
+  </g>
+  <g transform="translate(214 49) rotate(12 80 132)">
+    <rect width="150" height="224" rx="13" fill="url(#card)" stroke="#152824" stroke-width="6"/>
+    <text x="19" y="49" fill="#b7283f" font-family="Georgia, serif" font-size="36" font-weight="700">Q</text>
+    <path d="M75 76c-8-15-26-8-22 8 2 10 13 15 22 22 9-7 20-12 22-22 4-16-14-23-22-8z" fill="#b7283f"/>
+  </g>
+  <text x="410" y="168" fill="#fff6dc" font-family="Georgia, 'Times New Roman', serif" font-size="61" font-weight="700" letter-spacing="2">SOLITAIRE</text>
+  <text x="415" y="211" fill="#c5e8d0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="5">YOUR NEXT MOVE</text>
+</svg>

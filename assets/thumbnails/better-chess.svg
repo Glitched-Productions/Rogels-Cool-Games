@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#152a32"/>
+      <stop offset="1" stop-color="#304d49"/>
+    </linearGradient>
+    <linearGradient id="piece" x2="0" y2="1">
+      <stop stop-color="#fff1cd"/>
+      <stop offset="1" stop-color="#d0aa70"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="378" fill="url(#bg)"/>
+  <circle cx="218" cy="189" r="154" fill="#b5dd9b" fill-opacity=".08"/>
+  <g transform="translate(72 46)">
+    <rect width="274" height="274" rx="18" fill="#192521" stroke="#d6e2c5" stroke-opacity=".35" stroke-width="4"/>
+    <g>
+      <path d="M18 18h59v59H18zm118 0h59v59h-59zm59 59h59v59h-59zm-118 0h59v59H77zm-59 59h59v59H18zm118 0h59v59h-59zm59 59h59v59h-59zm-118 0h59v59H77z" fill="#b6c996"/>
+      <path d="M77 18h59v59H77zm118 0h59v59h-59zM18 77h59v59H18zm118 0h59v59h-59zm59 59h59v59h-59zm-118 0h59v59H77zM18 195h59v59H18zm118 0h59v59h-59z" fill="#425b4e"/>
+    </g>
+    <path d="M109 212h91l-9-17h-14l-2-29 17-28-14-38-27-23-31 13 9 22-29 23 10 35-12 25h-12z" fill="url(#piece)" stroke="#17231f" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="156" cy="110" r="5" fill="#26362e"/>
+  </g>
+  <text x="391" y="157" fill="#f3f5e6" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="900" letter-spacing="2">BETTER</text>
+  <text x="391" y="220" fill="#c6e19e" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="900" letter-spacing="3">CHESS</text>
+  <circle cx="622" cy="90" r="42" fill="#8bc76a" stroke="#e9f4d7" stroke-width="5"/>
+  <path d="M622 68v44M600 90h44" stroke="#183320" stroke-width="9" stroke-linecap="round"/>
+  <text x="394" y="265" fill="#c2d0c4" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="4">PLAY • PLAN • PROMOTE</text>
+</svg>

@@ -172,14 +172,14 @@ const games = [
   { title: "Moto X3M", category: "Racing", icon: "bike", thumbnail: "assets/thumbnails/moto-x3m.jpg", href: "Games/MotoX3M/Normal.html", art: "linear-gradient(145deg,#24445a,#46735f 55%,#c18a48)" },
   { title: "Flappy Bird", category: "Arcade", icon: "bird", thumbnail: "assets/thumbnails/flappy-bird-cover.png", href: "Games/MyGames/FlappyBird.html", art: "linear-gradient(145deg,#4a9cc4,#85c96c 65%,#4c873c)" },
   { title: "PolyTrack", category: "Racing", icon: "car", thumbnail: "assets/thumbnails/polytrack.jpg", href: "Games/Others/PolyTrack.html", art: "linear-gradient(145deg,#29375d,#5755a3 58%,#e05b75)" },
-  { title: "Basketball Stars", category: "Arcade", icon: "basketball", href: "Games/Others/BasketBall Stars.html", art: "linear-gradient(145deg,#5b3554,#b95745 58%,#e9a94c)" },
-  { title: "Undertale", category: "Action", icon: "heart", thumbnail: "assets/thumbnails/undertale.jpg", href: "Games/TobyFox'sGames/Undertale.html", art: "linear-gradient(145deg,#1d1b28,#473452 58%,#a94858)" },
-  { title: "Solitaire", category: "Puzzle", icon: "cards", href: "Games/Others/Solitare.html", art: "linear-gradient(145deg,#155b55,#21856b 58%,#7cad66)" },
+  { title: "Basketball Stars", category: "Arcade", icon: "basketball", thumbnail: "assets/thumbnails/basketball-stars.svg", href: "Games/Others/BasketBall Stars.html", art: "linear-gradient(145deg,#5b3554,#b95745 58%,#e9a94c)" },
+  { title: "Undertale", category: "Action", icon: "heart", thumbnail: "assets/thumbnails/undertale.jpg", thumbnailPosition: "center 48%", href: "Games/TobyFox'sGames/Undertale.html", art: "linear-gradient(145deg,#1d1b28,#473452 58%,#a94858)" },
+  { title: "Solitaire", category: "Puzzle", icon: "cards", thumbnail: "assets/thumbnails/solitaire.svg", href: "Games/Others/Solitare.html", art: "linear-gradient(145deg,#155b55,#21856b 58%,#7cad66)" },
   { title: "Age of War 2", category: "Action", icon: "swords", thumbnail: "assets/thumbnails/age-of-war-2-cover.jpg", href: "Games/Others/Age Of War 2.html", art: "linear-gradient(145deg,#49334f,#99534c 58%,#d89b55)" },
   { title: "Buckshot Roulette", category: "Action", icon: "target", thumbnail: "assets/thumbnails/buckshot-roulette.jpg", href: "Games/Others/Buckshot Roullete.html", art: "linear-gradient(145deg,#21222c,#49313d 58%,#9a454c)" },
   { title: "Road Crossing", category: "Arcade", icon: "route", href: "Games/MyGames/RoadCrossing.html", art: "linear-gradient(145deg,#36736b,#75a959 58%,#d1b466)" },
-  { title: "Better Chess", category: "Puzzle", icon: "chess", href: "Games/MyGames/BetterChess.html", art: "linear-gradient(145deg,#343b53,#526b81 58%,#a3b3a5)" },
-  { title: "Deltarune", category: "Action", icon: "sparkles", thumbnail: "assets/thumbnails/deltarune.jpg", href: "Games/TobyFox'sGames/Deltarune.html", art: "linear-gradient(145deg,#1f294d,#414b90 58%,#a65087)" },
+  { title: "Better Chess", category: "Puzzle", icon: "chess", thumbnail: "assets/thumbnails/better-chess.svg", href: "Games/MyGames/BetterChess.html", art: "linear-gradient(145deg,#343b53,#526b81 58%,#a3b3a5)" },
+  { title: "Deltarune", category: "Action", icon: "sparkles", thumbnail: "assets/thumbnails/deltarune.jpg", thumbnailPosition: "center 30%", href: "Games/TobyFox'sGames/Deltarune.html", art: "linear-gradient(145deg,#1f294d,#414b90 58%,#a65087)" },
   { title: "Quoridor", category: "Puzzle", icon: "grid", href: "Games/MyGames/Quoridor.html", art: "linear-gradient(145deg,#32546d,#578c91 58%,#c3ab73)" }
 ];
 
@@ -224,6 +224,7 @@ function renderGames() {
       image.src = game.thumbnail;
       image.alt = "";
       image.loading = "lazy";
+      image.style.objectPosition = game.thumbnailPosition || "center";
       art.appendChild(image);
     } else {
       const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
