@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RCG - Quoridor</title>
+  <meta name="description" content="Rogel's Cool Quoridor: play the classic wall-placing strategy board game against a computer with adjustable difficulty, or with a friend on the same device.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:title" content="Rogel's Cool Quoridor">
+  <meta property="og:description" content="Race to the other side, and block your opponent with walls.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site-theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="rcg-quoridor-page">
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-tag">Rogel's Cool Quoridor</span>
+        <h1>Grid Strategy</h1>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Game mode">
+          <button id="modeAI" class="seg active" type="button">VS Computer</button>
+          <button id="modeLocal" class="seg" type="button">Local 2P</button>
+        </div>
+        <button id="btnUndo" class="btn" type="button" title="Undo (U)">Undo</button>
+        <button id="btnResign" class="btn btn-danger" type="button">Resign</button>
+        <button id="btnRestart" class="btn btn-primary" type="button" title="New game (N)">Restart</button>
+        <button id="btnRules" class="btn" type="button">Rules</button>
+        <button id="btnSound" class="btn btn-icon" type="button" title="Sound (M)" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <!-- Left: AI settings -->
+      <aside class="panel settings" id="settingsPanel">
+        <div class="panel-head">
+          <h2>AI Difficulty</h2>
+          <span id="eloBadge" class="badge">ELO 5000 · Hard</span>
+        </div>
+        <input id="eloSlider" type="range" min="250" max="10000" step="250" value="5000" aria-label="AI strength">
+        <div class="ticks" aria-hidden="true">
+          <span><b>250</b>Beginner</span>
+          <span><b>3000</b>Easy</span>
+          <span><b>6000</b>Hard</span>
+          <span><b>10000</b>Master</span>
+        </div>
+        <p class="hint">Higher ELO searches deeper and thinks longer. Lower ELO makes mistakes and plays more varied games.</p>
+
+        <label class="field">
+          <span>Who moves first?</span>
+          <select id="firstSelect">
+            <option value="you">You (blue)</option>
+            <option value="cpu">Computer (red)</option>
+          </select>
+        </label>
+      </aside>
+
+      <!-- Center: board -->
+      <section class="board-col">
+        <div class="board-wrap">
+          <canvas id="board" width="560" height="560" aria-label="Quoridor board"></canvas>
+
+          <div id="overlay" class="overlay" hidden>
+            <div id="overlaySub" class="overlay-sub">Match Concluded</div>
+            <div id="overlayTitle" class="overlay-title">Player 1 Wins!</div>
+            <button id="overlayBtn" class="btn btn-primary btn-lg" type="button">Play Again</button>
+          </div>
+        </div>
+        <p id="boardHint" class="board-hint">Click a highlighted square to move, or the gaps between squares to place a wall.</p>
+      </section>
+
+      <!-- Right: status -->
+      <aside class="panel status">
+        <h2>Match Status</h2>
+
+        <div class="player-card" id="card0">
+          <span class="dot dot-blue"></span>
+          <div class="pc-main">
+            <div class="pc-name" id="p1Name">Player 1</div>
+            <div class="pc-sub">Goal: top row · <span id="p1Steps">8</span> steps</div>
+          </div>
+          <div class="pc-walls">
+            <div class="pc-walls-label">Walls</div>
+            <div class="pc-walls-count" id="p1Walls">10</div>
+          </div>
+          <div class="pips" id="p1Pips"></div>
+        </div>
+
+        <div class="player-card" id="card1">
+          <span class="dot dot-red"></span>
+          <div class="pc-main">
+            <div class="pc-name" id="p2Name">Computer AI</div>
+            <div class="pc-sub">Goal: bottom row · <span id="p2Steps">8</span> steps</div>
+          </div>
+          <div class="pc-walls">
+            <div class="pc-walls-label">Walls</div>
+            <div class="pc-walls-count" id="p2Walls">10</div>
+          </div>
+          <div class="pips" id="p2Pips"></div>
+        </div>
+
+        <div id="turnCard" class="turn-card" role="status" aria-live="polite">Loading…</div>
+
+        <h3>Move log</h3>
+        <ol id="moveLog" class="move-log"></ol>
+      </aside>
+    </main>
+
+    <footer class="footer">Rogel's Cool Quoridor · Part of Rogels Cool Gamez</footer>
+  </div>
+
+  <!-- Rules -->
+  <dialog id="rulesDialog" class="dialog">
+    <button id="rulesClose" class="dialog-x" type="button" aria-label="Close">&times;</button>
+    <h2>How to Play Quoridor</h2>
+    <p><strong>Objective:</strong> get your pawn to any square on the opposite edge first. Blue (you) heads to the top row, red heads to the bottom row.</p>
+    <p><strong>On your turn</strong> do one of two things:</p>
+    <ul>
+      <li><strong>Move your pawn</strong> one square up, down, left or right. If the opponent is directly next to you, you can jump over them. If a wall (or the edge) is right behind them, you can jump diagonally instead.</li>
+      <li><strong>Place a wall</strong> to slow your opponent. Each player starts with 10 walls.</li>
+    </ul>
+    <p><strong>Wall rules:</strong></p>
+    <ul>
+      <li>A wall is two squares long and sits between squares.</li>
+      <li>Walls cannot overlap or cross each other.</li>
+      <li>You may never completely seal off either player's path to their goal.</li>
+    </ul>
+    <p><strong>Controls:</strong> on desktop, hover to preview a wall and click to place it (red preview means illegal). On touch screens, tap a gap once to preview, tap it again to confirm. Shortcuts: <kbd>U</kbd> undo, <kbd>N</kbd> new game, <kbd>M</kbd> mute.</p>
+    <button id="rulesOk" class="btn btn-primary btn-block" type="button">Got it, let's play!</button>
+  </dialog>
+
+  <script src="sound.js"></script>
+  <script src="engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="ui.js"></script>
+  <script src="../site-nav.js" defer></script>
+</body>
+</html>
