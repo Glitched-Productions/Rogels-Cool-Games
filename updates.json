@@ -174,14 +174,9 @@
     "version": "V3.4",
     "date": "2026-12-08",
     "changes": [
-      "Redesigned updates to highlight the latest release and make update history collapsible.",
-      "Split changelog notes into clearer bullet points.",
-      "Improved Changelog so there is no more needing to load or error.",
-      "Added personalized game recommendations based on recently played categories.",
-      "Added multiple You May Like games. Use the arrows or dots to switch!",
-      "Added better game pictures so you can see the names.",
-      "New Quoridor game! Better AI, undo, move log, and a new look.",
-      "Made the Quoridor AI way smarter at winning and blocking!"
+      "Improved the homepage, changelog, and game pictures.",
+      "Added personalized You May Like games with arrows and dots.",
+      "New Quoridor game with smarter AI, undo, and move log."
     ]
   }
 ]

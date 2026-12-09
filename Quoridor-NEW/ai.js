@@ -289,8 +289,12 @@
       var score = -negamax(s, depth - 1, -INF, INF, 1, wallLimit);
       Q.undo(s, move, undo);
 
-      if (move.t === 'p' && recent &&
-          recent.indexOf(move.r * 9 + move.c) !== -1) score -= 8;
+      if (move.t === 'p' && recent) {
+        var repeats = recent.reduce(function (count, cell) {
+          return count + (cell === move.r * 9 + move.c ? 1 : 0);
+        }, 0);
+        score -= Math.min(360, repeats * 180);
+      }
       results.push({ move: move, score: score });
       if (score > bestScore) bestScore = score;
     }
