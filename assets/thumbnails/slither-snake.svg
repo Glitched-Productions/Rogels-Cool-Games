@@ -1,19 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102c34"/><stop offset="1" stop-color="#245b48"/></linearGradient>
-    <linearGradient id="snake" x2="0" y2="1"><stop stop-color="#b5ec65"/><stop offset="1" stop-color="#48ae63"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#1b1b1b"/><stop offset="1" stop-color="#111"/></linearGradient>
+    <linearGradient id="snake" x2="1" y2="1"><stop stop-color="#c5f36c"/><stop offset="1" stop-color="#20b96e"/></linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <rect width="720" height="378" fill="url(#bg)"/>
-  <g fill="none" stroke="#8bd35f" stroke-opacity=".16" stroke-width="2">
-    <path d="M0 76h720M0 151h720M0 226h720M0 301h720M90 0v378M180 0v378M270 0v378M360 0v378M450 0v378M540 0v378M630 0v378"/>
+  <rect width="720" height="378" fill="#0b0c0c"/>
+  <rect x="0" y="0" width="720" height="48" fill="#191a1a"/>
+  <path d="M0 48h720" stroke="#2b2c2b"/>
+  <text x="22" y="31" fill="#d9f6b2" font-family="Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="2">SLITHER SNAKE</text>
+  <text x="493" y="29" fill="#8d9690" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2">HIGH SCORE</text>
+  <text x="570" y="31" fill="#efffe0" font-family="Arial, sans-serif" font-size="17" font-weight="900">128</text>
+  <circle cx="656" cy="24" r="8" fill="#f1c40f" filter="url(#glow)"/>
+  <text x="671" y="29" fill="#f1c40f" font-family="Arial, sans-serif" font-size="15" font-weight="800">42</text>
+
+  <rect x="16" y="62" width="105" height="300" rx="9" fill="url(#panel)" stroke="#292b29"/>
+  <text x="31" y="88" fill="#858d87" font-family="Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="2">UPGRADES</text>
+  <rect x="28" y="103" width="81" height="48" rx="7" fill="#26352a" stroke="#3b5840"/>
+  <circle cx="46" cy="127" r="9" fill="#a8e65d"/>
+  <text x="61" y="124" fill="#edf7e2" font-family="Arial, sans-serif" font-size="10" font-weight="800">SPEED</text>
+  <text x="61" y="138" fill="#8b9b8a" font-family="Arial, sans-serif" font-size="9">LEVEL 03</text>
+  <rect x="28" y="160" width="81" height="48" rx="7" fill="#202820"/>
+  <circle cx="46" cy="184" r="9" fill="#ed7452"/>
+  <text x="61" y="181" fill="#edf7e2" font-family="Arial, sans-serif" font-size="10" font-weight="800">APPLES</text>
+  <text x="61" y="195" fill="#8b9b8a" font-family="Arial, sans-serif" font-size="9">MORE FOOD</text>
+  <path d="M28 224h81" stroke="#303330"/>
+  <text x="31" y="247" fill="#747c75" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2">BEST RUN</text>
+  <text x="31" y="281" fill="#e9f4e3" font-family="Arial, sans-serif" font-size="26" font-weight="900">128</text>
+  <text x="31" y="301" fill="#727a73" font-family="Arial, sans-serif" font-size="9" letter-spacing="1">KEEP GROWING</text>
+
+  <rect x="136" y="62" width="405" height="300" rx="10" fill="#050605" stroke="#333633" stroke-width="2"/>
+  <rect x="146" y="72" width="385" height="280" rx="4" fill="#080a08"/>
+  <g stroke="#252925" stroke-width="1" opacity=".8">
+    <path d="M166 72v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280m20-280v280"/>
+    <path d="M146 92h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385m-385 20h385"/>
   </g>
-  <path d="M568 260c-22-68-125-73-135-7-10 64 92 77 84 7-7-64-108-54-112 2-4 60-119 63-118 0 2-64 105-85 100-143" fill="none" stroke="#173c36" stroke-width="53" stroke-linecap="round"/>
-  <path d="M568 260c-22-68-125-73-135-7-10 64 92 77 84 7-7-64-108-54-112 2-4 60-119 63-118 0 2-64 105-85 100-143" fill="none" stroke="url(#snake)" stroke-width="42" stroke-linecap="round" stroke-dasharray="2 2"/>
-  <circle cx="387" cy="118" r="31" fill="#a9e85e" stroke="#173c36" stroke-width="7"/>
-  <circle cx="395" cy="110" r="5" fill="#18382f"/><circle cx="374" cy="110" r="5" fill="#18382f"/>
-  <path d="M380 129q9 8 18 0" fill="none" stroke="#18382f" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="246" cy="94" r="10" fill="#ffdb6b"/><circle cx="292" cy="125" r="7" fill="#ffdb6b"/><circle cx="622" cy="93" r="8" fill="#ffdb6b"/>
-  <text x="43" y="100" fill="#ecffd5" font-family="Arial, sans-serif" font-size="48" font-weight="900">SLITHER</text>
-  <text x="46" y="148" fill="#a9e85e" font-family="Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="8">SNAKE</text>
-  <text x="47" y="188" fill="#c1d9c2" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">GROW • DODGE • SURVIVE</text>
+
+  <g fill="none" stroke="#155438" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+    <path d="M224 261h73q27 0 27-27v-47q0-27 27-27h79q27 0 27 27v33q0 27-27 27h-32"/>
+  </g>
+  <g fill="none" stroke="url(#snake)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M224 261h73q27 0 27-27v-47q0-27 27-27h79q27 0 27 27v33q0 27-27 27h-32"/>
+  </g>
+  <g fill="#c9f27a" stroke="#173d2b" stroke-width="4">
+    <rect x="202" y="245" width="27" height="32" rx="6"/>
+    <rect x="241" y="245" width="27" height="32" rx="6"/>
+    <rect x="280" y="245" width="27" height="32" rx="6"/>
+    <rect x="312" y="225" width="31" height="27" rx="6"/>
+    <rect x="312" y="194" width="31" height="27" rx="6"/>
+    <rect x="338" y="174" width="29" height="27" rx="6"/>
+    <rect x="365" y="150" width="31" height="27" rx="6"/>
+    <rect x="397" y="150" width="31" height="27" rx="6"/>
+    <rect x="426" y="162" width="31" height="27" rx="6"/>
+    <rect x="426" y="193" width="31" height="27" rx="6"/>
+    <rect x="402" y="214" width="31" height="27" rx="6"/>
+  </g>
+  <rect x="420" y="221" width="31" height="31" rx="8" fill="#b7f266" stroke="#173d2b" stroke-width="4"/>
+  <circle cx="430" cy="234" r="3" fill="#132519"/><circle cx="442" cy="234" r="3" fill="#132519"/>
+  <circle cx="256" cy="179" r="9" fill="#ed594c" filter="url(#glow)"/>
+  <path d="M255 169q1-8 9-9m-8 8q-8-4-10-10 8 0 12 7" fill="#76bd4b"/>
+  <circle cx="485" cy="107" r="7" fill="#f1c40f" filter="url(#glow)"/>
+  <path d="M484 100q0-6 6-7m-5 6q-6-3-7-7 6 0 9 5" fill="#77c551"/>
+
+  <rect x="556" y="62" width="148" height="300" rx="9" fill="url(#panel)" stroke="#292b29"/>
+  <text x="573" y="88" fill="#858d87" font-family="Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="2">WORLD RADAR</text>
+  <rect x="573" y="100" width="114" height="114" rx="6" fill="#050605" stroke="#343834"/>
+  <path d="M581 109h98v97h-98z" fill="none" stroke="#202520"/>
+  <path d="M590 190q16-10 25-2t15-13 22-4 15-24" fill="none" stroke="#54cf7e" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="667" cy="147" r="5" fill="#ed594c" filter="url(#glow)"/>
+  <path d="M573 235h114" stroke="#303330"/>
+  <text x="573" y="259" fill="#747c75" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2">CURRENT SCORE</text>
+  <text x="573" y="300" fill="#dff5cf" font-family="Arial, sans-serif" font-size="36" font-weight="900">042</text>
+  <rect x="573" y="320" width="114" height="25" rx="6" fill="#293d2d"/>
+  <text x="630" y="337" text-anchor="middle" fill="#b9e889" font-family="Arial, sans-serif" font-size="9" font-weight="800" letter-spacing="1">PRESS PLAY</text>
 </svg>

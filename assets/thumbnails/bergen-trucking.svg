@@ -1,22 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#67a6bf"/><stop offset="1" stop-color="#d5dca9"/></linearGradient>
-    <linearGradient id="truck" x2="0" y2="1"><stop stop-color="#ffcf67"/><stop offset="1" stop-color="#e77b43"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ad5e2"/><stop offset=".68" stop-color="#e7d8ad"/><stop offset="1" stop-color="#d1bb86"/></linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#4f7777"/><stop offset="1" stop-color="#294d54"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#343f45"/><stop offset="1" stop-color="#202e34"/></linearGradient>
+    <linearGradient id="cab" x2="0" y2="1"><stop stop-color="#f1bc62"/><stop offset="1" stop-color="#d76c43"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#142d34" flood-opacity=".5"/></filter>
   </defs>
   <rect width="720" height="378" fill="url(#sky)"/>
-  <circle cx="575" cy="82" r="42" fill="#fff0b0"/>
-  <path d="m0 235 123-135 110 112 102-149 130 160 83-97 172 110v142H0z" fill="#47796e"/>
-  <path d="m280 154 55-91 70 91-61-34-24 20-20-17z" fill="#f2f4dc"/>
-  <path d="M0 282q180-39 330 5t390-2v93H0z" fill="#32494b"/>
-  <path d="M0 322h720" stroke="#e5d38a" stroke-width="4" stroke-dasharray="38 28"/>
-  <g transform="translate(353 196)">
-    <rect x="0" y="26" width="157" height="63" rx="8" fill="url(#truck)" stroke="#27383b" stroke-width="6"/>
-    <path d="M157 47h55l37 37v11H157z" fill="#de7047" stroke="#27383b" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M177 54h28l25 27h-53z" fill="#bde6e7"/>
-    <circle cx="47" cy="94" r="20" fill="#192c33" stroke="#dce4d0" stroke-width="6"/>
-    <circle cx="199" cy="94" r="20" fill="#192c33" stroke="#dce4d0" stroke-width="6"/>
+  <circle cx="590" cy="74" r="36" fill="#fff1c1" opacity=".92"/>
+  <path d="m0 237 116-137 84 96 107-154 122 163 86-105 205 146v91H0z" fill="#79938b"/>
+  <path d="m253 151 54-109 74 119-61-42-30 24z" fill="#edf0df"/>
+  <path d="m0 253 127-94 95 76 96-85 122 105 85-79 195 104v98H0z" fill="url(#mountain)"/>
+  <path d="M0 285q168-22 319 12t401-4v85H0z" fill="#63735d"/>
+  <path d="M0 333q140-58 311-20t409-10v75H0z" fill="#b9a77d"/>
+  <path d="M0 378q148-96 354-63t366-50v113H0z" fill="url(#road)"/>
+  <path d="M360 378q-18-43-11-67t61-46m-50 13 54-11m-65 47-49-5" fill="none" stroke="#d9ca92" stroke-width="5" stroke-dasharray="18 15" opacity=".9"/>
+  <path d="M0 364q154-90 335-55" fill="none" stroke="#e8d8a4" stroke-width="3" opacity=".55"/>
+
+  <g transform="translate(350 169)" filter="url(#shadow)">
+    <path d="M0 30q0-12 13-12h106v76H0z" fill="url(#cab)" stroke="#263b40" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M119 37h43q11 0 18 11l19 32v14h-80z" fill="#d96845" stroke="#263b40" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M131 45h28q6 0 10 7l12 19h-50z" fill="#c5e8e4" stroke="#263b40" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M14 30h89v53H14z" fill="#f1b85c" opacity=".48"/>
+    <path d="M4 88h193v15H4z" fill="#344b4d"/>
+    <circle cx="43" cy="103" r="21" fill="#192b31" stroke="#e5d5aa" stroke-width="6"/>
+    <circle cx="161" cy="103" r="21" fill="#192b31" stroke="#e5d5aa" stroke-width="6"/>
+    <circle cx="43" cy="103" r="8" fill="#8d9788"/><circle cx="161" cy="103" r="8" fill="#8d9788"/>
+    <path d="M182 79h18v8h-18z" fill="#ffdb8d"/>
   </g>
-  <text x="43" y="101" fill="#173d4a" font-family="Arial, sans-serif" font-size="44" font-weight="900">BERGEN</text>
-  <text x="45" y="151" fill="#fff8d7" font-family="Arial, sans-serif" font-size="38" font-weight="900" letter-spacing="3">TRUCKING</text>
-  <text x="47" y="190" fill="#17494d" font-family="Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3">TAKE THE LONG ROAD</text>
+
+  <g transform="translate(38 32)">
+    <rect width="230" height="111" rx="15" fill="#1e3c42" opacity=".88"/>
+    <path d="M0 79h230" stroke="#c6a567" stroke-width="2" opacity=".8"/>
+    <text x="20" y="43" fill="#fff4d8" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">BERGEN</text>
+    <text x="21" y="70" fill="#f2bc62" font-family="Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="4">TRUCKING</text>
+    <text x="21" y="100" fill="#cfddd0" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3">MOUNTAIN ROADS • 201X</text>
+  </g>
 </svg>
