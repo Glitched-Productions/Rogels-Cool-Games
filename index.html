@@ -83,13 +83,18 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
       <a class="hero-button" id="recommendedButton" href="Games/MotoX3M/Normal.html">Play Moto X3M <span aria-hidden="true">→</span></a>
       <div class="hero-meta"><span>Racing</span><span class="meta-divider"></span><span>Quick to play</span></div>
     </div>
-    <a class="hero-art" id="recommendedArt" href="Games/MotoX3M/Normal.html" aria-label="Play Moto X3M">
-      <span class="hero-art-glow"></span>
-      <span class="hero-track" aria-hidden="true"></span>
-      <img class="hero-bike" id="recommendedImage" src="assets/thumbnails/moto-x3m.jpg" alt="" aria-hidden="true">
-      <span class="hero-art-caption"><span>YOU MAY LIKE</span><strong id="recommendedTitle">Moto X3M</strong></span>
-      <span class="hero-play" aria-hidden="true">▶</span>
-    </a>
+    <div class="recommendation-carousel" aria-label="Game recommendations">
+      <a class="hero-art" id="recommendedArt" href="Games/MotoX3M/Normal.html" aria-label="Play Moto X3M">
+        <span class="hero-art-glow"></span>
+        <span class="hero-track" aria-hidden="true"></span>
+        <img class="hero-bike" id="recommendedImage" src="assets/thumbnails/moto-x3m.jpg" alt="" aria-hidden="true">
+        <span class="hero-art-caption"><span>YOU MAY LIKE</span><strong id="recommendedTitle">Moto X3M</strong></span>
+        <span class="hero-play" aria-hidden="true">▶</span>
+      </a>
+      <button type="button" class="recommendation-arrow recommendation-previous" id="recommendationPrevious" aria-label="Previous recommendation">‹</button>
+      <button type="button" class="recommendation-arrow recommendation-next" id="recommendationNext" aria-label="Next recommendation">›</button>
+      <div class="recommendation-dots" id="recommendationDots" aria-label="Choose a recommendation"></div>
+    </div>
   </section>
 
   <div class="hub-layout">
@@ -395,6 +400,9 @@ const recommendationArt = $("recommendedArt");
 const recommendationImage = $("recommendedImage");
 const recommendationTitle = $("recommendedTitle");
 const recommendationHeading = $("hub-title").querySelector("span");
+const recommendationDots = $("recommendationDots");
+const recommendationItems = [];
+let recommendationIndex = 0;
 
 function readPlayHistory() {
   try {
@@ -416,22 +424,17 @@ function recordPlayedGame(game) {
   }
 }
 
-function randomGame(candidates) {
-  return candidates[Math.floor(Math.random() * candidates.length)];
+function shuffleGames(candidates) {
+  const shuffled = [...candidates];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
 }
 
-function updateRecommendation() {
-  const history = readPlayHistory();
-  if (!history.length) return;
-
-  const lastPlayed = games.find(game => game.href === history[0]);
-  const unplayed = games.filter(game => !history.includes(game.href));
-  let candidates = unplayed.filter(game => game.category === lastPlayed.category);
-  if (!candidates.length) candidates = unplayed;
-  if (!candidates.length) candidates = games.filter(game => game.href !== lastPlayed.href);
-  if (!candidates.length) return;
-
-  const game = randomGame(candidates);
+function renderRecommendation() {
+  const game = recommendationItems[recommendationIndex];
   recommendationButton.href = game.href;
   recommendationButton.firstChild.textContent = `Play ${game.title} `;
   recommendationArt.href = game.href;
@@ -442,6 +445,55 @@ function updateRecommendation() {
   recommendationTitle.textContent = game.title;
   recommendationHeading.textContent = game.title;
   document.querySelector(".hero-meta span").textContent = game.category;
+  recommendationDots.querySelectorAll("button").forEach((dot, index) => {
+    const active = index === recommendationIndex;
+    dot.classList.toggle("active", active);
+    dot.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function updateRecommendation() {
+  const history = readPlayHistory();
+  const unplayed = games.filter(game => !history.includes(game.href));
+  const lastPlayed = games.find(game => game.href === history[0]);
+  const preferred = lastPlayed
+    ? unplayed.filter(game => game.category === lastPlayed.category)
+    : [];
+  let candidates = shuffleGames(preferred);
+  candidates.push(...shuffleGames(unplayed.filter(game => !preferred.includes(game))));
+
+  if (!history.length) {
+    recommendationItems.push(games.find(game => game.title === "Moto X3M"));
+    candidates = candidates.filter(game => game.title !== "Moto X3M");
+  }
+  if (!candidates.length && lastPlayed) {
+    candidates = shuffleGames(games.filter(game => game.href !== lastPlayed.href));
+  }
+  recommendationItems.push(...candidates.slice(0, 4 - recommendationItems.length));
+
+  recommendationDots.replaceChildren();
+  recommendationItems.forEach((game, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "recommendation-dot";
+    dot.setAttribute("aria-label", `Show recommendation ${index + 1}: ${game.title}`);
+    dot.setAttribute("aria-pressed", "false");
+    dot.addEventListener("click", () => {
+      recommendationIndex = index;
+      renderRecommendation();
+    });
+    recommendationDots.appendChild(dot);
+  });
+
+  $("recommendationPrevious").addEventListener("click", () => {
+    recommendationIndex = (recommendationIndex - 1 + recommendationItems.length) % recommendationItems.length;
+    renderRecommendation();
+  });
+  $("recommendationNext").addEventListener("click", () => {
+    recommendationIndex = (recommendationIndex + 1) % recommendationItems.length;
+    renderRecommendation();
+  });
+  renderRecommendation();
 }
 
 document.addEventListener("click", event => {
