@@ -1,0 +1,14 @@
+{
+  "name": "Road Crossing",
+  "short_name": "Road Crossing",
+  "description": "Hop across roads, rivers and railways.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#232a3a",
+  "theme_color": "#232a3a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

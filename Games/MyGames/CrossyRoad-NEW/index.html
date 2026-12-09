@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Road Crossing</title>
+  <meta name="description" content="Hop across roads, rivers and railways. Collect coins, unlock skins and beat your best.">
+  <meta name="theme-color" content="#232a3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="menu">
+
+  <div id="stage" aria-label="Game board. Tap to hop forward, swipe to move."></div>
+
+  <div id="hud">
+    <div id="scoreboard">
+      <div id="score">0</div>
+      <div id="best-line">Best <span id="best">0</span></div>
+      <div id="powers"></div>
+    </div>
+    <div id="toolbar">
+      <div id="coin-pill"><i class="coin"></i><span data-coins>0</span></div>
+      <button class="icon" type="button" data-action="shop" id="shop-button" aria-label="Skin shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l1 6h-2v10H4V10H2zm3 6v8h5v-5h4v5h3v-8z"/></svg>
+      </button>
+      <button class="icon" type="button" data-action="sound" id="sound" aria-label="Mute sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M15 8h2v8h-2zm4-3h2v14h-2z"/><path class="cross" d="m15 9 2-2 2 2 2-2 2 2-2 3 2 3-2 2-2-2-2 2-2-2 2-3z"/></svg>
+      </button>
+      <button class="icon" type="button" data-action="pause" id="pause-button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="warning" role="alert" hidden>Keep moving! An eagle is coming</div>
+  <div id="toast" role="status" hidden></div>
+
+  <section class="screen" data-name="menu">
+    <h1 class="title">Road Crossing</h1>
+    <div class="menu-body">
+      <button class="btn primary big" type="button" data-action="play" data-focus>Play</button>
+      <div class="row">
+        <button class="btn" type="button" data-action="shop">Skins</button>
+        <button class="btn" type="button" data-action="settings">Settings</button>
+      </div>
+      <div class="board">
+        <h2>Missions</h2>
+        <ul class="missions" id="menu-missions"></ul>
+      </div>
+      <p class="hint"><span class="keys">Hop with the arrow keys or WASD.</span><span class="touch">Tap to hop forward. Swipe to turn.</span></p>
+      <p class="fine">Fan-made game, not affiliated with Hipster Whale.</p>
+    </div>
+  </section>
+
+  <section class="screen dim" data-name="pause" hidden>
+    <div class="panel">
+      <h2 class="heading">Paused</h2>
+      <button class="btn primary" type="button" data-action="resume" data-focus>Resume</button>
+      <button class="btn" type="button" data-action="restart">Restart</button>
+      <button class="btn" type="button" data-action="settings">Settings</button>
+      <button class="btn" type="button" data-action="menu">Main menu</button>
+    </div>
+  </section>
+
+  <section class="screen dim" data-name="over" hidden>
+    <div class="panel">
+      <h2 class="heading danger" id="over-title">Squashed!</h2>
+      <div class="result">
+        <div id="over-score">0</div>
+        <div>
+          <div id="over-best">Best 0</div>
+          <div id="over-coins">0 coins picked up</div>
+        </div>
+      </div>
+      <ul class="missions" id="over-missions"></ul>
+      <button class="btn primary big" type="button" data-action="restart" data-focus>Play again</button>
+      <div class="row">
+        <button class="btn" type="button" data-action="shop">Skins</button>
+        <button class="btn" type="button" data-action="menu">Main menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen solid" data-name="shop" hidden>
+    <header class="shop-head">
+      <h2 class="heading">Skin shop</h2>
+      <div class="balance"><i class="coin"></i><span data-coins>0</span></div>
+    </header>
+    <div id="skins"></div>
+    <button class="btn primary" type="button" data-action="back" data-focus>Back</button>
+  </section>
+
+  <section class="screen solid" data-name="settings" hidden>
+    <div class="panel">
+      <h2 class="heading">Settings</h2>
+      <label class="setting">
+        <span>Sound</span>
+        <input type="checkbox" data-setting="sound">
+      </label>
+      <label class="setting">
+        <span>Screen shake</span>
+        <input type="checkbox" data-setting="shake">
+      </label>
+      <button class="btn danger" type="button" data-action="reset" id="reset">Erase progress</button>
+      <button class="btn primary" type="button" data-action="back" data-focus>Back</button>
+    </div>
+  </section>
+
+  <div id="login" class="screen dim" hidden>
+    <form class="panel">
+      <h2 class="heading">Admin</h2>
+      <label for="password">Password</label>
+      <input type="password" id="password" inputmode="numeric" autocomplete="off">
+      <p id="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">Unlock</button>
+      <button class="btn" type="button" data-action="close-login">Cancel</button>
+    </form>
+  </div>
+
+  <aside id="admin" hidden>
+    <strong>Admin cheats</strong>
+    <div>
+      <label for="admin-coins">Coins</label>
+      <input type="number" id="admin-coins" value="100" min="0">
+      <button type="button" id="set-coins">Set</button>
+    </div>
+    <div>
+      <label for="admin-power">Power-up</label>
+      <select id="admin-power">
+        <option value="NONE">Clear all</option>
+        <option value="MAGNET">Magnet</option>
+        <option value="SLOW MOTION">Slow motion</option>
+        <option value="WATER WALK">Water walk</option>
+        <option value="SHIELD">Shield</option>
+      </select>
+    </div>
+    <div>
+      <label for="admin-time">Seconds</label>
+      <input type="number" id="admin-time" value="10" min="1">
+      <button type="button" id="set-power">Apply</button>
+    </div>
+    <label><input type="checkbox" id="invincible"> Invincible</label>
+    <div>
+      <button type="button" id="unlock-all">Unlock all skins</button>
+      <button type="button" data-action="close-admin">Close</button>
+    </div>
+  </aside>
+
+  <noscript><p class="no-webgl">This game needs JavaScript.</p></noscript>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

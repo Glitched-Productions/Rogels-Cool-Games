@@ -127,7 +127,7 @@
       label: "My Games",
       games: [
         ["Flappy Bird", "Games/MyGames/FlappyBird.html"],
-        ["Road Crossing", "Games/MyGames/RoadCrossing.html"],
+        ["Road Crossing", "Games/MyGames/CrossyRoad-NEW/index.html"],
         ["Slither Snake", "Games/MyGames/SlitherSnake.html"],
         ["Better Chess", "Games/MyGames/BetterChess.html"],
         ["Quoridor", "Games/MyGames/Quoridor-NEW/index.html"]
