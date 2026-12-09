@@ -1,0 +1,183 @@
+[
+  {
+    "version": "V1.0",
+    "date": "2026-06-03",
+    "changes": [
+      "Launched the new RCG site.",
+      "Added Quoridor, Undertale, Deltarune, and Slither Snake.",
+      "Added Road Crossing, Flappy Bird, and Oregon Trail."
+    ]
+  },
+  {
+    "version": "V1.1",
+    "date": "2026-06-09",
+    "changes": [
+      "Added: PVZ: Gardenless, Age Of War 2"
+    ]
+  },
+  {
+    "version": "V1.15",
+    "date": "2026-06-10",
+    "changes": [
+      "Added: BergenTrucking"
+    ]
+  },
+  {
+    "version": "V1.2",
+    "date": "2026-09-15",
+    "changes": [
+      "Updated Deltarune (Chapter 5).",
+      "Added FNF vs Shaggy and FNF: Dusttale."
+    ]
+  },
+  {
+    "version": "V1.21",
+    "date": "2026-09-29",
+    "changes": [
+      "Removed FNF vs Shaggy and FNF:Dusttale due to performance issues"
+    ]
+  },
+  {
+    "version": "V1.25",
+    "date": "2026-10-05",
+    "changes": [
+      "Added: Deltarune Battle sim"
+    ]
+  },
+  {
+    "version": "V1.3",
+    "date": "2026-10-23",
+    "changes": [
+      "Updated: Flappy Bird, Crossy Road"
+    ]
+  },
+  {
+    "version": "V1.5",
+    "date": "2026-10-30",
+    "changes": [
+      "Added all Moto X3M games, They Are Coming, Solitaire, GTA: Vice City, Basketball Stars, and PolyTrack.",
+      "Added an upcoming FNAF Games tab."
+    ]
+  },
+  {
+    "version": "V1.6",
+    "date": "2026-11-19",
+    "changes": [
+      "Added a lot of games. Including: Super Mario 64, Mario Kart, etc.., Partnered with Marcus' games"
+    ]
+  },
+  {
+    "version": "V1.5",
+    "date": "2026-11-20",
+    "changes": [
+      "Removed Update 1.6, the new games no longer work. Kept the partner."
+    ]
+  },
+  {
+    "version": "V1.6",
+    "date": "2026-11-21",
+    "changes": [
+      "Added the changelog to the home screen.",
+      "Added Better Chess and Buckshot Roulette."
+    ]
+  },
+  {
+    "version": "V1.65",
+    "date": "2026-11-25",
+    "changes": [
+      "BetterChess Update. Tons of content. (Join chessclub every monday lunch! Mr.B room)"
+    ]
+  },
+  {
+    "version": "V1.7",
+    "date": "2026-11-25",
+    "changes": [
+      "2 updates today wow, added a tab cloak"
+    ]
+  },
+  {
+    "version": "V1.75",
+    "date": "2026-11-26",
+    "changes": [
+      "Rebalanced PVZ in Better Chess.",
+      "Fixed the homepage."
+    ]
+  },
+  {
+    "version": "V1.8",
+    "date": "2026-11-28",
+    "changes": [
+      "Weekend update! Home and BetterChess Updated. Big things coming for V2.0!"
+    ]
+  },
+  {
+    "version": "V1.9",
+    "date": "2026-11-30",
+    "changes": [
+      "More betterchess updates! Reworked UI and balance changes"
+    ]
+  },
+  {
+    "version": "V2.0",
+    "date": "2026-12-03",
+    "changes": [
+      "Removed Friday Night Funkin.",
+      "Added outside providers: CrazyGames, itch, Y8, Scratch, SilverGames, and 1001 Games."
+    ]
+  },
+  {
+    "version": "V2.1",
+    "date": "2026-12-03",
+    "changes": [
+      "Added a fallback proxy for when the primary proxy reaches its limit.",
+      "Re-added FNF through Newgrounds and replaced itch with Newgrounds.",
+      "Added Snokido and removed the FNAF Games Soon tab."
+    ]
+  },
+  {
+    "version": "V2.15",
+    "date": "2026-12-03",
+    "changes": [
+      "Added Better Tabs!! Might Move to a different site to improve user-experience"
+    ]
+  },
+  {
+    "version": "V3 BETA",
+    "date": "2026-12-03",
+    "changes": [
+      "BETA V3. Switched to github!! AMAZING new UI!!! Most likely moving to this for a better experience. Added Beta V3 Button"
+    ]
+  },
+  {
+    "version": "V3.1 Release",
+    "date": "2026-12-05",
+    "changes": [
+      "Updated the proxy to support more features and fix bugs.",
+      "V2 is deprecated and will remain available, but will no longer receive updates."
+    ]
+  },
+  {
+    "version": "V3.2",
+    "date": "2026-12-05",
+    "changes": [
+      "Proxy  can now save data but requires a secret 1 time use code from me. Otherwise you can play with no data-saved."
+    ]
+  },
+  {
+    "version": "V3.3",
+    "date": "2026-12-05",
+    "changes": [
+      "Experimental New UI, also improved Proxies."
+    ]
+  },
+  {
+    "version": "V3.4",
+    "date": "2026-12-09",
+    "changes": [
+      "Redesigned updates to highlight the latest release and make update history collapsible.",
+      "Split changelog notes into clearer bullet points.",
+      "Moved changelog editing into the easy-to-update updates.json file.",
+      "Added personalized game recommendations based on recently played categories."
+    ]
+  }
+]

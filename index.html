@@ -36,14 +36,19 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 @keyframes spin{to{transform:rotate(360deg)}}
 /* Fixed cap in CSS instead of measuring in JS, so it stays correct after fonts load or the window resizes */
 .changelog-content{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.changelog-content.open{max-height:280px;overflow-y:auto;margin-top:12px;padding-right:4px}
+.latest-update{margin-top:12px}
+.latest-update .version-item{border-color:rgba(99,102,241,.3);background:linear-gradient(145deg,rgba(99,102,241,.12),rgba(15,23,42,.75))}
+.changelog-content.open{max-height:320px;overflow-y:auto;margin-top:10px;padding-right:4px}
 .changelog-content::-webkit-scrollbar{width:5px}
 .changelog-content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:10px}
 .version-item{background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .version-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px}
 .version-tag{font-weight:700;font-size:.9rem;color:#c084fc}
 .version-date{font-size:.78rem;color:var(--text-muted)}
-.version-changes{margin:0;padding-left:18px;font-size:.85rem;color:#cbd5e1;line-height:1.5}
+.version-changes{margin:0;padding-left:20px;font-size:.85rem;color:#cbd5e1;line-height:1.55}
+.version-changes li+li{margin-top:4px}
+.version-changes li::marker{color:#a5b4fc}
+.changelog-toggle{margin-top:12px}
 .site-sync-status{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--text-muted);margin-top:10px;padding:0 4px}
 .status-dot{display:inline-block;width:7px;height:7px;background:#eab308;border-radius:50%;margin-right:5px;box-shadow:0 0 8px #eab308;transition:background-color .3s,box-shadow .3s}
 .status-dot.online{background:#22c55e;box-shadow:0 0 8px #22c55e}
@@ -72,17 +77,17 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
 <main class="hub">
   <section class="hub-hero" aria-labelledby="hub-title">
     <div class="hero-copy">
-      <p class="hub-eyebrow"><span class="live-dot"></span> YOUR NEXT FAVORITE GAME</p>
-      <h1 id="hub-title">Play something<br><span>awesome.</span></h1>
+      <p class="hub-eyebrow"><span class="live-dot"></span> YOU MAY LIKE</p>
+      <h1 id="hub-title">You may like<br><span>Moto X3M</span></h1>
       <p class="hero-description">A hand-picked collection of games, ready when you are. Find a new favorite and jump straight in.</p>
-      <a class="hero-button" href="Games/MotoX3M/Normal.html">Play Moto X3M <span aria-hidden="true">→</span></a>
-      <div class="hero-meta"><span>🏁 Racing</span><span class="meta-divider"></span><span>Quick to play</span></div>
+      <a class="hero-button" id="recommendedButton" href="Games/MotoX3M/Normal.html">Play Moto X3M <span aria-hidden="true">→</span></a>
+      <div class="hero-meta"><span>Racing</span><span class="meta-divider"></span><span>Quick to play</span></div>
     </div>
-    <a class="hero-art" href="Games/MotoX3M/Normal.html" aria-label="Play Moto X3M">
+    <a class="hero-art" id="recommendedArt" href="Games/MotoX3M/Normal.html" aria-label="Play Moto X3M">
       <span class="hero-art-glow"></span>
       <span class="hero-track" aria-hidden="true"></span>
-      <img class="hero-bike" src="assets/thumbnails/moto-x3m.jpg" alt="" aria-hidden="true">
-      <span class="hero-art-caption"><span>FEATURED GAME</span><strong>Moto X3M</strong></span>
+      <img class="hero-bike" id="recommendedImage" src="assets/thumbnails/moto-x3m.jpg" alt="" aria-hidden="true">
+      <span class="hero-art-caption"><span>YOU MAY LIKE</span><strong id="recommendedTitle">Moto X3M</strong></span>
       <span class="hero-play" aria-hidden="true">▶</span>
     </a>
   </section>
@@ -125,17 +130,16 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
           <div><p class="section-kicker">WHAT'S NEW</p><h2>Latest updates</h2></div>
           <span class="status-dot" id="statusDot" aria-hidden="true"></span>
         </div>
+        <div class="latest-update" id="latestUpdate" aria-live="polite"></div>
         <button type="button" class="changelog-toggle" id="changelogBtn" aria-expanded="false" aria-controls="changelogList" disabled>
           <span id="buttonTitleText"><span class="spinner"></span>Loading changelog...</span>
           <span id="toggleArrow" aria-hidden="true">⏳</span>
         </button>
         <div class="changelog-content" id="changelogList"></div>
         <div class="site-sync-status">
-          <span id="statusText">Syncing with Google Sheets...</span>
-          <a href="https://glitched-productions.github.io/Rogels-Cool-Games/index.html" target="_blank" rel="noopener noreferrer" class="site-link">rcoolgames ↗</a>
+          <span id="statusText">Syncing with Updates...</span>
         </div>
       </section>
-      <p class="hub-footer">Made for game breaks. <span>Have fun!</span></p>
     </aside>
   </div>
 </main>
@@ -146,8 +150,8 @@ h1{font-size:2.8rem;font-weight:900;margin:0;letter-spacing:-.025em;background:l
     <button type="button" class="toast-close" id="closeToastBtn" aria-label="Close notification">✕</button>
   </div>
   <p class="toast-body">
-    <span id="toastErrorReason">Could not sync version history from Google Sheets.</span>
-    <span class="toast-fix" id="toastFixHint">Fix: Try refreshing the page or make sure you're signed into your school Google account.</span>
+    <span id="toastErrorReason">Could not sync version history from Updates.</span>
+    <span class="toast-fix" id="toastFixHint">Fix: Check that updates.json exists and contains valid changelog entries.</span>
   </p>
   <div class="toast-actions">
     <button type="button" class="btn-toast-refresh" onclick="window.location.reload()">↻ Refresh Page</button>
@@ -259,10 +263,10 @@ document.addEventListener("keydown", event => {
 renderGames();
 
 /* ---------- Changelog ---------- */
-const REMOTE_CHANGELOG_URL = "https://script.google.com/macros/s/AKfycbz3z67pX2cyDb8-fiHrWaV0P5zoUE3qVJAEXJJO6drD5M78uArYHjLpMN3kR_CsyhWInA/exec";
-const TIMEOUT_MS = 10000; // Apps Script cold starts often take more than 5s
+const CHANGELOG_URL = "updates.json";
+const TIMEOUT_MS = 10000;
 
-const wrapper = $("changelogWrapper"), list = $("changelogList"), btn = $("changelogBtn");
+const wrapper = $("changelogWrapper"), latestUpdate = $("latestUpdate"), list = $("changelogList"), btn = $("changelogBtn");
 const titleText = $("buttonTitleText"), arrow = $("toggleArrow");
 const dot = $("statusDot"), statusText = $("statusText");
 const toast = $("errorToast");
@@ -324,11 +328,24 @@ function setOpen(open) {
   btn.setAttribute("aria-expanded", String(open));
 }
 
+function createVersionItem(entry, isLatest = false) {
+  const item = document.createElement("div"); item.className = "version-item";
+  const header = document.createElement("div"); header.className = "version-header";
+  const tag = document.createElement("span"); tag.className = "version-tag"; tag.textContent = entry.version;
+  if (isLatest) { const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = "Latest"; tag.appendChild(badge); }
+  const date = document.createElement("span"); date.className = "version-date"; date.textContent = entry.date;
+  const ul = document.createElement("ul"); ul.className = "version-changes";
+  entry.changes.forEach(change => { const li = document.createElement("li"); li.textContent = change; ul.appendChild(li); });
+  header.append(tag, date);
+  item.append(header, ul);
+  return item;
+}
+
 function renderChangelog(payload) {
   if (isLoaded) return;
   const entries = normalizeEntries(payload);
   if (!entries.length) {
-    showError("The changelog sheet returned no entries.", "Fix: Add at least one version row to the Google Sheet and refresh.");
+    showError("The updates file contains no entries.", "Fix: Add at least one version entry to updates.json and refresh.");
     return;
   }
   // Newest first, only when every version is parseable.
@@ -339,66 +356,103 @@ function renderChangelog(payload) {
   closeToast();
   wrapper.hidden = false; // recovers if data arrives after an earlier timeout hid the section
 
+  latestUpdate.replaceChildren(createVersionItem(entries[0], true));
   list.replaceChildren();
-  entries.forEach((entry, i) => {
-    const item = document.createElement("div"); item.className = "version-item";
-    const header = document.createElement("div"); header.className = "version-header";
-    const tag = document.createElement("span"); tag.className = "version-tag"; tag.textContent = entry.version;
-    if (i === 0) { const b = document.createElement("span"); b.className = "badge"; b.textContent = "Latest"; tag.appendChild(b); }
-    const date = document.createElement("span"); date.className = "version-date"; date.textContent = entry.date;
-    const ul = document.createElement("ul"); ul.className = "version-changes";
-    entry.changes.forEach(c => { const li = document.createElement("li"); li.textContent = c; ul.appendChild(li); });
-    header.append(tag, date);
-    item.append(header, ul);
-    list.appendChild(item);
-  });
+  entries.slice(1).forEach(entry => list.appendChild(createVersionItem(entry)));
 
-  titleText.replaceChildren(document.createTextNode(`📋 Changelog — ${entries[0].version} `));
-  const latest = document.createElement("span"); latest.className = "badge"; latest.textContent = "Latest";
-  titleText.appendChild(latest);
-
-  btn.disabled = false;
+  const previousCount = entries.length - 1;
+  titleText.textContent = previousCount
+    ? `Previous updates (${previousCount})`
+    : "No previous updates";
+  btn.disabled = previousCount === 0;
   dot.className = "status-dot online";
-  statusText.textContent = "Synced with Google Sheets";
-  setOpen(true);
+  statusText.textContent = "Local updates";
+  setOpen(false);
 }
 
 btn.addEventListener("click", () => { if (!btn.disabled) setOpen(!list.classList.contains("open")); });
 
-// JSONP callback; guarded so a bad payload can't throw into the page.
-window.handleChangelog = data => {
-  try { renderChangelog(data); }
-  catch (err) { showError(err.message || "Could not read changelog data.", "Fix: Refresh the page or verify your Apps Script deployment."); }
-};
-
-function tryJsonp() {
-  if (isLoaded || failed) return;
-  const s = document.createElement("script");
-  s.src = REMOTE_CHANGELOG_URL + "?callback=handleChangelog&_=" + Date.now();
-  s.async = true;
-  s.onerror = () => showError("Unable to reach the changelog server.", "Fix: Refresh the page or check your internet / school account login.");
-  document.head.appendChild(s);
-}
-
 function initChangelog() {
   loadTimeout = setTimeout(() => showError(
-    "Connection to Google Sheets timed out.",
-    "Fix: Click Refresh below, or check that you are signed into your Google account."
+    "Connection to Updates timed out.",
+    "Fix: Check that updates.json is available, then refresh."
   ), TIMEOUT_MS);
 
-  fetch(REMOTE_CHANGELOG_URL, { redirect: "follow", cache: "no-store" })
+  fetch(CHANGELOG_URL, { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(renderChangelog)
-    .catch(err => {
-      // A bad payload from a successful fetch is a data problem, not a network one.
-      if (err && /Invalid changelog/.test(err.message)) {
-        showError(err.message, "Fix: Refresh the page or verify your Apps Script deployment.");
-      } else {
-        tryJsonp();
-      }
-    });
+    .catch(err => showError(
+      err.message || "Could not load updates.json.",
+      "Fix: Check that updates.json exists and contains valid changelog entries."
+    ));
 }
 initChangelog();
+
+/* ---------- Personalized recommendation ---------- */
+const PLAY_HISTORY_KEY = "rcg-play-history";
+const recommendationButton = $("recommendedButton");
+const recommendationArt = $("recommendedArt");
+const recommendationImage = $("recommendedImage");
+const recommendationTitle = $("recommendedTitle");
+const recommendationHeading = $("hub-title").querySelector("span");
+
+function readPlayHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PLAY_HISTORY_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(href => games.some(game => game.href === href)) : [];
+  } catch (error) {
+    console.warn("Could not read game play history.", error);
+    return [];
+  }
+}
+
+function recordPlayedGame(game) {
+  const history = readPlayHistory().filter(href => href !== game.href);
+  history.unshift(game.href);
+  try {
+    localStorage.setItem(PLAY_HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
+  } catch (error) {
+    console.warn("Could not save game play history.", error);
+  }
+}
+
+function randomGame(candidates) {
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function updateRecommendation() {
+  const history = readPlayHistory();
+  if (!history.length) return;
+
+  const lastPlayed = games.find(game => game.href === history[0]);
+  const unplayed = games.filter(game => !history.includes(game.href));
+  let candidates = unplayed.filter(game => game.category === lastPlayed.category);
+  if (!candidates.length) candidates = unplayed;
+  if (!candidates.length) candidates = games.filter(game => game.href !== lastPlayed.href);
+  if (!candidates.length) return;
+
+  const game = randomGame(candidates);
+  recommendationButton.href = game.href;
+  recommendationButton.firstChild.textContent = `Play ${game.title} `;
+  recommendationArt.href = game.href;
+  recommendationArt.setAttribute("aria-label", `Play ${game.title}`);
+  recommendationArt.style.backgroundImage = game.art;
+  recommendationImage.hidden = !game.thumbnail;
+  if (game.thumbnail) recommendationImage.src = game.thumbnail;
+  recommendationTitle.textContent = game.title;
+  recommendationHeading.textContent = game.title;
+  document.querySelector(".hero-meta span").textContent = game.category;
+}
+
+document.addEventListener("click", event => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest("a");
+  if (!link) return;
+  const game = games.find(item => item.href === link.getAttribute("href"));
+  if (game) recordPlayedGame(game);
+});
+
+updateRecommendation();
 </script>
 <script src="site-nav.js" defer></script>
 </body>
