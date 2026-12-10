@@ -179,5 +179,12 @@
       "Quoridor Rework with smarter AI, undo, and move log.",
       "Added thumbnails for every game and split the library into 12-game pages."
     ]
+  },
+  {
+    "version": "V3.5",
+    "date": "2026-12-10",
+    "changes": [
+      "Added the new Slither Snake and refreshed the My Games covers."
+    ]
   }
 ]

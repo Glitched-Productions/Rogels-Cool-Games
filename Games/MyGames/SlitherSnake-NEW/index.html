@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Slither Snake</title>
+    <meta name="description" content="A smooth, upgradeable Snake game. Eat apples, earn gold and unlock upgrades that reshape the game.">
+    <meta name="theme-color" content="#090c0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Slither">
+    <meta property="og:title" content="Slither Snake">
+    <meta property="og:description" content="A smooth, upgradeable Snake game. Eat apples, earn gold and unlock upgrades.">
+    <meta property="og:type" content="website">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <noscript><p class="noscript">Slither Snake needs JavaScript to run.</p></noscript>
+
+    <div id="mod-badge" class="mod-badge" hidden>(MODDED!)</div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div class="app" id="app">
+
+        <!-- LEFT: upgrade shop (slide-over sheet on small screens) -->
+        <aside class="panel panel-left" id="shop-panel" aria-label="Upgrades">
+            <div class="panel-head">
+                <h2>Upgrades</h2>
+                <button class="icon-btn sheet-close" data-close-sheet aria-label="Close upgrades">✕</button>
+            </div>
+            <div class="sheet-gold" aria-hidden="true">🪙 <span data-bind="coins">0</span></div>
+            <div class="tabs" id="shop-tabs" role="tablist" aria-label="Upgrade categories"></div>
+            <div id="shop-items" class="shop-items"></div>
+        </aside>
+
+        <!-- CENTRE: the game -->
+        <main class="stage-col">
+            <header class="hud">
+                <div class="hud-stats">
+                    <div class="stat stat-high" title="High score · level">🏆 <span id="hi-score">0</span> <span class="lvl-chip">⭐ Lv <span id="hud-level">1</span></span></div>
+                    <div class="stat stat-gold" title="Gold">🪙 <span id="coins" data-bind="coins">0</span></div>
+                </div>
+                <div class="score" id="score" aria-label="Score">0</div>
+                <div class="hud-actions">
+                    <button class="icon-btn" id="btn-sound" aria-label="Toggle sound" title="Sound (M)">🔊</button>
+                    <button class="btn btn-play" id="btn-pause">▶ Play</button>
+                </div>
+            </header>
+
+            <section class="stage" id="stage">
+                <div class="board" id="board">
+                    <canvas id="game" aria-label="Snake game board"></canvas>
+                    <div class="overlay" id="overlay">
+                        <h2 id="ov-title">SLITHER</h2>
+                        <p id="ov-sub">Press an arrow key, WASD, or swipe to start</p>
+                        <dl id="ov-stats" class="ov-stats" hidden></dl>
+                        <button class="btn btn-play btn-big" id="ov-btn">▶ Play</button>
+                        <p class="ov-hint" id="ov-hint">Space to pause</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dpad" id="dpad" aria-label="On-screen controls">
+                <button class="dbtn" data-dir="up" aria-label="Up" style="grid-area:u">▲</button>
+                <button class="dbtn" data-dir="left" aria-label="Left" style="grid-area:l">◀</button>
+                <button class="dbtn" data-dir="right" aria-label="Right" style="grid-area:r">▶</button>
+                <button class="dbtn" data-dir="down" aria-label="Down" style="grid-area:d">▼</button>
+            </div>
+
+            <nav class="dock" id="dock">
+                <button class="btn btn-dock" id="btn-shop">🛒 Upgrades</button>
+                <button class="btn btn-dock" id="btn-menu">⚙️ Menu</button>
+            </nav>
+        </main>
+
+        <!-- RIGHT: radar + system (slide-over sheet on small screens) -->
+        <aside class="panel panel-right" id="system-panel" aria-label="System">
+            <div class="panel-head">
+                <h2>System</h2>
+                <button class="icon-btn sheet-close" data-close-sheet aria-label="Close menu">✕</button>
+            </div>
+
+            <div class="radar" id="radar">
+                <div class="radar-label">WORLD RADAR</div>
+                <canvas id="minimap" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="progress">
+                <div class="lvl-row"><b id="lvl-label">Level 1</b><span id="lvl-xp">0 / 120 XP</span></div>
+                <div class="bar"><i id="lvl-bar"></i></div>
+                <div class="lvl-next" id="lvl-next"></div>
+            </div>
+            <details class="ach">
+                <summary>🎖️ Masteries <span id="ach-count">0/0</span></summary>
+                <ul id="ach-list"></ul>
+            </details>
+
+            <label class="switch touch-only" for="opt-dpad">
+                <input type="checkbox" id="opt-dpad" checked>
+                <span>On-screen D-pad</span>
+            </label>
+
+            <div class="stats-box" id="lifetime">
+                <div><span>Runs</span><b id="st-runs">0</b></div>
+                <div><span>Apples eaten</span><b id="st-apples">0</b></div>
+                <div class="wide"><span>Points bonus (difficulty)</span><b id="st-diff">×1.00</b></div>
+                <div class="wide"><span>Permanent bonuses</span><b id="st-bonus" class="small">—</b></div>
+            </div>
+
+            <button class="btn btn-red btn-block" id="btn-wipe">⚠️ Wipe Save Data</button>
+
+            <p class="help">
+                <kbd>W A S D</kbd> / <kbd>Arrows</kbd> move<br>
+                <kbd>Space</kbd> pause · <kbd>M</kbd> mute
+            </p>
+        </aside>
+    </div>
+
+    <!-- Mod menu (secret) -->
+    <dialog id="dlg-mod" class="modal">
+        <div class="modal-card gold-border mod-card">
+            <h2 class="warn">Mod Menu</h2>
+            <p>Using any mod permanently marks this save as MODDED. Only wiping your progress clears it.</p>
+            <div class="mod-row"><label for="mod-gold">💰 Gold</label>
+                <input type="number" id="mod-gold" min="0" step="1" data-enter="mod-gold-set">
+                <button class="btn btn-gold" id="mod-gold-set">Set</button><button class="btn btn-gold" id="mod-gold-add" title="Add the typed amount (negative subtracts)">Add</button></div>
+            <div class="mod-row"><label for="mod-level">⭐ Level</label>
+                <input type="number" id="mod-level" min="1" max="999" step="1" data-enter="mod-level-set">
+                <button class="btn btn-violet" id="mod-level-set">Set</button></div>
+            <div class="mod-row"><label for="mod-hi">🏆 High score</label>
+                <input type="number" id="mod-hi" min="0" step="1" data-enter="mod-hi-set">
+                <button class="btn btn-violet" id="mod-hi-set">Set</button></div>
+            <details class="mod-sec"><summary>🎖️ Mastery tiers</summary><div id="mod-masteries"></div></details>
+            <details class="mod-sec"><summary>🛒 Upgrades (unlock + value)</summary><div id="mod-upgrades"></div></details>
+            <button class="btn btn-violet btn-block" id="adm-god">🛡️ God Mode: off</button>
+            <button class="btn btn-violet btn-block" id="adm-unlock">🔓 Unlock All Upgrades</button>
+            <button class="btn btn-ghost btn-block" data-close>Close</button>
+        </div>
+    </dialog>
+
+    <!-- Wipe confirmation -->
+    <dialog id="dlg-wipe" class="modal">
+        <div class="modal-card danger-border">
+            <h2 class="danger">⚠️ Warning</h2>
+            <p>This will permanently delete all gold, upgrades and high scores. Are you absolutely sure?</p>
+            <div class="modal-actions">
+                <button class="btn btn-red" id="wipe-yes">Yes, Delete</button>
+                <button class="btn btn-ghost" data-close>Cancel</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/util.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/shop.js"></script>
+    <script defer src="js/game.js"></script>
+    <script defer src="js/progress.js"></script>
+    <script defer src="js/render.js"></script>
+    <script defer src="js/ui.js"></script>
+    <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -128,7 +128,7 @@
       games: [
         ["Flappy Bird", "Games/MyGames/FlappyBird.html"],
         ["Road Crossing", "Games/MyGames/CrossyRoad-NEW/index.html"],
-        ["Slither Snake", "Games/MyGames/SlitherSnake.html"],
+        ["Slither Snake", "Games/MyGames/SlitherSnake-NEW/index.html"],
         ["Better Chess", "Games/MyGames/BetterChess.html"],
         ["Quoridor", "Games/MyGames/Quoridor-NEW/index.html"]
       ]

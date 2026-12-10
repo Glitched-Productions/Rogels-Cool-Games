@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#65c8e5"/><stop offset="1" stop-color="#b9ebdc"/></linearGradient>
+    <linearGradient id="pipe" x2="1" y2="0"><stop stop-color="#419d36"/><stop offset=".45" stop-color="#77cb45"/><stop offset="1" stop-color="#32852f"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#174856" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="720" height="378" rx="22" fill="url(#sky)"/>
+  <circle cx="595" cy="72" r="37" fill="#fff5bb" opacity=".82"/>
+  <g fill="#eafff6" opacity=".86">
+    <path d="M75 112c0-14 11-25 25-25 8-20 37-19 44 2 17-5 33 8 33 23H75z"/>
+    <path d="M415 76c0-11 9-20 20-20 7-16 31-15 36 2 14-4 26 6 26 18h-82z"/>
+  </g>
+  <path d="M0 245 96 205l64 22 107-64 91 45 93-42 92 36 78-49 99 39v126H0z" fill="#87cba4" opacity=".58"/>
+  <path d="M0 281 110 233l98 33 89-58 78 30 93-26 94 32 76-31 82 26v102H0z" fill="#6fb483" opacity=".75"/>
+  <g filter="url(#shadow)">
+    <path d="M494 0h82v115h-94v-77h12z" fill="url(#pipe)" stroke="#276f35" stroke-width="5"/>
+    <path d="M473 105h124v31H473z" fill="#62bb3d" stroke="#276f35" stroke-width="5"/>
+    <path d="M489 275h92v103h-92z" fill="url(#pipe)" stroke="#276f35" stroke-width="5"/>
+    <path d="M473 259h124v31H473z" fill="#62bb3d" stroke="#276f35" stroke-width="5"/>
+  </g>
+  <g transform="translate(270 174)" filter="url(#shadow)" stroke="#493a29" stroke-width="5" stroke-linejoin="round">
+    <path d="M-39-5 13-27 53-10 48 28 4 41-39 22z" fill="#ffd34e"/>
+    <path d="M-39-5 4 10 4 41-39 22z" fill="#eab432"/>
+    <path d="M4 10 53-10 48 28 4 41z" fill="#ffcf45"/>
+    <path d="M-1 0 25-11 45-3 21 9z" fill="#fff1bc" stroke-width="3"/>
+    <circle cx="25" cy="-2" r="10" fill="#fff" stroke-width="3"/>
+    <circle cx="29" cy="-1" r="4" fill="#342b25" stroke="none"/>
+    <path d="m45 10 30 5-27 12z" fill="#ff8b38"/>
+  </g>
+  <path d="M0 325h720v53H0z" fill="#ded18a"/>
+  <path d="M0 324h720v10H0z" fill="#9ad34d"/>
+  <path d="M0 342h720v36H0z" fill="#c6a567"/>
+  <path d="M28 354h73m26 0h73m26 0h73m26 0h73m26 0h73m26 0h73m26 0h73" stroke="#a58853" stroke-width="4" opacity=".6"/>
+  <g font-family="system-ui, sans-serif" font-weight="900">
+    <text x="34" y="52" font-size="17" letter-spacing="3" fill="#fff" opacity=".9">ARCADE CLASSIC</text>
+    <text x="32" y="91" font-size="39" fill="#fff" stroke="#477c73" stroke-width="5" paint-order="stroke">FLAPPY BIRD</text>
+    <text x="672" y="47" text-anchor="end" font-size="16" fill="#fff" opacity=".9">SCORE</text>
+    <text x="672" y="78" text-anchor="end" font-size="31" fill="#fff" stroke="#477c73" stroke-width="4" paint-order="stroke">12</text>
+  </g>
+</svg>

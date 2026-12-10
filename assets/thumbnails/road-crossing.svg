@@ -1,80 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2586c3"/><stop offset="1" stop-color="#8bd6e4"/></linearGradient>
-    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8af09f"/><stop offset="1" stop-color="#45b978"/></linearGradient>
-    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#687b91"/><stop offset="1" stop-color="#3d526a"/></linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#173a45" flood-opacity=".35"/></filter>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9edee0"/><stop offset="1" stop-color="#d6edbb"/></linearGradient>
+    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#89cc64"/><stop offset="1" stop-color="#4f9b57"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#45b9d1"/><stop offset="1" stop-color="#267baf"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#163345" flood-opacity=".24"/></filter>
   </defs>
-  <rect width="720" height="378" fill="url(#sky)"/>
-  <circle cx="638" cy="49" r="25" fill="#ffe28a" opacity=".95"/>
-  <path d="M0 103q112-17 224 0t224 0 272 0v275H0z" fill="url(#grass)"/>
-  <path d="M0 130h720v55H0z" fill="#a2ed9d"/>
-  <path d="M0 185h720v67H0z" fill="#2c9bd0"/>
-  <path d="M0 185h720v8H0zM0 244h720v8H0z" fill="#1675a4" opacity=".65"/>
-  <path d="M0 252h720v77H0z" fill="url(#road)"/>
-  <path d="M0 252h720v5H0zM0 325h720v5H0z" fill="#dbe4d0" opacity=".75"/>
-  <path d="M0 290h720" stroke="#f8d76c" stroke-width="4" stroke-dasharray="35 27" opacity=".9"/>
-  <path d="M0 330h720v48H0z" fill="#56c47d"/>
-  <path d="M0 131h720M0 177h720M0 336h720" stroke="#baf3ae" stroke-width="2" opacity=".48"/>
-
-  <g opacity=".95">
-    <g transform="translate(72 122)" filter="url(#shadow)">
-      <path d="M8 26h36v34H8z" fill="#7b4c2b"/>
-      <path d="M-7 12 26 0l33 12v32L26 57-7 44z" fill="#159871"/>
-      <path d="M-7 12 26 24v33L-7 44z" fill="#0f785e"/>
-      <path d="M26 24 59 12v32L26 57z" fill="#27ae83"/>
+  <rect width="720" height="378" rx="22" fill="url(#sky)"/>
+  <circle cx="630" cy="65" r="27" fill="#fff2b0" opacity=".9"/>
+  <g fill="#fff" opacity=".55"><path d="M411 77c0-10 8-18 18-18 6-14 27-13 31 2 12-4 23 5 23 16z"/><path d="M546 123c0-8 7-14 15-14 5-12 22-11 26 2 10-3 19 4 19 13z"/></g>
+  <path d="M0 266 115 205l95 30 93-67 102 49 87-55 104 45 124-52v223H0z" fill="#83bf7c" opacity=".5"/>
+  <g font-family="system-ui,sans-serif" font-weight="900">
+    <text x="34" y="45" font-size="15" letter-spacing="3" fill="#386e5e">HOP • DODGE • SURVIVE</text>
+    <text x="31" y="87" font-size="39" fill="#fff" stroke="#386c58" stroke-width="5" paint-order="stroke">ROAD CROSSING</text>
+  </g>
+  <g transform="translate(204 116)" filter="url(#shadow)">
+    <path d="m0 64 262-77 176 74-261 85z" fill="#438e56"/>
+    <path d="m0 64 176 82v66L0 128z" fill="#3c7c4c"/>
+    <path d="m176 146 262-85v66l-262 85z" fill="#4a9855"/>
+    <path d="m0 31 262-77 176 74-261 85z" fill="url(#water)"/>
+    <path d="m50 43 73-22 63 26-72 23z" fill="#b5ec83"/>
+    <path d="m212 74 75-22 61 26-74 23z" fill="#b5ec83"/>
+    <g fill="#236d8d"><path d="m76 40 77-22 15 9-77 23z"/><path d="m237 71 74-22 15 9-74 22z"/></g>
+    <path d="m0 123 262-77 176 74-261 85z" fill="#343a40"/>
+    <path d="m0 123 176 82v35L0 158z" fill="#242c32"/>
+    <path d="m176 205 262-85v35l-262 85z" fill="#30373c"/>
+    <path d="m25 129 38-11 14 6-38 12zm79-23 38-11 14 6-38 12zm110-21 38-11 14 6-38 12zm79-23 38-11 14 6-38 12z" fill="#f2e7ac" opacity=".9"/>
+    <g transform="translate(190 107)">
+      <path d="m0 16 89-27 54 23-90 28z" fill="#f3c64e"/>
+      <path d="m0 16 53 24v27L0 44z" fill="#d6a839"/>
+      <path d="m53 40 90-28v28L53 67z" fill="#e4b83d"/>
+      <path d="m28 7 28-8 31 14-29 9z" fill="#9fe0d8"/>
+      <path d="m93-12 21-6 28 12-20 7z" fill="#9fe0d8"/>
+      <circle cx="28" cy="45" r="12" fill="#202c35"/><circle cx="108" cy="26" r="12" fill="#202c35"/>
+      <circle cx="28" cy="45" r="5" fill="#aebcc1"/><circle cx="108" cy="26" r="5" fill="#aebcc1"/>
     </g>
-    <g transform="translate(590 122) scale(.8)" filter="url(#shadow)">
-      <path d="M8 26h36v34H8z" fill="#7b4c2b"/>
-      <path d="M-7 12 26 0l33 12v32L26 57-7 44z" fill="#16936c"/>
-      <path d="M-7 12 26 24v33L-7 44z" fill="#0e765b"/>
-      <path d="M26 24 59 12v32L26 57z" fill="#36bd88"/>
+    <g transform="translate(299 35)">
+      <path d="m0 24 28-13 28 13v37L28 73 0 61z" fill="#fff0cf"/>
+      <path d="m0 24 28 13v36L0 61z" fill="#e0cba6"/>
+      <path d="m28 37 28-13v37L28 73z" fill="#f6e5c4"/>
+      <path d="m0 24 8-22 18 12 7-18 18 14 5 14-28 13z" fill="#d94b43"/>
+      <circle cx="21" cy="42" r="3.5" fill="#26313a"/><circle cx="39" cy="42" r="3.5" fill="#26313a"/>
+      <path d="m28 49 17 4-16 6z" fill="#f19d38"/>
+      <path d="m8 70 13 3-4 17-12-3zm30 1 13-5 8 15-13 5z" fill="#eaa23c"/>
     </g>
   </g>
-
-  <g opacity=".85">
-    <g transform="translate(76 201)">
-      <ellipse cx="83" cy="19" rx="82" ry="13" fill="#176f9d" opacity=".55"/>
-      <rect x="7" y="0" width="148" height="20" rx="10" fill="#b96b3d"/>
-      <path d="M22 4h116M32 0v20m28-20v20m30-20v20m28-20v20" stroke="#e19a57" stroke-width="3" opacity=".7"/>
-      <circle cx="158" cy="14" r="13" fill="#55d197"/>
-    </g>
-    <g transform="translate(452 211) scale(.8)">
-      <ellipse cx="83" cy="19" rx="82" ry="13" fill="#176f9d" opacity=".55"/>
-      <rect x="7" y="0" width="148" height="20" rx="10" fill="#b96b3d"/>
-      <path d="M22 4h116M32 0v20m28-20v20m30-20v20m28-20v20" stroke="#e19a57" stroke-width="3" opacity=".7"/>
-    </g>
-  </g>
-
-  <g transform="translate(78 265)" filter="url(#shadow)">
-    <ellipse cx="65" cy="40" rx="72" ry="9" fill="#26394a" opacity=".34"/>
-    <path d="M10 10q5-17 22-17h69q17 0 23 17l7 17H3z" fill="#ff5864"/>
-    <path d="M31-5h22v18H23zm30 0h27q9 0 13 10l2 3H61z" fill="#dff8ff"/>
-    <path d="M8 13h122v15H8z" fill="#e63e52"/>
-    <circle cx="31" cy="29" r="10" fill="#25364b"/><circle cx="105" cy="29" r="10" fill="#25364b"/>
-    <circle cx="31" cy="29" r="4" fill="#d9e6e9"/><circle cx="105" cy="29" r="4" fill="#d9e6e9"/>
-  </g>
-  <g transform="translate(492 270) scale(.82)" filter="url(#shadow)">
-    <ellipse cx="65" cy="40" rx="72" ry="9" fill="#26394a" opacity=".34"/>
-    <path d="M10 10q5-17 22-17h69q17 0 23 17l7 17H3z" fill="#ffd15c"/>
-    <path d="M31-5h22v18H23zm30 0h27q9 0 13 10l2 3H61z" fill="#e5faff"/>
-    <path d="M8 13h122v15H8z" fill="#eea438"/>
-    <circle cx="31" cy="29" r="10" fill="#25364b"/><circle cx="105" cy="29" r="10" fill="#25364b"/>
-    <circle cx="31" cy="29" r="4" fill="#d9e6e9"/><circle cx="105" cy="29" r="4" fill="#d9e6e9"/>
-  </g>
-
-  <g transform="translate(342 277)" filter="url(#shadow)">
-    <ellipse cx="22" cy="55" rx="32" ry="7" fill="#23465c" opacity=".36"/>
-    <path d="M6 38v14m29-14v14" stroke="#f29e35" stroke-width="6" stroke-linecap="round"/>
-    <path d="M1 14h41q8 0 8 8v22H-2V23q0-9 3-9" fill="#fffdf3"/>
-    <path d="M0 24q-13-7-11 5 5 7 15 4m28-8q14-7 12 5-5 7-14 4" fill="#f0ebdc"/>
-    <path d="M8 14q-5-14 2-17 7-3 9 11m6-11q6-10 12-4 3 4-4 14" fill="#ee5253"/>
-    <circle cx="31" cy="22" r="3.7" fill="#25364b"/>
-    <path d="m49 28 17 6-17 6z" fill="#ff9f43"/>
-  </g>
-
-  <g transform="translate(360 28)" filter="url(#shadow)">
-    <rect x="-205" y="-10" width="410" height="57" rx="18" fill="#173c52" opacity=".86"/>
-    <text x="0" y="29" text-anchor="middle" fill="#fff8dc" font-family="Arial, sans-serif" font-size="32" font-weight="900" letter-spacing="2">ROAD CROSSING</text>
+  <g transform="translate(593 26)">
+    <rect width="93" height="46" rx="14" fill="#fff" fill-opacity=".85"/>
+    <text x="47" y="18" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#5d7780" letter-spacing="1.5">SCORE</text>
+    <text x="47" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="900" fill="#315965">018</text>
   </g>
 </svg>

@@ -1,0 +1,16 @@
+{
+  "name": "Slither Snake",
+  "short_name": "Slither",
+  "description": "A smooth, upgradeable Snake game. Eat apples, earn gold and unlock upgrades.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090c0f",
+  "theme_color": "#090c0f",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

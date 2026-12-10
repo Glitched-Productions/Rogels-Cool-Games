@@ -1,49 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
   <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152333"/><stop offset=".62" stop-color="#23384a"/><stop offset="1" stop-color="#101820"/></linearGradient>
-    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#333d48"/><stop offset="1" stop-color="#1b242e"/></linearGradient>
-    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#080d12" flood-opacity=".65"/></filter>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142435"/><stop offset="1" stop-color="#263c4a"/></linearGradient>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#586978"/><stop offset="1" stop-color="#354756"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#070d12" flood-opacity=".55"/></filter>
   </defs>
-  <rect width="720" height="378" fill="url(#bg)"/>
+  <rect width="720" height="378" rx="22" fill="url(#bg)"/>
   <circle cx="183" cy="187" r="190" fill="#3b82f6" opacity=".08"/>
   <path d="M0 333q175-62 338 1t382-13v57H0z" fill="#0b121a" opacity=".68"/>
-
-  <g transform="translate(40 43)" filter="url(#shadow)">
-    <rect width="294" height="294" rx="17" fill="#0d131b" stroke="#64748b" stroke-width="3"/>
-    <rect x="14" y="14" width="266" height="266" rx="8" fill="url(#board)"/>
-    <g fill="#293541">
-      <rect x="29" y="29" width="22" height="22" rx="4"/><rect x="57" y="29" width="22" height="22" rx="4"/><rect x="85" y="29" width="22" height="22" rx="4"/><rect x="113" y="29" width="22" height="22" rx="4"/><rect x="141" y="29" width="22" height="22" rx="4"/><rect x="169" y="29" width="22" height="22" rx="4"/><rect x="197" y="29" width="22" height="22" rx="4"/><rect x="225" y="29" width="22" height="22" rx="4"/><rect x="253" y="29" width="22" height="22" rx="4"/>
-      <rect x="29" y="57" width="22" height="22" rx="4"/><rect x="57" y="57" width="22" height="22" rx="4"/><rect x="85" y="57" width="22" height="22" rx="4"/><rect x="113" y="57" width="22" height="22" rx="4"/><rect x="141" y="57" width="22" height="22" rx="4"/><rect x="169" y="57" width="22" height="22" rx="4"/><rect x="197" y="57" width="22" height="22" rx="4"/><rect x="225" y="57" width="22" height="22" rx="4"/><rect x="253" y="57" width="22" height="22" rx="4"/>
-      <rect x="29" y="85" width="22" height="22" rx="4"/><rect x="57" y="85" width="22" height="22" rx="4"/><rect x="85" y="85" width="22" height="22" rx="4"/><rect x="113" y="85" width="22" height="22" rx="4"/><rect x="141" y="85" width="22" height="22" rx="4"/><rect x="169" y="85" width="22" height="22" rx="4"/><rect x="197" y="85" width="22" height="22" rx="4"/><rect x="225" y="85" width="22" height="22" rx="4"/><rect x="253" y="85" width="22" height="22" rx="4"/>
-      <rect x="29" y="113" width="22" height="22" rx="4"/><rect x="57" y="113" width="22" height="22" rx="4"/><rect x="85" y="113" width="22" height="22" rx="4"/><rect x="113" y="113" width="22" height="22" rx="4"/><rect x="141" y="113" width="22" height="22" rx="4"/><rect x="169" y="113" width="22" height="22" rx="4"/><rect x="197" y="113" width="22" height="22" rx="4"/><rect x="225" y="113" width="22" height="22" rx="4"/><rect x="253" y="113" width="22" height="22" rx="4"/>
-      <rect x="29" y="141" width="22" height="22" rx="4"/><rect x="57" y="141" width="22" height="22" rx="4"/><rect x="85" y="141" width="22" height="22" rx="4"/><rect x="113" y="141" width="22" height="22" rx="4"/><rect x="141" y="141" width="22" height="22" rx="4"/><rect x="169" y="141" width="22" height="22" rx="4"/><rect x="197" y="141" width="22" height="22" rx="4"/><rect x="225" y="141" width="22" height="22" rx="4"/><rect x="253" y="141" width="22" height="22" rx="4"/>
-      <rect x="29" y="169" width="22" height="22" rx="4"/><rect x="57" y="169" width="22" height="22" rx="4"/><rect x="85" y="169" width="22" height="22" rx="4"/><rect x="113" y="169" width="22" height="22" rx="4"/><rect x="141" y="169" width="22" height="22" rx="4"/><rect x="169" y="169" width="22" height="22" rx="4"/><rect x="197" y="169" width="22" height="22" rx="4"/><rect x="225" y="169" width="22" height="22" rx="4"/><rect x="253" y="169" width="22" height="22" rx="4"/>
-      <rect x="29" y="197" width="22" height="22" rx="4"/><rect x="57" y="197" width="22" height="22" rx="4"/><rect x="85" y="197" width="22" height="22" rx="4"/><rect x="113" y="197" width="22" height="22" rx="4"/><rect x="141" y="197" width="22" height="22" rx="4"/><rect x="169" y="197" width="22" height="22" rx="4"/><rect x="197" y="197" width="22" height="22" rx="4"/><rect x="225" y="197" width="22" height="22" rx="4"/><rect x="253" y="197" width="22" height="22" rx="4"/>
-      <rect x="29" y="225" width="22" height="22" rx="4"/><rect x="57" y="225" width="22" height="22" rx="4"/><rect x="85" y="225" width="22" height="22" rx="4"/><rect x="113" y="225" width="22" height="22" rx="4"/><rect x="141" y="225" width="22" height="22" rx="4"/><rect x="169" y="225" width="22" height="22" rx="4"/><rect x="197" y="225" width="22" height="22" rx="4"/><rect x="225" y="225" width="22" height="22" rx="4"/><rect x="253" y="225" width="22" height="22" rx="4"/>
-      <rect x="29" y="253" width="22" height="22" rx="4"/><rect x="57" y="253" width="22" height="22" rx="4"/><rect x="85" y="253" width="22" height="22" rx="4"/><rect x="113" y="253" width="22" height="22" rx="4"/><rect x="141" y="253" width="22" height="22" rx="4"/><rect x="169" y="253" width="22" height="22" rx="4"/><rect x="197" y="253" width="22" height="22" rx="4"/><rect x="225" y="253" width="22" height="22" rx="4"/><rect x="253" y="253" width="22" height="22" rx="4"/>
+  <g transform="translate(35 37)" filter="url(#shadow)">
+    <rect width="302" height="302" rx="16" fill="#101922" stroke="#6b8190" stroke-width="3"/>
+    <rect x="14" y="14" width="274" height="274" rx="7" fill="#202c36"/>
+    <g fill="url(#tile)">
+      <path d="M21 21h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 51h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 81h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 111h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 141h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 171h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 201h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 231h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
+      <path d="M21 261h24v24H21zm30 0h24v24H51zm30 0h24v24H81zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24zm30 0h24v24h-24z"/>
     </g>
-    <path d="M55 231h55v8H55zm111-84h55v8h-55zm28-84v56h-8V63zm-84 84v56h-8v-56z" fill="#238636"/>
-    <path d="M83 175h55v8H83zm112-56h55v8h-55z" fill="#ef4444"/>
-    <path d="M96 204v51" stroke="#60a5fa" stroke-width="3" stroke-dasharray="4 5" opacity=".8"/>
-    <circle cx="152" cy="258" r="15" fill="url(#blue)" stroke="#dbeafe" stroke-width="3"/>
-    <circle cx="152" cy="38" r="15" fill="url(#red)" stroke="#fee2e2" stroke-width="3"/>
-    <circle cx="152" cy="258" r="3" fill="#fff"/><circle cx="152" cy="38" r="3" fill="#fff"/>
+    <path d="M77 66h56v8H77zm120 60h56v8h-56zm-59 31v56h-8v-56zm60 60v56h-8v-56z" fill="#e3b46e"/>
+    <path d="M138 96h56v8h-56zm0 90h56v8h-56z" fill="#d66e67"/>
+    <path d="M150 250v-59" stroke="#7ab5fa" stroke-width="3" stroke-dasharray="4 5" opacity=".8"/>
+    <circle cx="163" cy="262" r="16" fill="#3b82f6" stroke="#dbeafe" stroke-width="3"/>
+    <circle cx="163" cy="40" r="16" fill="#dc4f4f" stroke="#fee2e2" stroke-width="3"/>
   </g>
-
-  <g transform="translate(371 68)">
-    <rect width="54" height="5" rx="2.5" fill="#3b82f6"/>
-    <text x="0" y="67" fill="#f3f6fa" font-family="Arial, sans-serif" font-size="47" font-weight="900" letter-spacing="1">QUORIDOR</text>
-    <text x="2" y="104" fill="#9fb4c5" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">THE WALL-BUILDING DUEL</text>
-    <path d="M0 128h274" stroke="#455767" stroke-width="2"/>
-    <circle cx="11" cy="160" r="8" fill="#3b82f6"/>
-    <text x="30" y="165" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14" font-weight="700">RACE TO THE FAR SIDE</text>
-    <circle cx="11" cy="196" r="8" fill="#ef4444"/>
-    <text x="30" y="201" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="14" font-weight="700">BLOCK WITH YOUR WALLS</text>
-    <rect x="0" y="229" width="136" height="38" rx="9" fill="#213b56" stroke="#416789"/>
-    <text x="68" y="253" text-anchor="middle" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1">VS SMART AI</text>
-    <rect x="147" y="229" width="136" height="38" rx="9" fill="#302b32" stroke="#65505b"/>
-    <text x="215" y="253" text-anchor="middle" fill="#f3d9dd" font-family="Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1">LOCAL 2 PLAYER</text>
+  <g transform="translate(378 66)" font-family="system-ui,sans-serif">
+    <rect width="56" height="5" rx="2.5" fill="#58a6ff"/>
+    <text x="0" y="65" fill="#f3f6fa" font-size="48" font-weight="950" letter-spacing="1">QUORIDOR</text>
+    <text x="2" y="101" fill="#a8bbca" font-size="14" font-weight="750" letter-spacing="2.5">RACE • BLOCK • WIN</text>
+    <path d="M0 124h276" stroke="#455767" stroke-width="2"/>
+    <circle cx="11" cy="154" r="8" fill="#3b82f6"/>
+    <text x="30" y="159" fill="#e2e8f0" font-size="13" font-weight="700">Find a path to the far side</text>
+    <circle cx="11" cy="187" r="8" fill="#e3b46e"/>
+    <text x="30" y="192" fill="#e2e8f0" font-size="13" font-weight="700">Place walls to block your rival</text>
+    <rect x="0" y="222" width="132" height="38" rx="9" fill="#213b56" stroke="#416789"/>
+    <text x="66" y="246" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="850" letter-spacing=".8">VS SMART AI</text>
+    <rect x="144" y="222" width="132" height="38" rx="9" fill="#302b32" stroke="#65505b"/>
+    <text x="210" y="246" text-anchor="middle" fill="#f3d9dd" font-size="11" font-weight="850" letter-spacing=".8">LOCAL 2 PLAYER</text>
   </g>
 </svg>
