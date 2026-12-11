@@ -157,7 +157,8 @@
         ["PolyTrack", "Games/Others/PolyTrack.html"],
         ["PVZ Gardenless", "Games/Others/PVZ Gardenless.html"],
         ["Solitaire", "Games/Others/Solitare.html"],
-        ["They Are Coming", "Games/Others/They Are Coming.html"]
+        ["They Are Coming", "Games/Others/They Are Coming.html"],
+        ["Vs Shaggy FNF", "Games/Others/VsShaggy/index.html"]
       ]
     },
     {
@@ -177,8 +178,8 @@
         ["Scratch", "ProxiedSites/Scratch.html"],
         ["SilverGames", "ProxiedSites/SilverGames.html"],
         ["Snokido", "ProxiedSites/Snokido.html"],
-        ["KBHGames", "ProxiedSites/KBHGames.html"],
-        ["Y8", "ProxiedSites/Y8.html"]
+        ["Y8", "ProxiedSites/Y8.html"],
+        ["KBHGames", "ProxiedSites/KBHGames.html"]
       ]
     }
   ];
