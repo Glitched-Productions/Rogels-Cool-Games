@@ -177,8 +177,8 @@
         ["Scratch", "ProxiedSites/Scratch.html"],
         ["SilverGames", "ProxiedSites/SilverGames.html"],
         ["Snokido", "ProxiedSites/Snokido.html"],
-        ["Y8", "ProxiedSites/Y8.html"],
-        ["KBHGames", "ProxiedSites/KBHGames.html"]
+        ["KBHGames", "ProxiedSites/KBHGames.html"],
+        ["Y8", "ProxiedSites/Y8.html"]
       ]
     }
   ];
